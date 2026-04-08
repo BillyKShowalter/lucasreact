@@ -1,0 +1,90 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f9fafb;
+  --foreground: #0f0f0f;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --font-sans: "Manrope";
+  --font-display: "Playfair Display";
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.08), transparent 20%),
+    radial-gradient(circle at 80% 0%, rgba(208, 122, 42, 0.08), transparent 22%),
+    radial-gradient(circle at 50% 90%, rgba(26, 26, 26, 0.06), transparent 25%),
+    var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+  }
+
+  .card {
+    @apply rounded-2xl bg-surface shadow-card transition duration-200 hover:shadow-card-hover;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 text-sm font-medium;
+  }
+
+  .section {
+    @apply py-14 sm:py-16 lg:py-20;
+  }
+}
+
+@layer utilities {
+  .backdrop-card {
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .backdrop-dark {
+    backdrop-filter: blur(12px);
+    background: rgba(15, 15, 15, 0.8);
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

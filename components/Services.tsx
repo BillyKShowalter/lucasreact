@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { SERVICES } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
+
+export function Services() {
+  return (
+    <section id="services" className="section">
+      <div className="container">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Services</p>
+            <h2 className="mt-3 text-3xl font-semibold text-primary sm:text-4xl">Specialized in exteriors first</h2>
+            <p className="mt-3 max-w-2xl text-lg text-accent">
+              Roofing & exteriors are priority one, backed by remodels, additions, new builds, and custom decks.
+              Built for Indiana weather with meticulous site protection.
+            </p>
+          </div>
+          <div className="hidden sm:flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 text-sm">
+            <Sparkles className="h-4 w-4" />
+            Roofing focus
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((service, idx) => (
+            <motion.article
+              key={service.slug}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.08 * idx }}
+              className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-card"
+            >
+              <div className="relative h-40 w-full overflow-hidden">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-transparent" />
+                {service.highlight && (
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-secondary text-white px-3 py-1 text-xs font-semibold shadow-soft">
+                    Priority
+                  </span>
+                )}
+              </div>
+              <div className="flex h-full flex-col gap-3 p-5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-semibold text-primary">{service.title}</h3>
+                  <ArrowUpRight className="h-5 w-5 text-secondary" />
+                </div>
+                <p className="text-sm leading-relaxed text-accent">{service.description}</p>
+                <Button asChild variant="outline" size="sm" className="mt-auto">
+                  <Link href={service.href}>{service.cta}</Link>
+                </Button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
