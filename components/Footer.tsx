@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, PhoneCall } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/lib/constants";
 
@@ -6,9 +7,12 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-gray-200 bg-white">
       <div className="container flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="space-y-2">
+          <div className="relative h-10 w-32">
+            <Image src="/images/logo.svg" alt="Lucas Construction" fill sizes="140px" className="object-contain" />
+          </div>
           <p className="text-sm uppercase tracking-[0.3em] text-secondary">Lucas Construction</p>
-          <p className="mt-2 text-lg font-semibold text-primary">{BUSINESS.location}</p>
+          <p className="text-lg font-semibold text-primary">{BUSINESS.location}</p>
           <div className="mt-2 flex items-center gap-2 text-sm text-accent">
             <PhoneCall className="h-4 w-4" />
             <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="font-semibold text-primary">

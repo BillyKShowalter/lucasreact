@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, PhoneCall } from "lucide-react";
 import { NAV_LINKS, BUSINESS } from "@/lib/constants";
@@ -16,8 +17,8 @@ export function Navbar() {
       <div className="mx-auto mt-3 w-[92%] max-w-6xl rounded-full border border-white/60 bg-white/80 backdrop-blur-lg shadow-soft">
         <div className="flex items-center justify-between px-5 py-3">
           <Link href="/" className="flex items-center gap-3 text-primary">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-white font-semibold">
-              LC
+            <div className="relative h-10 w-28">
+              <Image src="/images/logo.svg" alt="Lucas Construction" fill sizes="120px" className="object-contain" />
             </div>
             <div className="leading-tight">
               <p className="text-sm uppercase tracking-[0.18em] text-accent">Lucas Construction</p>

@@ -26,6 +26,19 @@ export function Hero({ imageUrl }: HeroProps) {
       </div>
 
       <div className="relative z-10 flex h-full flex-col justify-center px-6 pb-16 pt-28 sm:px-10 lg:px-14">
+        <div className="mb-6 flex items-center gap-3">
+          <div className="relative h-12 w-36">
+            <Image src="/images/logo.svg" alt="Lucas Construction" fill sizes="200px" className="object-contain drop-shadow-lg" />
+          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="text-sm uppercase tracking-[0.28em] text-white/80"
+          >
+            Terre Haute • Wabash Valley
+          </motion.p>
+        </div>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
