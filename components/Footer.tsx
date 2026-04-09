@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, PhoneCall } from "lucide-react";
+import { PhoneCall } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/lib/constants";
 
 export function Footer() {
