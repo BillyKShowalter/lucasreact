@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/constants";
 
@@ -11,17 +12,36 @@ type HeroProps = {
 };
 
 export function Hero({ imageUrl }: HeroProps) {
+  const [videoErrored, setVideoErrored] = useState(false);
+
   return (
     <section className="relative min-h-[80vh] overflow-hidden rounded-[28px] bg-primary text-white">
       <div className="absolute inset-0">
+        {/* Poster image as fallback / poster */}
         <Image
           src={imageUrl}
           alt="Roofing and exteriors project"
           fill
           priority
-          className="object-cover"
+          className={`object-cover transition-opacity duration-500 ${videoErrored ? 'opacity-100' : 'opacity-0'}`}
           sizes="100vw"
         />
+        {/* Autoplaying background video (muted) — browsers allow autoplay when muted */}
+        {!videoErrored && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={imageUrl}
+            className="absolute inset-0 w-full h-full object-cover"
+            onError={() => setVideoErrored(true)}
+          >
+            <source src="/videos/hero-loop.webm" type="video/webm" />
+            <source src="/videos/hero-loop.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/55 to-primary/70" />
       </div>
 
