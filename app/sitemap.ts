@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/additions",
     "/services/new-construction",
     "/services/decks",
+    "/services/kitchen-bath-remodels",
+    "/services/patios",
+    "/services/custom-cabinets",
     "/projects",
     "/contact",
   ];

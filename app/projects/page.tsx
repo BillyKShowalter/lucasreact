@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PROJECTS, BUSINESS } from "@/lib/constants";
+import { PROJECTS, BUSINESS, type ProjectEntry } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { defaultMetadata } from "@/lib/seo";
+import { TrustSection } from "@/components/TrustSection";
 
 export const metadata: Metadata = {
   ...defaultMetadata,
@@ -12,19 +13,25 @@ export const metadata: Metadata = {
   description: "Roofing, siding, remodels, additions, and deck projects completed across the Wabash Valley.",
 };
 
-const EXTENDED_PROJECTS = [
+const EXTENDED_PROJECTS: ProjectEntry[] = [
   ...PROJECTS,
   {
     title: "Standing seam metal accent roof",
     location: "Paris, IL",
     image: "https://images.unsplash.com/photo-1465805139202-a644e217f00e?auto=format&fit=crop&w=1400&q=80",
     category: "Metal Roofing",
+    summary:
+      "Precision standing seam metal roof with custom accent panels and a lifetime coating for storm-ready protection.",
+    year: "2023",
   },
   {
     title: "Whole-home exterior refresh",
     location: "Greencastle, IN",
     image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&q=80",
     category: "Exteriors",
+    summary:
+      "Fiber cement siding, new soffits, and painted trim tied to a documented punch list and photo updates for the entire wrap-around porch.",
+    year: "2024",
   },
 ];
 
@@ -71,6 +78,12 @@ export default function ProjectsPage() {
                 <span>{project.location}</span>
               </div>
               <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
+              <p className="mt-2 text-sm text-white/80">{project.summary}</p>
+              <div className="mt-3 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.4em] text-white/70">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1">
+                  Completed {project.year}
+                </span>
+              </div>
             </div>
             <div className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-primary shadow-card">
               View
@@ -79,6 +92,7 @@ export default function ProjectsPage() {
           </article>
         ))}
       </div>
+      <TrustSection />
     </div>
   );
 }

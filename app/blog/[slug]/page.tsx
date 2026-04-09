@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Tag } from "lucide-react";
 import { BLOG_POSTS, getPostBySlug } from "@/lib/blogs";
+import { BUSINESS } from "@/lib/constants";
 import { defaultMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 
@@ -115,7 +116,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
               <Link href="/contact">Get Free Estimate</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="tel:8122646743">Call 812-264-6743</Link>
+              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>Call {BUSINESS.phone}</Link>
             </Button>
           </div>
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-accent">

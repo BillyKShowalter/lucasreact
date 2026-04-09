@@ -47,6 +47,8 @@ export type ServiceEntry = {
   highlight: boolean;
   image: string;
   thumbnail: string;
+  // Optional focal point to control image cropping (percent values 0-100)
+  focalPoint?: { x: number; y: number };
   // Extended editable copy for service pages
   fullIntro?: string;
   whatWeDo?: string[];
@@ -64,8 +66,9 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book roofing assessment",
     href: "/services/roofing",
     highlight: true,
-    image: "/images/roofing.png",
-    thumbnail: "/images/terre-haute-roofing-siding.png",
+  image: "/images/roofing.png",
+  thumbnail: "/images/terre-haute-roofing-siding.png",
+  focalPoint: { x: 50, y: 35 },
     fullIntro:
       "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
     whatWeDo: [
@@ -99,8 +102,9 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Plan your remodel",
     href: "/services/additions",
     highlight: false,
-    image: "/images/terre-haute-indiana-home-remodelers.png",
-    thumbnail: "/images/remodel-mid-terre-haute.png",
+  image: "/images/terre-haute-indiana-home-remodelers.png",
+  thumbnail: "/images/remodel-mid-terre-haute.png",
+  focalPoint: { x: 50, y: 40 },
     fullIntro:
       "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
     whatWeDo: [
@@ -129,8 +133,9 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Discuss your build",
     href: "/services/new-construction",
     highlight: false,
-    image: "/images/wabash-valley-new-residential-construction.png",
-    thumbnail: "/images/wabash-valley-new-residential-construction.png",
+  image: "/images/wabash-valley-new-residential-construction.png",
+  thumbnail: "/images/wabash-valley-new-residential-construction.png",
+  focalPoint: { x: 50, y: 45 },
     fullIntro:
       "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
     whatWeDo: [
@@ -157,6 +162,7 @@ export const SERVICES: ServiceEntry[] = [
     highlight: false,
   image: "/images/terre-haute-deck.png",
   thumbnail: "/images/terre-haute-deck-patio.png",
+  focalPoint: { x: 50, y: 45 },
     fullIntro:
       "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
     whatWeDo: [
@@ -181,8 +187,9 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book a design consult",
     href: "/services/kitchen-bath-remodels",
     highlight: false,
-    image: "/images/terre-haute-indiana-kitchen-renovation.png",
-    thumbnail: "/images/terre-haute-indiana-kitchen-renovation.png",
+  image: "/images/terre-haute-indiana-kitchen-renovation.png",
+  thumbnail: "/images/terre-haute-indiana-kitchen-renovation.png",
+  focalPoint: { x: 50, y: 45 },
     fullIntro:
       "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
     whatWeDo: [
@@ -208,6 +215,7 @@ export const SERVICES: ServiceEntry[] = [
     highlight: false,
   image: "/images/terre-haute-deck-patio.png",
   thumbnail: "/images/wabash-valley-patio.png",
+  focalPoint: { x: 50, y: 45 },
     fullIntro:
       "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
     whatWeDo: [
@@ -232,8 +240,9 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Customize your cabinets",
     href: "/services/custom-cabinets",
     highlight: false,
-    image: "/images/terre-haute-custom-cabinets.png",
-    thumbnail: "/images/terre-haute-custom-cabinets.png",
+  image: "/images/terre-haute-custom-cabinets.png",
+  thumbnail: "/images/terre-haute-custom-cabinets.png",
+  focalPoint: { x: 50, y: 35 },
     fullIntro:
       "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
     whatWeDo: [
@@ -263,6 +272,7 @@ export const HERO_IMAGES = [
 export type ProjectEntry = {
   title: string;
   location: string;
+  focalPoint?: { x: number; y: number };
   image: string;
   category: string;
   summary: string;
@@ -301,6 +311,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Composite deck with lighting",
     location: "Seelyville, IN",
     image: "/images/terre-haute-deck-patio.png",
+    focalPoint: { x: 50, y: 45 },
     category: "Decks",
     summary:
       "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
@@ -310,6 +321,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Patio & paver installation",
     location: "Vigo County, IN",
     image: "/images/wabash-valley-patio.png",
+    focalPoint: { x: 50, y: 40 },
     category: "Patio",
     summary: "Paver patio with fire feature, integrated lighting, and engineered drainage.",
     year: "2023",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "@/components/Logo";
 import { ArrowUpRight, PhoneCall } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/lib/constants";
 
@@ -8,10 +8,12 @@ export function Footer() {
     <footer className="mt-16 border-t border-gray-200 bg-white">
       <div className="container flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-2">
-          <div className="relative h-10 w-32">
-            <Image src="/images/logo.svg" alt="Lucas Construction" fill sizes="140px" className="object-contain" />
-          </div>
-          <p className="text-sm uppercase tracking-[0.3em] text-secondary">Lucas Construction</p>
+          <Link href="/" aria-label="Return to home" className="relative block h-16 w-40 sm:h-18 sm:w-48">
+            <div className="relative h-full w-full">
+              <Logo fill variant="dark" className="object-contain" />
+            </div>
+          </Link>
+          <p className="text-sm uppercase tracking-[0.3em] text-primary">Lucas Construction</p>
           <p className="text-lg font-semibold text-primary">{BUSINESS.location}</p>
           <div className="mt-2 flex items-center gap-2 text-sm text-accent">
             <PhoneCall className="h-4 w-4" />
@@ -30,10 +32,10 @@ export function Footer() {
         </div>
 
         <div className="flex gap-3">
-          <Link href="/#" aria-label="Social link" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
+          <Link href="/#" aria-label="Social link 1" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
             <ArrowUpRight className="h-4 w-4" />
           </Link>
-          <Link href="/#" aria-label="Social link" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
+          <Link href="/#" aria-label="Social link 2" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

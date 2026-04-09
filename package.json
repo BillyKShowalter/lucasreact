@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-  "dev": "next dev",
-  "prebuild": "node scripts/generate-photos.js",
-  "build": "next build",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-photos.js",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "gen:webm": "ffmpeg -i public/videos/hero-loop.mp4 -c:v libvpx-vp9 -b:v 1M -crf 30 -c:a libvorbis public/videos/hero-loop.webm"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

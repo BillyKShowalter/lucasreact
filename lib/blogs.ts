@@ -27,6 +27,13 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ["Roofing", "Exteriors", "Guides"],
     sections: [
       {
+        heading: "Introduction",
+        body: [
+          "Replacing a roof is an important investment. In Terre Haute’s climate—cold winters, spring storms, and occasional hail—proper planning matters.",
+          "This guide walks you through every step: inspection, material choices, protecting landscaping and structures, proper flashing and ventilation, and closing out the project with documentation and warranty registration so your new roof lasts for decades.",
+        ],
+      },
+      {
         heading: "Start with an inspection and measurement",
         body: [
           "A thorough roof inspection finds hidden rot, soft decking, and ventilation gaps that can undermine even premium shingles.",
@@ -61,6 +68,22 @@ export const BLOG_POSTS: BlogPost[] = [
           "Keep a simple maintenance plan: annual inspections, gutter cleaning, and fastener checks after major storms.",
         ],
       },
+      {
+        heading: "Quick checklist",
+        body: [
+          "Inspection report with photos",
+          "Written scope with materials, brand names, and color choices",
+          "Waste removal plan and daily cleanup process",
+          "Start & completion dates, and what triggers final payment",
+          "Warranty transfer/registration instructions",
+        ],
+      },
+      {
+        heading: "Next steps",
+        body: [
+          "If you'd like, we can convert this into a downloadable homeowner checklist or create a local guide page linking to contractor recommendations and warranty registration help.",
+        ],
+      },
     ],
   },
   {
@@ -74,6 +97,13 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 6,
     tags: ["Roofing", "Storm Damage", "Insurance"],
     sections: [
+      {
+        heading: "Introduction",
+        body: [
+          "Storm damage is stressful. Quick, calm action minimizes interior damage and makes insurance claims smoother.",
+          "This article gives you a five-step process: document, secure, claim, match scope, and close out—designed to protect homeowners and avoid common claim pitfalls.",
+        ],
+      },
       {
         heading: "Stay safe and document immediately",
         body: [
@@ -109,6 +139,18 @@ export const BLOG_POSTS: BlogPost[] = [
           "Confirm start date, crew lead, daily cleanup plan, and final inspection checklist before work begins.",
         ],
       },
+      {
+        heading: "Final advice",
+        body: [
+          "Keep a digital and physical folder with all claim documents. If you have questions about coverage language, consider a claims advocate before signing off on a scope.",
+        ],
+      },
+      {
+        heading: "Need help?",
+        body: [
+          "Need help documenting or getting an emergency tarp installed? We can prepare a checklist to hand to your adjuster and contractor before the inspection.",
+        ],
+      },
     ],
   },
   {
@@ -122,6 +164,13 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 6,
     tags: ["Exteriors", "Siding", "Energy"],
     sections: [
+      {
+        heading: "Introduction",
+        body: [
+          "Siding is both style and armor. A thoughtful siding upgrade improves energy performance, reduces maintenance, and increases curb appeal.",
+          "This piece covers system choice, moisture control, trim, and coordinating gutters and grading so your investment looks great and performs well.",
+        ],
+      },
       {
         heading: "Choose the right siding system",
         body: [
@@ -157,6 +206,21 @@ export const BLOG_POSTS: BlogPost[] = [
           "Ask for touch-up kit, spare panels, and maintenance guide for future repairs.",
         ],
       },
+      {
+        heading: "Project checklist",
+        body: [
+          "Even reveals and consistent caulking",
+          "Properly flashed penetrations",
+          "Trim and vent installation verified",
+          "Touch-up kit and spare panels provided",
+        ],
+      },
+      {
+        heading: "Want a comparison?",
+        body: [
+          "If you’d like, we can create a side-by-side cost vs. performance comparison (fiber cement vs insulated vinyl) so you can see lifecycle costs and resale impact.",
+        ],
+      },
     ],
   },
   {
@@ -170,6 +234,13 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 5,
     tags: ["Decks", "Outdoor Living", "Guides"],
     sections: [
+      {
+        heading: "Introduction",
+        body: [
+          "A well-designed deck expands living space and improves property enjoyment. In Indiana, frost depth, drainage, and seasonal temperature swings shape footing and material choices.",
+          "This guide takes you through structure, decking, fasteners, railings, lighting, drainage, and code/inspection steps.",
+        ],
+      },
       {
         heading: "Structure first: footings and framing",
         body: [
@@ -205,6 +276,21 @@ export const BLOG_POSTS: BlogPost[] = [
           "Expect a clean site: magnet sweeps, trash removal, and a final fastener/rail check before handoff.",
         ],
       },
+      {
+        heading: "Quick reference",
+        body: [
+          "Engineer footings to local frost depth",
+          "Use proper post bases and corrosion-resistant fasteners",
+          "Provide ventilation and drainage for the substructure",
+          "Schedule footing and framing inspections",
+        ],
+      },
+      {
+        heading: "Want a worksheet?",
+        body: [
+          "I can create a printable deck-sizing worksheet (square footage, joist spacing, beam sizes) for permit submission and contractor quotes.",
+        ],
+      },
     ],
   },
   {
@@ -218,6 +304,13 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 6,
     tags: ["Remodels", "Additions", "ROI"],
     sections: [
+      {
+        heading: "Introduction",
+        body: [
+          "Kitchens and bathrooms deliver the strongest returns on remodeling investment when you focus on layout, durable finishes, and properly sized mechanicals.",
+          "This article highlights design moves and materials that increase daily comfort and resale value in Indiana homes.",
+        ],
+      },
       {
         heading: "Plan for flow and storage",
         body: [
@@ -251,6 +344,19 @@ export const BLOG_POSTS: BlogPost[] = [
         body: [
           "Provide appliance specs, valve trim details, paint colors, and tile maintenance notes for future owners.",
           "Capture final photos for listing and warranty records; they help validate workmanship and materials.",
+        ],
+      },
+      {
+        heading: "Owner packet",
+        body: [
+          "Provide appliance manuals, maintenance tips, and an owner’s packet listing paint colors, tile supplier, and warranty info.",
+          "Photograph final installation for listings and for warranty support.",
+        ],
+      },
+      {
+        heading: "ROI tools",
+        body: [
+          "If you want, I can produce a short ROI calculator that estimates resale value bump vs. cost for common kitchen and bath upgrades in Indiana.",
         ],
       },
     ],

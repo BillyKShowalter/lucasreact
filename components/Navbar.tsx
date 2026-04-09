@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { Menu, PhoneCall } from "lucide-react";
 import { NAV_LINKS, BUSINESS } from "@/lib/constants";
@@ -16,15 +16,14 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-40">
       <div className="mx-auto mt-3 w-[92%] max-w-6xl rounded-full border border-white/60 bg-white/80 backdrop-blur-lg shadow-soft">
         <div className="flex items-center justify-between px-5 py-3">
-          <Link href="/" className="flex items-center gap-3 text-primary">
-            <div className="relative h-10 w-28">
-              <Image src="/images/logo.svg" alt="Lucas Construction" fill sizes="120px" className="object-contain" />
-            </div>
-            <div className="leading-tight">
-              <p className="text-sm uppercase tracking-[0.18em] text-accent">Lucas Construction</p>
-              <p className="text-base font-semibold">Terre Haute, IN</p>
-            </div>
-          </Link>
+          <div className="flex flex-col items-center gap-1 text-center">
+            <Link href="/" className="relative w-32 transition-all duration-200 sm:w-40 md:w-48 lg:w-56">
+              <div className="relative h-14 w-full sm:h-16 md:h-18 lg:h-20">
+                <Logo fill variant="dark" className="object-contain" />
+              </div>
+            </Link>
+            <p className="text-xs uppercase tracking-[0.3em] text-accent">Terre Haute, Indiana</p>
+          </div>
 
           <nav className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((link) => (
@@ -43,7 +42,7 @@ export function Navbar() {
 
           <div className="hidden items-center gap-3 md:flex">
             <Button asChild variant="outline" size="sm">
-              <Link href="tel:8122646743">
+              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>
                 <PhoneCall className="h-4 w-4" />
                 Call {BUSINESS.phone}
               </Link>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PhoneCall, PenLine } from "lucide-react";
+import { BUSINESS } from "@/lib/constants";
 
 export function LeadButtons() {
   return (
@@ -14,7 +15,7 @@ export function LeadButtons() {
         Get Free Estimate
       </Link>
       <Link
-        href="tel:8122646743"
+        href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}
         className="flex items-center justify-center rounded-full bg-primary p-3 text-white shadow-soft transition hover:bg-primaryLight"
         aria-label="Call now"
       >
