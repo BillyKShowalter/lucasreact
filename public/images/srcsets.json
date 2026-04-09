@@ -1,0 +1,42 @@
+{
+  "remodel-mid-terre-haute.png": {
+    "webp": "/images/remodel-mid-terre-haute-320.webp 320w, /images/remodel-mid-terre-haute-640.webp 640w, /images/remodel-mid-terre-haute-1024.webp 1024w",
+    "fallback": "/images/remodel-mid-terre-haute-320.png 320w, /images/remodel-mid-terre-haute-640.png 640w, /images/remodel-mid-terre-haute-1024.png 1024w"
+  },
+  "roofing.png": {
+    "webp": "/images/roofing-320.webp 320w, /images/roofing-640.webp 640w, /images/roofing-1024.webp 1024w",
+    "fallback": "/images/roofing-320.png 320w, /images/roofing-640.png 640w, /images/roofing-1024.png 1024w"
+  },
+  "terre-haute-custom-cabinets.png": {
+    "webp": "/images/terre-haute-custom-cabinets-320.webp 320w, /images/terre-haute-custom-cabinets-640.webp 640w, /images/terre-haute-custom-cabinets-1024.webp 1024w",
+    "fallback": "/images/terre-haute-custom-cabinets-320.png 320w, /images/terre-haute-custom-cabinets-640.png 640w, /images/terre-haute-custom-cabinets-1024.png 1024w"
+  },
+  "terre-haute-deck-patio.png": {
+    "webp": "/images/terre-haute-deck-patio-320.webp 320w, /images/terre-haute-deck-patio-640.webp 640w, /images/terre-haute-deck-patio-1024.webp 1024w",
+    "fallback": "/images/terre-haute-deck-patio-320.png 320w, /images/terre-haute-deck-patio-640.png 640w, /images/terre-haute-deck-patio-1024.png 1024w"
+  },
+  "terre-haute-deck.png": {
+    "webp": "/images/terre-haute-deck-320.webp 320w, /images/terre-haute-deck-640.webp 640w, /images/terre-haute-deck-1024.webp 1024w",
+    "fallback": "/images/terre-haute-deck-320.png 320w, /images/terre-haute-deck-640.png 640w, /images/terre-haute-deck-1024.png 1024w"
+  },
+  "terre-haute-indiana-home-remodelers.png": {
+    "webp": "/images/terre-haute-indiana-home-remodelers-320.webp 320w, /images/terre-haute-indiana-home-remodelers-640.webp 640w, /images/terre-haute-indiana-home-remodelers-1024.webp 1024w",
+    "fallback": "/images/terre-haute-indiana-home-remodelers-320.png 320w, /images/terre-haute-indiana-home-remodelers-640.png 640w, /images/terre-haute-indiana-home-remodelers-1024.png 1024w"
+  },
+  "terre-haute-indiana-kitchen-renovation.png": {
+    "webp": "/images/terre-haute-indiana-kitchen-renovation-320.webp 320w, /images/terre-haute-indiana-kitchen-renovation-640.webp 640w, /images/terre-haute-indiana-kitchen-renovation-1024.webp 1024w",
+    "fallback": "/images/terre-haute-indiana-kitchen-renovation-320.png 320w, /images/terre-haute-indiana-kitchen-renovation-640.png 640w, /images/terre-haute-indiana-kitchen-renovation-1024.png 1024w"
+  },
+  "terre-haute-roofing-siding.png": {
+    "webp": "/images/terre-haute-roofing-siding-320.webp 320w, /images/terre-haute-roofing-siding-640.webp 640w, /images/terre-haute-roofing-siding-1024.webp 1024w",
+    "fallback": "/images/terre-haute-roofing-siding-320.png 320w, /images/terre-haute-roofing-siding-640.png 640w, /images/terre-haute-roofing-siding-1024.png 1024w"
+  },
+  "wabash-valley-new-residential-construction.png": {
+    "webp": "/images/wabash-valley-new-residential-construction-320.webp 320w, /images/wabash-valley-new-residential-construction-640.webp 640w, /images/wabash-valley-new-residential-construction-1024.webp 1024w",
+    "fallback": "/images/wabash-valley-new-residential-construction-320.png 320w, /images/wabash-valley-new-residential-construction-640.png 640w, /images/wabash-valley-new-residential-construction-1024.png 1024w"
+  },
+  "wabash-valley-patio.png": {
+    "webp": "/images/wabash-valley-patio-320.webp 320w, /images/wabash-valley-patio-640.webp 640w, /images/wabash-valley-patio-1024.webp 1024w",
+    "fallback": "/images/wabash-valley-patio-320.png 320w, /images/wabash-valley-patio-640.png 640w, /images/wabash-valley-patio-1024.png 1024w"
+  }
+}
