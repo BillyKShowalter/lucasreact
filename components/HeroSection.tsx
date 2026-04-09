@@ -1,27 +1,13 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
+import { LeadCaptureForm } from './LeadCaptureForm';
 
-const HeroSection: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-  });
+type HeroSectionProps = {
+  poster?: string;
+};
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    // Execute backend route to send email/alert
-    // keep this minimal for now - caller can wire to app/api/contact/route
-    console.log('Submitting Lead:', formData);
-    // Optionally navigate after submit
-    // window.location.href = '/portfolio';
-  };
-
+const HeroSection: React.FC<HeroSectionProps> = ({ poster = '/images/remodel-mid-terre-haute.png' }) => {
   return (
     <div className="relative h-screen w-full overflow-hidden flex items-center justify-center">
       {/* 4K Cinematic Video Background */}
@@ -30,8 +16,10 @@ const HeroSection: React.FC = () => {
         loop
         muted
         playsInline
+        poster={poster}
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
       >
+        <source src="/videos/hero-loop.webm" type="video/webm" />
         <source src="/videos/hero-loop.mp4" type="video/mp4" />
       </video>
 
@@ -70,38 +58,14 @@ const HeroSection: React.FC = () => {
             Enter your details below to skip the wait line.
           </p>
 
-          <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
-            <input
-              type="text"
-              name="name"
-              placeholder="Full Name"
-              required
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg bg-white/95 text-slate-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              required
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg bg-white/95 text-slate-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Phone Number (Optional)"
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg bg-white/95 text-slate-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-
-            <button
-              type="submit"
-              className="w-full py-4 mt-2 font-bold text-white transition-all duration-300 rounded-lg bg-blue-600 hover:bg-blue-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              GET YOUR FREE ESTIMATE
-            </button>
-          </form>
+          <LeadCaptureForm
+            includeMessageField={false}
+            defaultMessage="Hero video lead capture"
+            buttonText="GET YOUR FREE ESTIMATE"
+            formClassName="flex flex-col space-y-4"
+            fieldClassName="w-full px-4 py-3 rounded-lg bg-white/95 text-slate-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            buttonClassName="w-full py-4 mt-2 font-bold text-white transition-all duration-300 rounded-lg bg-blue-600 hover:bg-blue-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
           {/* Trust Badges */}
           <div className="mt-6 pt-4 border-t border-white/20">
