@@ -29,14 +29,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="flex gap-3">
-          <Link href="/#" aria-label="Social link" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <Link href="/#" aria-label="Social link" className="rounded-full border border-gray-200 p-2 hover:border-secondary">
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
+        {/* Social links temporarily removed per request. */}
       </div>
       <div className="border-t border-gray-200 bg-background">
         <div className="container flex flex-col gap-2 py-4 text-xs text-accent sm:flex-row sm:items-center sm:justify-between">
