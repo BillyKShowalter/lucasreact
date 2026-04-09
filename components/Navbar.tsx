@@ -14,15 +14,14 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto mt-3 w-[92%] max-w-6xl rounded-full border border-white/60 bg-white/80 backdrop-blur-lg shadow-soft">
+      <div className="mx-auto mt-6 w-[95%] max-w-7xl rounded-2xl border border-white/10 bg-black/40 backdrop-blur-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-between px-5 py-3">
-          <div className="flex flex-col items-center gap-1 text-center">
-            <Link href="/" className="relative w-32 transition-all duration-200 sm:w-40 md:w-48 lg:w-56">
-              <div className="relative h-14 w-full sm:h-16 md:h-18 lg:h-20">
-                <Logo fill variant="dark" className="object-contain" />
+          <div className="flex items-center gap-4">
+            <Link href="/" className="relative transition-opacity hover:opacity-80">
+              <div className="relative h-10 w-32 sm:h-12 sm:w-40 md:w-48">
+                <Logo fill variant="white" className="object-contain" />
               </div>
             </Link>
-            <p className="text-xs uppercase tracking-[0.3em] text-accent">Terre Haute, Indiana</p>
           </div>
 
           <nav className="hidden items-center gap-6 md:flex">
@@ -31,8 +30,8 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm font-medium text-accent transition hover:text-primary",
-                  pathname === link.href && "text-primary",
+                  "text-sm font-light tracking-wide text-gray-300 transition-colors hover:text-white",
+                  pathname === link.href && "text-white font-medium",
                 )}
               >
                 {link.label}
@@ -41,14 +40,14 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <Button asChild variant="outline" size="sm">
-              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>
-                <PhoneCall className="h-4 w-4" />
-                Call {BUSINESS.phone}
+            <Button asChild variant="ghost" size="sm" className="text-gray-300 hover:text-white">
+              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="tracking-wider">
+                <PhoneCall className="h-4 w-4 mr-2" />
+                {BUSINESS.phone}
               </Link>
             </Button>
-            <Button asChild size="sm">
-              <Link href="/contact">Get Free Estimate</Link>
+            <Button asChild size="sm" className="bg-blue-600 text-white hover:bg-blue-500 tracking-widest uppercase text-xs">
+              <Link href="/contact">Request Access</Link>
             </Button>
           </div>
 
