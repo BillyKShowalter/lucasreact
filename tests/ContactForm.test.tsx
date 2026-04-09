@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/ContactForm";
 
 describe("ContactForm", () => {
   beforeEach(() => {
-    // @ts-ignore - global fetch mock
+    // @ts-expect-error - global fetch mock
     global.fetch = vi.fn(() => Promise.resolve({ ok: true }));
   });
 

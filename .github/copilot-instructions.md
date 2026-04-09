@@ -27,7 +27,10 @@ Follow the concrete, repository-specific guidance below when making edits or pro
 - Build / lint
   - npm run build
   - npm run lint (uses ESLint)
-- There are no test scripts in package.json. If you add tests, update `package.json` scripts accordingly.
+- Test
+  - npm test (runs vitest once)
+  - npm run test:watch (runs vitest in watch mode)
+  - Tests live in the `tests/` directory and use vitest + @testing-library/react (React 19 compatible v16).
 
 ## Integration points & gotchas
 
