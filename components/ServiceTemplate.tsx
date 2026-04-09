@@ -87,7 +87,7 @@ export function ServiceTemplate({ title, description, heroImage, highlights, bul
             <div className="flex items-center gap-2 text-sm uppercase tracking-[0.3em] text-white/80">
               <Hammer className="h-4 w-4" /> Trusted Craft
             </div>
-            <h3 className="text-2xl font-semibold">What to expect</h3>
+            <h2 className="text-2xl font-semibold">What to expect</h2>
             <ul className="space-y-2 text-white/85">
               {bulletsFinal.map((item) => (
                 <li key={item} className="flex items-start gap-2">
@@ -172,7 +172,7 @@ export function ServiceTemplate({ title, description, heroImage, highlights, bul
 
         <div className="space-y-3">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Why Us</p>
-          <h3 className="text-2xl font-semibold text-primary">Clean sites, proactive updates, protected homes</h3>
+          <h2 className="text-2xl font-semibold text-primary">Clean sites, proactive updates, protected homes</h2>
           <p className="text-accent">
             Crew leads provide daily check-ins, photo updates, and keep landscaping safe with tarps, decking
             protection, and magnetic sweeps.

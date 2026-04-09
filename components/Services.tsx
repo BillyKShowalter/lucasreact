@@ -53,7 +53,7 @@ export function Services() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.08 * idx }}
-                  className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-card"
+                  className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-card transition-shadow hover:shadow-card-hover"
                 >
                   <div className="relative h-40 w-full overflow-hidden">
                     <Link
@@ -79,12 +79,12 @@ export function Services() {
                   </div>
                   <div className="flex h-full flex-col gap-3 p-5">
                     <div className="flex items-center justify-between">
-                      <Link href={service.href} className="text-xl font-semibold text-primary">
-                        {service.title}
-                      </Link>
+                      <h3 className="text-xl font-semibold text-primary">
+                        <Link href={service.href}>{service.title}</Link>
+                      </h3>
                       <ArrowUpRight className="h-5 w-5 text-secondary" />
                     </div>
-                    <p className="text-sm leading-relaxed text-accent">{service.description}</p>
+                    <p className="line-clamp-3 text-sm leading-relaxed text-accent">{service.description}</p>
                     <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-background">
                       {(() => {
                         const s = buildSrcsets(service.thumbnail ?? service.image);
