@@ -10,6 +10,20 @@ import { Button } from "@/components/ui/button";
 type Service = (typeof SERVICES)[number];
 
 export function Services() {
+  const buildSrcsets = (imagePath?: string | null) => {
+    if (!imagePath) return null;
+    // expect paths like /images/name.ext
+    const m = imagePath.match(/^\/images\/(.+)\.(png|jpe?g|webp)$/i);
+    if (!m) return null;
+    const basename = m[1];
+    const ext = m[2];
+    const widths = [320, 640, 1024];
+    const webp = widths.map((w) => `/images/${basename}-${w}.webp ${w}w`).join(', ');
+    const fallback = widths.map((w) => `/images/${basename}-${w}.${ext} ${w}w`).join(', ');
+    const largestFallback = `/images/${basename}-1024.${ext}`;
+    return { webp, fallback, largestFallback };
+  };
+
   return (
     <section id="services" className="section">
       <div className="container">
@@ -72,15 +86,40 @@ export function Services() {
                     </div>
                     <p className="text-sm leading-relaxed text-accent">{service.description}</p>
                     <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-background">
-                      <Image
-                        src={service.thumbnail ?? service.image}
-                        alt={`${service.title} project preview`}
-                        width={640}
-                        height={96}
-                        className="h-24 w-full object-cover"
-                        sizes="(min-width: 1024px) 320px, 100vw"
-                        priority={false}
-                      />
+                      {(() => {
+                        const s = buildSrcsets(service.thumbnail ?? service.image);
+                        if (s) {
+                          return (
+                            <picture>
+                              <source type="image/webp" srcSet={s.webp} sizes="(min-width: 1024px) 320px, 100vw" />
+                              <img
+                                src={s.largestFallback}
+                                srcSet={s.fallback}
+                                alt={`${service.title} project preview`}
+                                width={640}
+                                height={360}
+                                className="h-36 w-full object-cover"
+                              />
+                            </picture>
+                          );
+                        }
+                        return (
+                          <Image
+                            src={service.thumbnail ?? service.image}
+                            alt={`${service.title} project preview`}
+                            width={640}
+                            height={360}
+                            className="h-36 w-full object-cover"
+                            sizes="(min-width: 1024px) 320px, 100vw"
+                            priority={false}
+                            style={
+                              service.focalPoint
+                                ? { objectPosition: `${service.focalPoint.x}% ${service.focalPoint.y}%` }
+                                : undefined
+                            }
+                          />
+                        );
+                      })()}
                     </div>
                     <Button asChild variant="outline" size="sm" className="mt-auto">
                       <Link href={service.href}>{service.cta}</Link>
