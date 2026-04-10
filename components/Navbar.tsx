@@ -58,26 +58,26 @@ export function Navbar() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
-                <div className="mt-10 flex flex-col gap-6">
+              <SheetContent className="bg-black/95 text-gray-200 p-6">
+                <div className="mt-4 flex flex-col gap-6">
                   {NAV_LINKS.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-lg font-semibold text-primary",
-                        pathname === link.href ? "text-secondary" : "",
+                        "text-lg font-light tracking-wide text-gray-200 hover:text-white",
+                        pathname === link.href && "text-white font-medium",
                       )}
                     >
                       {link.label}
                     </Link>
                   ))}
-                  <div className="flex flex-col gap-3">
-                    <Button asChild>
-                      <Link href="/contact">Get Free Estimate</Link>
+                  <div className="flex flex-col gap-3 mt-2">
+                    <Button asChild className="w-full" variant="ghost">
+                      <Link href="/contact" className="w-full text-center">Request Access</Link>
                     </Button>
-                    <Button asChild variant="outline">
-                      <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>Call {BUSINESS.phone}</Link>
+                    <Button asChild variant="ghost" className="w-full text-gray-200">
+                      <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="w-full text-center">{BUSINESS.phone}</Link>
                     </Button>
                   </div>
                 </div>
