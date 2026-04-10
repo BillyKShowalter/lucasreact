@@ -14,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto mt-6 w-[95%] max-w-7xl rounded-2xl border border-white/10 bg-black/40 backdrop-blur-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+  <div className="mx-auto mt-4 w-[95%] max-w-7xl rounded-full liquid-glass">
         <div className="flex items-center justify-between px-5 py-3">
           <div className="flex items-center gap-4">
             <Link href="/" className="relative transition-opacity hover:opacity-80">
@@ -40,15 +40,15 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <Button asChild variant="ghost" size="sm" className="text-gray-300 hover:text-white">
+            <Button asChild variant="ghost" size="sm" className="text-primaryLight hover:text-electric transition-colors">
               <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="tracking-wider">
                 <PhoneCall className="h-4 w-4 mr-2" />
                 {BUSINESS.phone}
               </Link>
             </Button>
-            <Button asChild size="sm" className="bg-blue-600 text-white hover:bg-blue-500 tracking-widest uppercase text-xs">
-              <Link href="/contact">Request Access</Link>
-            </Button>
+            <div className="btn-electric-glass text-sm">
+              <Link href="/contact">INITIALIZE ESTIMATE</Link>
+            </div>
           </div>
 
           <div className="flex md:hidden">
