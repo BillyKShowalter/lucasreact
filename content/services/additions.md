@@ -4,8 +4,8 @@ slug: "additions"
 description: "Expand your living space with carefully planned additions — from design to finish."
 cta: "Schedule an addition consultation"
 href: "/services/additions"
-image: "/images/terre-haute-indiana-home-remodelers.png"
-thumbnail: "/images/remodel-mid-terre-haute.png"
+image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop"
 fullIntro: "Home additions demand careful coordination between foundation, framing, insulation, and finishes. We handle the permitting, structural engineering coordination, and the trade schedule so your addition feels like a natural part of the home."
 whatWeDo:
   - "Room additions: bump-outs, sunrooms, and family rooms"
@@ -52,7 +52,6 @@ Home additions demand careful coordination between foundation, framing, insulati
 ## Typical timeline
 
 Small bump-outs: 4–6 weeks
-
 Full second-story additions: 12–20+ weeks (depends on permitting and inspections)
 
 ## Maintenance
