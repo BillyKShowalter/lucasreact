@@ -1,19 +1,18 @@
-import { LucideIcon, BadgeCheck, ShieldCheck, MapPin, PhoneCall } from "lucide-react";
+import { BadgeCheck, ShieldCheck, MapPin, PhoneCall, Award } from "lucide-react";
 
 export const BUSINESS = {
   name: "Lucas Construction",
   owner: "Patrick Lucas",
   tagline: "Terre Haute’s Exterior & Construction Experts",
   phone: "812-264-6743",
-  email: "PatLucas1978@gmail.com", // Updated to Patrick's email
-  address: "2671 E Dallas Dr",     // Added physical address
+  email: "PatLucas1978@gmail.com",
+  address: "2671 E Dallas Dr",
   city: "Terre Haute",
   state: "IN",
   zip: "47802",
   location: "Terre Haute, Indiana",
   siteUrl: "https://lucasconstructionin.com",
-  googleMaps:
-    "https://www.google.com/maps/place/Terre+Haute,+IN",
+  googleMaps: "https://www.google.com/maps/place/Terre+Haute,+IN",
   serviceAreas: [
     "Terre Haute",
     "Brazil",
@@ -26,22 +25,23 @@ export const BUSINESS = {
   ],
 };
 
-
-
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/blog", label: "Blog" },
   { href: "/services/roofing", label: "Services" },
   { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
-type IconRef = LucideIcon;
+import type React from "react";
+
+type IconRef = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 export const TRUST_POINTS: { title: string; icon: IconRef; description: string }[] = [
   { title: "5-Star Rated", icon: BadgeCheck, description: "Local reviews for craftsmanship and service." },
   { title: "Licensed & Insured", icon: ShieldCheck, description: "Fully covered crews on every project." },
   { title: "Locally Owned", icon: MapPin, description: "Proudly serving Wabash Valley homeowners." },
+  { title: "A+ BBB Rating", icon: Award, description: "Recognized for uncompromising integrity and absolute client commitment." },
   { title: "Free Estimates", icon: PhoneCall, description: "Fast scheduling with clear, written proposals." },
 ];
 
@@ -54,9 +54,7 @@ export type ServiceEntry = {
   highlight: boolean;
   image: string;
   thumbnail: string;
-  // Optional focal point to control image cropping (percent values 0-100)
   focalPoint?: { x: number; y: number };
-  // Extended editable copy for service pages
   fullIntro?: string;
   whatWeDo?: string[];
   process?: string[];
@@ -73,11 +71,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book roofing assessment",
     href: "/services/roofing",
     highlight: true,
-  image: "/images/roofing.png",
-  thumbnail: "/images/terre-haute-roofing-siding.png",
-  focalPoint: { x: 50, y: 35 },
-    fullIntro:
-      "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
+    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 35 },
+    fullIntro: "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
     whatWeDo: [
       "Full tear-off and single-layer replacements with Class 3/4 shingle options",
       "Emergency storm tarping and insurance claim documentation",
@@ -109,11 +106,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Plan your remodel",
     href: "/services/additions",
     highlight: false,
-  image: "/images/terre-haute-indiana-home-remodelers.png",
-  thumbnail: "/images/remodel-mid-terre-haute.png",
-  focalPoint: { x: 50, y: 40 },
-    fullIntro:
-      "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 40 },
+    fullIntro: "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
     whatWeDo: [
       "Complete kitchen and bath remodels, second-story additions, and garage-to-living conversions",
       "Permit pull, inspector coordination, and multi-trade scheduling",
@@ -140,11 +136,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Discuss your build",
     href: "/services/new-construction",
     highlight: false,
-  image: "/images/wabash-valley-new-residential-construction.png",
-  thumbnail: "/images/wabash-valley-new-residential-construction.png",
-  focalPoint: { x: 50, y: 45 },
-    fullIntro:
-      "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 45 },
+    fullIntro: "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
     whatWeDo: [
       "Turnkey new homes, ADUs, and small residential builds",
       "Subcontractor management, scheduling, and inspections",
@@ -167,11 +162,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Design your deck",
     href: "/services/decks",
     highlight: false,
-  image: "/images/terre-haute-deck.png",
-  thumbnail: "/images/terre-haute-deck-patio.png",
-  focalPoint: { x: 50, y: 45 },
-    fullIntro:
-      "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
+    image: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 45 },
+    fullIntro: "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
     whatWeDo: [
       "Custom deck design, composite or pressure-treated wood, rail systems",
       "Lighting, railings (aluminum, cable, glass), and under-deck drainage",
@@ -194,11 +188,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book a design consult",
     href: "/services/kitchen-bath-remodels",
     highlight: false,
-  image: "/images/terre-haute-indiana-kitchen-renovation.png",
-  thumbnail: "/images/terre-haute-indiana-kitchen-renovation.png",
-  focalPoint: { x: 50, y: 45 },
-    fullIntro:
-      "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
+    image: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 45 },
+    fullIntro: "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
     whatWeDo: [
       "Full kitchen and bathroom remodels, cabinetry installs, plumbing and electrical upgrades",
       "Ventilation upgrades (properly sized, ducted fans), lighting design, and cabinetry hardware",
@@ -220,11 +213,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Design your patio",
     href: "/services/patios",
     highlight: false,
-  image: "/images/terre-haute-deck-patio.png",
-  thumbnail: "/images/wabash-valley-patio.png",
-  focalPoint: { x: 50, y: 45 },
-    fullIntro:
-      "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
+    image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 45 },
+    fullIntro: "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
     whatWeDo: [
       "Paver patios, concrete slabs, seat walls, fire features, and integrated lighting",
       "Drainage solutions and grading to protect foundations",
@@ -247,11 +239,10 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Customize your cabinets",
     href: "/services/custom-cabinets",
     highlight: false,
-  image: "/images/terre-haute-custom-cabinets.png",
-  thumbnail: "/images/terre-haute-custom-cabinets.png",
-  focalPoint: { x: 50, y: 35 },
-    fullIntro:
-      "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
+    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2000&auto=format&fit=crop",
+    thumbnail: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
+    focalPoint: { x: 50, y: 35 },
+    fullIntro: "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
     whatWeDo: [
       "Full custom cabinetry, semi-custom lines, and retrofit inserts",
       "Built-in media walls, mudroom storage, and pantry systems",
@@ -270,10 +261,10 @@ export const SERVICES: ServiceEntry[] = [
 ];
 
 export const HERO_IMAGES = [
-  "/images/terre-haute-roofing-siding.png",
-  "/images/roofing.png",
-  "/images/remodel-mid-terre-haute.png",
-  "/images/terre-haute-indiana-kitchen-renovation.png",
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=2500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=2500&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2500&auto=format&fit=crop",
 ];
 
 export type ProjectEntry = {
@@ -290,10 +281,9 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Impact-resistant roof replacement",
     location: "Terre Haute, IN",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1400&q=80",
     category: "Roof Replacement",
-    summary:
-      "Whole-roof tear-off, Class 4 shingles, ice/water shield, and aluminum gutters with daily magnetic sweeps so the yard stays clean.",
+    summary: "Whole-roof tear-off, Class 4 shingles, ice/water shield, and aluminum gutters with daily magnetic sweeps so the yard stays clean.",
     year: "2025",
   },
   {
@@ -301,8 +291,7 @@ export const PROJECTS: ProjectEntry[] = [
     location: "Brazil, IN",
     image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&q=80",
     category: "Exteriors",
-    summary:
-      "Board-and-batten fiber cement panels, custom trims, and painted fascia—sealed seams and vented soffits keep moisture out for decades.",
+    summary: "Board-and-batten fiber cement panels, custom trims, and painted fascia—sealed seams and vented soffits keep moisture out for decades.",
     year: "2024",
   },
   {
@@ -310,24 +299,22 @@ export const PROJECTS: ProjectEntry[] = [
     location: "Clinton, IN",
     image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=80",
     category: "Remodel",
-    summary:
-      "Open-concept addition with floating island, walk-in pantry, and custom cabinetry—electrical, plumbing, and trim all documented in the daily log.",
+    summary: "Open-concept addition with floating island, walk-in pantry, and custom cabinetry—electrical, plumbing, and trim all documented in the daily log.",
     year: "2025",
   },
   {
     title: "Composite deck with lighting",
     location: "Seelyville, IN",
-    image: "/images/terre-haute-deck-patio.png",
+    image: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?auto=format&fit=crop&w=1400&q=80",
     focalPoint: { x: 50, y: 45 },
     category: "Decks",
-    summary:
-      "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
+    summary: "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
     year: "2024",
   },
   {
     title: "Patio & paver installation",
     location: "Vigo County, IN",
-    image: "/images/wabash-valley-patio.png",
+    image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&fit=crop&w=1400&q=80",
     focalPoint: { x: 50, y: 40 },
     category: "Patio",
     summary: "Paver patio with fire feature, integrated lighting, and engineered drainage.",
@@ -339,20 +326,17 @@ export const TESTIMONIALS = [
   {
     name: "Sarah M.",
     role: "Roof Replacement",
-    quote:
-      "Lucas Construction finished our roof in a day, kept the yard spotless, and the new gutters look fantastic. Clear communication from start to finish.",
+    quote: "Lucas Construction finished our roof in a day, kept the yard spotless, and the new gutters look fantastic. Clear communication from start to finish.",
   },
   {
     name: "David & Erin L.",
     role: "Kitchen + Addition",
-    quote:
-      "They hit every milestone and kept us in the loop with photos. The addition blends seamlessly with the original home.",
+    quote: "They hit every milestone and kept us in the loop with photos. The addition blends seamlessly with the original home.",
   },
   {
     name: "Marcus J.",
     role: "Deck Build",
-    quote:
-      "The crew was meticulous—hidden fasteners, perfect railing lines, and built-in lighting that makes evenings outside amazing.",
+    quote: "The crew was meticulous—hidden fasteners, perfect railing lines, and built-in lighting that makes evenings outside amazing.",
   },
 ];
 
