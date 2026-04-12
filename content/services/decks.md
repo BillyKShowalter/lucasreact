@@ -4,8 +4,8 @@ slug: "decks"
 description: "Custom decks and outdoor living spaces designed for you and built to last."
 cta: "Get a deck estimate"
 href: "/services/decks"
-image: "/images/remodel-mid-terre-haute.png"
-thumbnail: "/images/terre-haute-indiana-home-remodelers.png"
+image: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=800&auto=format&fit=crop"
 fullIntro: "Outdoor living expands your usable square footage and enhances your home's lifestyle. We design and build pressure-treated, composite, or tropical hardwood decks with hidden fasteners, code-compliant footings, and durable rail systems."
 whatWeDo:
   - "Custom deck design and permitting"
@@ -50,7 +50,6 @@ Outdoor living expands your usable square footage and enhances your home's lifes
 ## Typical timeline
 
 Small decks: 1–2 weeks
-
 Larger designs or pergolas: 2–4 weeks
 
 ## Maintenance
