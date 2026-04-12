@@ -2,9 +2,14 @@ import { LucideIcon, BadgeCheck, ShieldCheck, MapPin, PhoneCall } from "lucide-r
 
 export const BUSINESS = {
   name: "Lucas Construction",
+  owner: "Patrick Lucas",
   tagline: "Terre Haute’s Exterior & Construction Experts",
   phone: "812-264-6743",
-  email: "contact@lucasconstruction.com",
+  email: "PatLucas1978@gmail.com", // Updated to Patrick's email
+  address: "2671 E Dallas Dr",     // Added physical address
+  city: "Terre Haute",
+  state: "IN",
+  zip: "47802",
   location: "Terre Haute, Indiana",
   siteUrl: "https://lucasconstructionin.com",
   googleMaps:
@@ -20,6 +25,8 @@ export const BUSINESS = {
     "Greencastle",
   ],
 };
+
+
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
