@@ -4,8 +4,8 @@ slug: "new-construction"
 description: "From ground-up builds to custom floorplans — we manage the full build process."
 cta: "Discuss a new build"
 href: "/services/new-construction"
-image: "/images/wabash-valley-new-residential-construction.png"
-thumbnail: "/images/wabash-valley-new-residential-construction.png"
+image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800&auto=format&fit=crop"
 fullIntro: "New construction is where planning, scheduling, and quality control deliver the highest value. We offer transparent budgets, phased milestones, and experienced subs so your new home is delivered on time and built to last."
 whatWeDo:
   - "Complete site prep, foundations, and rough framing"
@@ -48,7 +48,6 @@ New construction is where planning, scheduling, and quality control deliver the 
 ## Typical timeline
 
 Small builds: 6–9 months
-
 Full custom homes: 9–18+ months
 
 ## Maintenance & handoff

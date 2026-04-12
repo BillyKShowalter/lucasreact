@@ -4,8 +4,8 @@ slug: "custom-cabinets"
 description: "Made-to-fit cabinetry and built-in millwork to elevate your kitchen and storage solutions."
 cta: "Request cabinet quote"
 href: "/services/custom-cabinets"
-image: "/images/terre-haute-custom-cabinets.png"
-thumbnail: "/images/terre-haute-custom-cabinets.png"
+image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop"
 fullIntro: "Custom cabinets provide the right fit, function, and finish for kitchens, baths, and storage solutions. We offer custom design, finish options, and high-quality hardware for durable, beautiful cabinets."
 whatWeDo:
   - "Full custom cabinet builds and installation"
@@ -48,7 +48,6 @@ Custom cabinets provide the right fit, function, and finish for kitchens, baths,
 ## Typical timeline
 
 Standard cabinetry builds: 4–8 weeks
-
 Finish times vary with staining and on-site adjustments
 
 ## Maintenance

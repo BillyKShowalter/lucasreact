@@ -4,8 +4,8 @@ slug: "patios"
 description: "Outdoor patios, paver installations, and hardscapes for durable outdoor enjoyment."
 cta: "Request patio estimate"
 href: "/services/patios"
-image: "/images/terre-haute-indiana-home-remodelers.png"
-thumbnail: "/images/remodel-mid-terre-haute.png"
+image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=800&auto=format&fit=crop"
 fullIntro: "Patios and hardscapes increase usable outdoor space while providing durable, low-maintenance surfaces. We install pavers, concrete patios, and retain walls with proper drainage and compaction to avoid future settlement."
 whatWeDo:
   - "Paver patios, concrete pours, and retaining walls"
@@ -48,7 +48,6 @@ Patios and hardscapes increase usable outdoor space while providing durable, low
 ## Typical timeline
 
 Small patios: 2–5 days
-
 Larger hardscapes: 1–2+ weeks
 
 ## Maintenance

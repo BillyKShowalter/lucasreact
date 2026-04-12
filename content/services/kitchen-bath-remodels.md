@@ -4,8 +4,8 @@ slug: "kitchen-bath-remodels"
 description: "Thoughtful kitchen and bathroom remodels focused on function, lasting materials, and elegant finishes."
 cta: "Request remodel consultation"
 href: "/services/kitchen-bath-remodels"
-image: "/images/terre-haute-indiana-kitchen-renovation.png"
-thumbnail: "/images/terre-haute-indiana-kitchen-renovation.png"
+image: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=800&auto=format&fit=crop"
 fullIntro: "Kitchens and baths are high-use spaces that need durable build-ups and timeless design. We coordinate plumbing, electrical, cabinetry, tile, and finishes so the final space is beautiful and reliable."
 whatWeDo:
   - "Full kitchen remodels, cabinet refacing, and bathroom gut rehabs"
@@ -48,7 +48,6 @@ Kitchens and baths are high-use spaces that need durable build-ups and timeless 
 ## Typical timeline
 
 Small bathroom: 2–4 weeks
-
 Kitchen remodel: 6–12 weeks
 
 ## Maintenance

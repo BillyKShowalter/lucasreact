@@ -4,8 +4,8 @@ slug: "roofing"
 description: "Precision roof replacement, repairs, gutters and siding built to withstand Indiana seasons."
 cta: "Book roofing assessment"
 href: "/services/roofing"
-image: "/images/roofing.png"
-thumbnail: "/images/terre-haute-roofing-siding.png"
+image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2000&auto=format&fit=crop"
+thumbnail: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=800&auto=format&fit=crop"
 fullIntro: "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together."
 whatWeDo:
   - "Full tear-off and single-layer replacements with Class 3/4 shingle options"
@@ -55,9 +55,7 @@ A reliable roof and properly detailed exterior are the first line of defense aga
 ## Typical timeline
 
 Small repairs: 1–2 days
-
 Replacements: 1–3 days (depending on tear-off & size)
-
 Siding projects: 3–7+ days
 
 ## Maintenance & warranty
