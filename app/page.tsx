@@ -2,7 +2,6 @@ import { BUSINESS } from "@/lib/constants";
 import HeroSection from "@/components/HeroSection";
 import { TrustBar } from "@/components/TrustBar";
 import { Services } from "@/components/Services";
-import { Projects } from "@/components/Projects";
 import Showcase from "@/components/Showcase";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
@@ -20,8 +19,8 @@ export default function Home() {
       <SplashScreen />
 
       <div className="space-y-24 pb-24">
-        {/* Your existing Hero Section */}
-        <HeroSection videoSrc="/videos/hero-loop.mp4" poster="/images/hero-poster-hq.jpg" />
+  {/* Your existing Hero Section */}
+  <HeroSection />
         
         <TrustBar />
         <Services />
@@ -47,8 +46,8 @@ export default function Home() {
                 <Link href="/contact" className="btn-electric-glass px-8 py-4 text-xs font-bold tracking-widest uppercase">
                   REQUEST CONSULTATION
                 </Link>
-                <Button asChild size=\"lg\" variant=\"ghost\" className=\"text-primaryLight hover:text-electric transition-colors border border-white/10 bg-white/5 backdrop-blur-md px-8 py-4 h-auto\">
-                  <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className=\"tracking-wide text-xs font-bold uppercase\">Call {BUSINESS.phone}</Link>
+                <Button asChild size="lg" variant="ghost" className="text-primaryLight hover:text-electric transition-colors border border-white/10 bg-white/5 backdrop-blur-md px-8 py-4 h-auto">
+                  <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="tracking-wide text-xs font-bold uppercase">Call {BUSINESS.phone}</Link>
                 </Button>
               </div>
             </div>

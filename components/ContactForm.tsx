@@ -59,6 +59,7 @@ export function ContactForm() {
         setStatus("error");
       }
     } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };

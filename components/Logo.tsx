@@ -2,11 +2,10 @@ import React from "react";
 
 type LogoProps = {
   className?: string;
-  wordmark?: boolean; // Kept so it doesn't break your Navbar/Footer imports
   title?: string;
 };
 
-export default function Logo({ className = "", wordmark = true, title = "Lucas Construction" }: LogoProps) {
+export default function Logo({ className = "", title = "Lucas Construction" }: LogoProps) {
   return (
     <svg
       role="img"

@@ -1,3 +1,19 @@
+export type BlogPostSection = {
+  heading: string;
+  body: string[];
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  coverImage: string;
+  date: string;
+  readMinutes: number;
+  tags: string[];
+  sections: BlogPostSection[];
+};
+
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "roof-replacement-checklist-terre-haute",
@@ -356,3 +372,10 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+export function getAllPosts() {
+  return BLOG_POSTS;
+}
+
+export function getPostBySlug(slug: string) {
+  return BLOG_POSTS.find((post) => post.slug === slug);
+}

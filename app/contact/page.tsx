@@ -15,15 +15,9 @@ export default function ContactPage() {
   return (
     <>
       <InnerPageHero 
-        badge="Initiate"
-        title={
-          <>
-            Secure Your <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Timeline.</span>
-          </>
-        }
-        subtitle="Reach out to schedule your site visit. We respond to all inquiries within 24 hours."
-        // Using a premium architectural blueprint image for the background
-        imageSrc="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2500&auto=format&fit=crop"
+        title="Let's build something."
+        description="Whether you need a full remodel, a new deck, or an emergency roof repair, our Terre Haute crew is ready. Reach out below for a free, transparent estimate."
+        image="/images/wabash-valley-new-residential-construction-1024.webp"
       />
 
       <section className="py-24 relative z-10 bg-background">

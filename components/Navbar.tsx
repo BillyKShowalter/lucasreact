@@ -19,7 +19,7 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <Link href="/" className="relative transition-opacity hover:opacity-80">
               <div className="relative h-10 w-32 sm:h-12 sm:w-40 md:w-48">
-                <Logo fill variant="white" className="object-contain" />
+                <Logo className="object-contain" />
               </div>
             </Link>
           </div>

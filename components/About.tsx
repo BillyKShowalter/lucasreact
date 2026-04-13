@@ -45,7 +45,7 @@ export function About() {
                 <p className="text-[10px] uppercase tracking-[0.3em] text-electric font-bold">Locally Rooted</p>
               </div>
               <h3 className="text-2xl sm:text-3xl font-light leading-tight tracking-tight text-white mb-4">
-                "We don't just work in the Wabash Valley. We live here. Our reputation is built on every nail we drive."
+                {`"We don't just work in the Wabash Valley. We live here. Our reputation is built on every nail we drive."`}
               </h3>
               <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-2">
                 <div>
@@ -66,7 +66,7 @@ export function About() {
             <div className="border-b border-white/10 pb-8">
               <div className="flex items-center space-x-4 mb-4">
                 <div className="h-[1px] w-8 bg-electric"></div>
-                <p className="text-xs font-bold uppercase tracking-[0.4em] text-electric">Terre Haute's Choice</p>
+                <p className="text-xs font-bold uppercase tracking-[0.4em] text-electric">Terre Haute&apos;s Choice</p>
               </div>
               <h3 className="text-4xl font-light tracking-tight text-white sm:text-5xl leading-tight">
                 The Commission <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Process</span>

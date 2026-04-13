@@ -39,14 +39,9 @@ export default function ProjectsPage() {
   return (
     <>
       <InnerPageHero
-        badge="Portfolio"
-        title={
-          <>
-            Proof of <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Execution.</span>
-          </>
-        }
-        subtitle="Roof replacements, custom cabinetry, additions, and outdoor living spaces built without compromise across the Wabash Valley."
-        imageSrc="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2500&auto=format&fit=crop"
+        title="Our Craftsmanship"
+        description="Browse our recent work across the Wabash Valley. From custom cabinetry to full-scale residential construction, we build to outlast the Indiana weather."
+        image="/images/terre-haute-custom-cabinets-1024.webp"
       />
 
       <section className="py-24 relative z-10 bg-background border-b border-white/5">

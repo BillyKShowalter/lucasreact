@@ -17,7 +17,7 @@ export function Footer() {
           {/* ========================================= */}
           <div className="flex flex-col gap-6">
             <Link href="/" className="relative h-10 w-48 group transition-transform duration-300 hover:scale-105">
-              <Logo className="h-10 w-48 object-contain object-left drop-shadow-md" wordmark={true} />
+              <Logo className="h-10 w-48 object-contain object-left drop-shadow-md" />
             </Link>
             <p className="text-primaryLight text-sm font-light leading-relaxed max-w-xs">
               Precision engineered spaces across Terre Haute and the Wabash Valley. Zero compromises from foundation to finish.

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { CheckCircle2, Hammer, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BUSINESS, PROCESS_STEPS, ServiceEntry } from "@/lib/constants";
@@ -53,16 +54,18 @@ export function ServiceTemplate({ title, description, heroImage, highlights, bul
               // server-side canonical srcsets from manifest
               const key = heroImageFinal.replace(/^\/images\//, '');
               const entry = getSrcsetsFor(key);
+              const style: CSSProperties | undefined = service?.focalPoint
+                ? { objectPosition: `${service.focalPoint.x}% ${service.focalPoint.y}%` }
+                : undefined;
               if (entry) {
                 // preserve focal point by applying objectPosition inline
-                const style = service?.focalPoint ? { objectPosition: `${service.focalPoint.x}% ${service.focalPoint.y}%` } : undefined;
                 // use the manifest's webp and fallback srcset strings
                 const largestFallback = entry.fallback ? entry.fallback.split(',').pop()?.trim().split(' ')[0] ?? heroImageFinal : heroImageFinal;
                 return (
                   <>
                     <picture>
                       {entry.webp && <source type="image/webp" srcSet={entry.webp} sizes="(min-width: 1024px) 520px, 100vw" />}
-                      <img src={largestFallback} srcSet={entry.fallback ?? undefined} alt={titleFinal} className="object-cover h-full w-full" style={style as any} />
+                      <img src={largestFallback} srcSet={entry.fallback ?? undefined} alt={titleFinal} className="object-cover h-full w-full" />
                     </picture>
                     <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/35 to-primary/70" />
                   </>
@@ -75,7 +78,7 @@ export function ServiceTemplate({ title, description, heroImage, highlights, bul
                     alt={titleFinal}
                     fill
                     className="object-cover"
-                    style={service?.focalPoint ? { objectPosition: `${service.focalPoint.x}% ${service.focalPoint.y}%` } : undefined}
+                    style={style}
                     sizes="(min-width: 1024px) 520px, 100vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/35 to-primary/70" />

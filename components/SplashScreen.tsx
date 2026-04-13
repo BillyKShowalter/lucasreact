@@ -37,9 +37,8 @@ export function SplashScreen() {
             className="relative flex flex-col items-center gap-6"
           >
             {/* The Logo, sized up for the center of the screen */}
-            <Logo 
-              className="h-16 w-64 sm:h-20 sm:w-80 object-contain text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]" 
-              wordmark={true} 
+              <Logo 
+                className="h-16 w-64 sm:h-20 sm:w-80 object-contain text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]" 
             />
             
             {/* A premium "laser line" that draws itself under the logo */}
