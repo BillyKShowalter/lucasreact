@@ -1,29 +1,37 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { TRUST_POINTS } from "@/lib/constants";
+import { Star, ShieldCheck, MapPin, Award } from "lucide-react";
 
 export function TrustBar() {
   return (
-    <div className="grid grid-cols-2 gap-4 rounded-2xl bg-white/80 p-5 shadow-soft backdrop-blur md:grid-cols-4">
-      {TRUST_POINTS.map((item, idx) => (
-        <motion.div
-          key={item.title}
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.05 * idx }}
-          className="flex items-center gap-3"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-soft">
-            <item.icon className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-primary">{item.title}</p>
-            <p className="text-xs text-accent">{item.description}</p>
+    <section className="bg-surface border-y border-border py-8">
+      <div className="container max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/5">
+          
+          <div className="flex flex-col items-center justify-center text-center px-4">
+            <Star className="h-6 w-6 text-electric mb-3" />
+            <span className="text-foreground font-heading font-bold text-sm tracking-wide">5-Star Rated</span>
+            <span className="text-muted text-xs mt-1">Craftsmanship & Service</span>
           </div>
-        </motion.div>
-      ))}
-    </div>
+
+          <div className="flex flex-col items-center justify-center text-center px-4">
+            <ShieldCheck className="h-6 w-6 text-electric mb-3" />
+            <span className="text-foreground font-heading font-bold text-sm tracking-wide">Fully Covered</span>
+            <span className="text-muted text-xs mt-1">Licensed, Bonded, Insured</span>
+          </div>
+
+          <div className="flex flex-col items-center justify-center text-center px-4">
+            <MapPin className="h-6 w-6 text-electric mb-3" />
+            <span className="text-foreground font-heading font-bold text-sm tracking-wide">Locally Owned</span>
+            <span className="text-muted text-xs mt-1">Serving the Wabash Valley</span>
+          </div>
+
+          <div className="flex flex-col items-center justify-center text-center px-4">
+            <Award className="h-6 w-6 text-electric mb-3" />
+            <span className="text-foreground font-heading font-bold text-sm tracking-wide">A+ BBB Rating</span>
+            <span className="text-muted text-xs mt-1">Uncompromising Integrity</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
   );
 }

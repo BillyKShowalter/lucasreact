@@ -89,7 +89,7 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
       
       <div
         ref={containerRef}
-        className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] overflow-hidden rounded-[24px] cursor-ew-resize border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+        className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/10] max-h-[520px] overflow-hidden rounded-2xl cursor-ew-resize border border-white/10 shadow-2xl"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -117,7 +117,7 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
         {/* GLOWING SLIDER LINE (Positioned via ref) */}
         <div
           ref={sliderLineRef}
-          className="absolute top-0 bottom-0 w-[2px] bg-electric shadow-[0_0_15px_rgba(0,210,255,0.8)] z-10"
+          className="absolute top-0 bottom-0 w-[2px] bg-electric shadow-[0_0_15px_rgba(245,158,11,0.8)] z-10"
         >
           {/* THE GLASS HANDLE (ARIA fixed to strict numbers) */}
           <div
@@ -126,22 +126,22 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(position)}
-            aria-label={label ?? 'Before / After slider'}
+            aria-label={label ?? "Before / After slider"}
             onKeyDown={onKeyDownHandle}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white/10 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.5)] text-white hover:scale-110 hover:bg-white/20 transition-all"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-electric text-black backdrop-blur-md border border-electric/40 rounded-sm flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.4)] hover:scale-110 transition-all"
           >
-            <MoveHorizontal className="w-5 h-5 drop-shadow-md" />
+            <MoveHorizontal className="w-5 h-5" />
           </div>
         </div>
 
         {/* LUXURY LABELS */}
         <div className="absolute top-6 left-6 z-10 pointer-events-none">
-          <span className="bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1.5 text-[10px] uppercase font-bold tracking-widest rounded-md shadow-lg">
+          <span className="bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-sm shadow-lg">
             Before
           </span>
         </div>
         <div className="absolute top-6 right-6 z-10 pointer-events-none">
-          <span className="bg-electric/20 backdrop-blur-md border border-electric/50 text-white px-3 py-1.5 text-[10px] uppercase font-bold tracking-widest rounded-md shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+          <span className="bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-sm shadow-lg">
             After
           </span>
         </div>

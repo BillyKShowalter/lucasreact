@@ -25,7 +25,7 @@ export const defaultMetadata: Metadata = {
       "Premium roofing, exteriors, remodels, additions, new construction, and decks across the Wabash Valley.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=1600&q=80",
+        url: `${SITE_URL}/images/terre-haute-roofing-siding-1024.webp`,
         width: 1600,
         height: 900,
         alt: "Lucas Construction roofing project",
@@ -44,7 +44,7 @@ export const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: BUSINESS.name,
-  image: "https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=1600&q=80",
+  image: `${SITE_URL}/images/terre-haute-roofing-siding-1024.webp`,
   telephone: BUSINESS.phone,
   address: {
     "@type": "PostalAddress",

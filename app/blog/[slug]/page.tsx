@@ -14,8 +14,9 @@ export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
-  const post = getPostBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const post = getPostBySlug(resolvedParams.slug);
   if (!post) return defaultMetadata;
   const urlTitle = `${post.title} | Lucas Construction Blog`;
   return {
@@ -38,12 +39,13 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   };
 }
 
-export default function BlogPostPage({ params }: { params: Params }) {
-  const post = getPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
+  const resolvedParams = await params;
+  const post = getPostBySlug(resolvedParams.slug);
   if (!post) return notFound();
 
   return (
-    <article className="container space-y-8 pb-16">
+    <article className="container px-6 max-w-7xl mx-auto space-y-8 pb-40 pt-32 sm:pt-40">
       <div className="flex flex-col gap-4">
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-accent hover:text-primary">
           <ArrowLeft className="h-4 w-4" />
@@ -62,7 +64,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary">
+              <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-foreground">
                 <Tag className="h-3 w-3 text-secondary" />
                 {tag}
               </span>
@@ -71,7 +73,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl bg-primary shadow-soft">
+  <div className="relative overflow-hidden rounded-3xl bg-background/95 border border-white/10 shadow-soft">
         <div className="relative h-[360px] w-full">
           <Image
             src={post.coverImage}
@@ -83,7 +85,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
           />
           <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/25 to-primary/70" />
         </div>
-        <div className="absolute inset-0 bg-grid-light opacity-15" />
+          <div className="absolute inset-0 bg-grid-light opacity-15" />
         <div className="relative space-y-3 p-8 text-white">
           <p className="text-sm uppercase tracking-[0.3em] text-secondary">Lucas Construction</p>
           <p className="max-w-3xl text-lg text-white/85">
@@ -93,12 +95,12 @@ export default function BlogPostPage({ params }: { params: Params }) {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr]">
-        <div className="space-y-8 rounded-3xl border border-gray-100 bg-white p-8 shadow-card">
+        <div className="space-y-8 rounded-3xl border border-white/10 bg-surface/95 p-8 shadow-[0_25px_45px_rgba(0,0,0,0.18)]">
           {post.sections.map((section) => (
             <div key={section.heading} className="space-y-3">
-              <h2 className="text-2xl font-semibold text-primary">{section.heading}</h2>
+              <h2 className="text-2xl font-semibold text-foreground">{section.heading}</h2>
               {section.body.map((paragraph, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-accent">
+                <p key={idx} className="text-base leading-relaxed text-muted">
                   {paragraph}
                 </p>
               ))}
@@ -106,9 +108,9 @@ export default function BlogPostPage({ params }: { params: Params }) {
           ))}
         </div>
 
-        <div className="space-y-4 rounded-3xl border border-gray-100 bg-background p-6 shadow-card">
-          <h3 className="text-xl font-semibold text-primary">Plan your project</h3>
-          <p className="text-sm text-accent">
+        <div className="space-y-4 rounded-3xl border border-white/10 bg-background/95 p-6 shadow-[0_25px_45px_rgba(0,0,0,0.18)]">
+              <h3 className="text-xl font-semibold text-foreground">Plan your project</h3>
+              <p className="text-sm text-muted">
             Need roofing, exteriors, remodels, or a new deck? We respond within one business day to schedule a site visit.
           </p>
           <div className="flex flex-col gap-3">
@@ -116,11 +118,11 @@ export default function BlogPostPage({ params }: { params: Params }) {
               <Link href="/contact">Get Free Estimate</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>Call {BUSINESS.phone}</Link>
+              <Link href={BUSINESS.phoneLink}>Call {BUSINESS.phone}</Link>
             </Button>
           </div>
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-accent">
-            <p className="font-semibold text-primary">More articles</p>
+          <div className="rounded-2xl border border-white/10 bg-surface/95 p-4 text-sm text-muted">
+          <p className="font-semibold text-foreground">More articles</p>
             <ul className="mt-3 space-y-2">
               {BLOG_POSTS.filter((p) => p.slug !== post.slug)
                 .slice(0, 3)
@@ -134,8 +136,8 @@ export default function BlogPostPage({ params }: { params: Params }) {
                 ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-accent">
-            <p className="font-semibold text-primary">Service areas</p>
+          <div className="rounded-2xl border border-white/10 bg-surface/95 p-4 text-sm text-muted">
+          <p className="font-semibold text-foreground">Service areas</p>
             <p>Terre Haute • Brazil • Clinton • West Terre Haute • Seelyville • Paris, IL • Sullivan • Greencastle</p>
           </div>
         </div>

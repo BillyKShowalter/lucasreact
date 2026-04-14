@@ -1,50 +1,49 @@
+'use client';
+
 import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 type InnerPageHeroProps = {
-  badge?: string;
-  title: ReactNode;
+  title: string;
   description: string;
   image: string;
 };
 
-export function InnerPageHero({ badge, title, description, image }: InnerPageHeroProps) {
+export function InnerPageHero({ title, description, image }: InnerPageHeroProps) {
   return (
-    <section className="relative overflow-hidden rounded-[32px] bg-primary text-white shadow-soft">
-      <div className="relative h-[420px] w-full sm:h-[520px]">
+  <section className="relative min-h-[50vh] flex items-center pt-32 sm:pt-40 pb-12 overflow-hidden border-b border-white/10">
+      <div className="absolute inset-0 z-0">
         <Image
           src={image}
-          alt={typeof title === "string" ? title : "Page hero background"}
+          alt={title}
           fill
-          className="object-cover"
-          sizes="100vw"
+          className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
       </div>
-      <div className="container relative z-10 mx-auto px-6 py-12 sm:py-16">
-        <div className="max-w-3xl rounded-[28px] border border-white/10 bg-black/40 p-8 shadow-[0_0_40px_rgba(0,0,0,0.35)] backdrop-blur-xl">
-          {badge && (
-            <span className="inline-flex rounded-full border border-electric/30 bg-electric/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-electric">
-              {badge}
-            </span>
-          )}
-          <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+
+      <div className="container relative z-10 px-6 mt-12">
+        <div className="max-w-3xl">
+          {/* Animated Title */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-5xl sm:text-6xl font-extrabold text-white tracking-tight mb-6"
+          >
             {title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg font-light text-primaryDark sm:text-xl">
+          </motion.h1>
+          
+          {/* Animated Description (Delayed slightly so it follows the title) */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+            className="text-xl text-white/80 font-light leading-relaxed"
+          >
             {description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button asChild size="lg" className="bg-electric text-black hover:bg-white">
-              <Link href="/contact">Request Estimate</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-white/20 text-white hover:border-white">
-              <Link href="/services/roofing">View Services</Link>
-            </Button>
-          </div>
+          </motion.p>
         </div>
       </div>
     </section>

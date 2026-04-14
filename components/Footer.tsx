@@ -37,7 +37,7 @@ export function Footer() {
           {/* COLUMN 3: Contact & Address */}
           <div className="flex flex-col gap-4">
             <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-2">Contact</h4>
-            <a href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="flex items-center gap-3 text-gray-400 hover:text-electric transition-colors text-sm font-light w-fit group">
+            <a href={BUSINESS.phoneLink} className="flex items-center gap-3 text-gray-400 hover:text-electric transition-colors text-sm font-light w-fit group">
               <Phone className="h-4 w-4 group-hover:scale-110 transition-transform" /> {BUSINESS.phone}
             </a>
             <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-3 text-gray-400 hover:text-electric transition-colors text-sm font-light w-fit group break-all">
@@ -63,7 +63,7 @@ export function Footer() {
             
             <Link 
               href="/contact" 
-              className="btn-electric-glass px-6 py-4 text-[11px] font-bold tracking-widest flex items-center justify-center gap-3 w-full sm:w-[240px] shadow-[0_0_15px_rgba(0,210,255,0.15)] hover:shadow-[0_0_30px_rgba(0,210,255,0.3)] transition-all group whitespace-nowrap"
+              className="btn-electric-glass px-6 py-4 text-[11px] font-bold tracking-widest flex items-center justify-center gap-3 w-full sm:w-[240px] shadow-[0_0_15px_rgba(245,158,11,0.15)] hover:shadow-[0_0_30px_rgba(245,158,11,0.3)] transition-all group whitespace-nowrap"
             >
               REQUEST ESTIMATE <ArrowRight className="h-4 w-4 shrink-0 group-hover:translate-x-1 transition-transform" />
             </Link>

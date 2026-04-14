@@ -1,10 +1,11 @@
-import { BadgeCheck, ShieldCheck, MapPin, PhoneCall, Award } from "lucide-react";
+import { BadgeCheck, ShieldCheck, MapPin, Award, type LucideIcon } from "lucide-react";
 
 export const BUSINESS = {
   name: "Lucas Construction",
   owner: "Patrick Lucas",
   tagline: "Terre Haute’s Exterior & Construction Experts",
   phone: "812-264-6743",
+  phoneLink: "tel:8122646743",
   email: "PatLucas1978@gmail.com",
   address: "2671 E Dallas Dr",
   city: "Terre Haute",
@@ -33,16 +34,17 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-import type React from "react";
+export type TrustPoint = {
+  title: string;
+  icon: LucideIcon;
+  description: string;
+};
 
-type IconRef = React.ComponentType<React.SVGProps<SVGSVGElement>>;
-
-export const TRUST_POINTS: { title: string; icon: IconRef; description: string }[] = [
+export const TRUST_POINTS: TrustPoint[] = [
   { title: "5-Star Rated", icon: BadgeCheck, description: "Local reviews for craftsmanship and service." },
   { title: "Licensed & Insured", icon: ShieldCheck, description: "Fully covered crews on every project." },
   { title: "Locally Owned", icon: MapPin, description: "Proudly serving Wabash Valley homeowners." },
   { title: "A+ BBB Rating", icon: Award, description: "Recognized for uncompromising integrity and absolute client commitment." },
-  { title: "Free Estimates", icon: PhoneCall, description: "Fast scheduling with clear, written proposals." },
 ];
 
 export type ServiceEntry = {
@@ -71,8 +73,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book roofing assessment",
     href: "/services/roofing",
     highlight: true,
-    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=800&auto=format&fit=crop",
+  image: "/images/wabash-valley-standing-seam-roof.png",
+  thumbnail: "/images/terre-haute-indiana-roofing-exteriors-service-320.png",
     focalPoint: { x: 50, y: 35 },
     fullIntro: "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
     whatWeDo: [
@@ -106,8 +108,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Plan your remodel",
     href: "/services/additions",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop",
+  image: "/images/terre-haute-indiana-home-remodelers-1024.webp",
+  thumbnail: "/images/terre-haute-indiana-home-remodelers-320.webp",
     focalPoint: { x: 50, y: 40 },
     fullIntro: "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
     whatWeDo: [
@@ -136,8 +138,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Discuss your build",
     href: "/services/new-construction",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800&auto=format&fit=crop",
+  image: "/images/wabash-valley-new-residential-construction-1024.webp",
+  thumbnail: "/images/wabash-valley-new-residential-construction-320.webp",
     focalPoint: { x: 50, y: 45 },
     fullIntro: "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
     whatWeDo: [
@@ -162,8 +164,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Design your deck",
     href: "/services/decks",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?q=80&w=800&auto=format&fit=crop",
+  image: "/images/terre-haute-deck-1024.webp",
+  thumbnail: "/images/terre-haute-deck-320.webp",
     focalPoint: { x: 50, y: 45 },
     fullIntro: "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
     whatWeDo: [
@@ -188,8 +190,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book a design consult",
     href: "/services/kitchen-bath-remodels",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=800&auto=format&fit=crop",
+  image: "/images/terre-haute-custom-cabinets-service-1024.png",
+  thumbnail: "/images/wabash-valley-cabinet-project.png",
     focalPoint: { x: 50, y: 45 },
     fullIntro: "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
     whatWeDo: [
@@ -213,8 +215,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Design your patio",
     href: "/services/patios",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=800&auto=format&fit=crop",
+  image: "/images/wabash-valley-patio.png",
+  thumbnail: "/images/terre-haute-patio-outdoor-decks-services.png",
     focalPoint: { x: 50, y: 45 },
     fullIntro: "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
     whatWeDo: [
@@ -239,8 +241,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Customize your cabinets",
     href: "/services/custom-cabinets",
     highlight: false,
-    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2000&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
+  image: "/images/terre-haute-custom-cabinets-service-1024.png",
+  thumbnail: "/images/wabash-valley-cabinet-project.png",
     focalPoint: { x: 50, y: 35 },
     fullIntro: "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
     whatWeDo: [
@@ -261,10 +263,10 @@ export const SERVICES: ServiceEntry[] = [
 ];
 
 export const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2500&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1556910103-1c02745a828b?q=80&w=2500&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?q=80&w=2500&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2500&auto=format&fit=crop",
+  "/lucas-construction-main-hero.png",
+  "/lucas-construction-roof-exterior-hero.png",
+  "/lucas-construction-kitchen-remodel-hero.png",
+  "/lucas-construction-patio-hero.png",
 ];
 
 export type ProjectEntry = {
@@ -281,7 +283,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Impact-resistant roof replacement",
     location: "Terre Haute, IN",
-    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/terre-haute-roofing-siding-1024.webp",
     category: "Roof Replacement",
     summary: "Whole-roof tear-off, Class 4 shingles, ice/water shield, and aluminum gutters with daily magnetic sweeps so the yard stays clean.",
     year: "2025",
@@ -289,7 +291,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Fiber cement siding upgrade",
     location: "Brazil, IN",
-    image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/wabash-valley-new-residential-construction-1024.webp",
     category: "Exteriors",
     summary: "Board-and-batten fiber cement panels, custom trims, and painted fascia—sealed seams and vented soffits keep moisture out for decades.",
     year: "2024",
@@ -297,7 +299,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Modern kitchen + addition",
     location: "Clinton, IN",
-    image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/terre-haute-indiana-kitchen-renovation-1024.webp",
     category: "Remodel",
     summary: "Open-concept addition with floating island, walk-in pantry, and custom cabinetry—electrical, plumbing, and trim all documented in the daily log.",
     year: "2025",
@@ -305,7 +307,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Composite deck with lighting",
     location: "Seelyville, IN",
-    image: "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/terre-haute-deck-1024.webp",
     focalPoint: { x: 50, y: 45 },
     category: "Decks",
     summary: "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
@@ -314,7 +316,7 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: "Patio & paver installation",
     location: "Vigo County, IN",
-    image: "https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&fit=crop&w=1400&q=80",
+    image: "/images/wabash-valley-patio-1024.webp",
     focalPoint: { x: 50, y: 40 },
     category: "Patio",
     summary: "Paver patio with fire feature, integrated lighting, and engineered drainage.",

@@ -22,7 +22,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "A step-by-step guide to choosing materials, protecting landscaping, and scheduling a clean, code-compliant roof replacement in Indiana.",
     // Moody, high-end architectural exterior highlighting the roofline
     coverImage:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80",
+      "/images/terre-haute-roofing-siding-1024.webp",
     date: "2026-03-18",
     readMinutes: 7,
     tags: ["Roofing", "Exteriors", "Guides"],
@@ -95,7 +95,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "A calm, five-step process to secure your roof, prevent interior leaks, and work with insurers without losing time or coverage.",
     // Dramatic, moody rain texture to evoke urgency without looking cheap
     coverImage:
-      "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1600&q=80",
+      "/images/terre-haute-weather-watertight-after-1024.png",
     date: "2026-02-27",
     readMinutes: 6,
     tags: ["Roofing", "Storm Damage", "Insurance"],
@@ -164,7 +164,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Fiber cement, insulated vinyl, and proper housewrap details that improve energy performance and resale in Indiana neighborhoods.",
     // Crisp, geometric lines of modern siding and architectural trim
     coverImage:
-      "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1600&q=80",
+      "/images/terre-haute-indiana-roofing-exteriors-service-1024.webp",
     date: "2026-01-30",
     readMinutes: 6,
     tags: ["Exteriors", "Siding", "Energy"],
@@ -236,7 +236,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Design a durable deck for Indiana seasons with the right framing, composite choices, and low-voltage lighting for safety and ambiance.",
     // Warm wood plank textures that contrast beautifully with dark backgrounds
     coverImage:
-      "https://images.unsplash.com/photo-1505086588267-31fa0c655b3d?auto=format&fit=crop&w=1600&q=80",
+      "/images/terre-haute-deck-1024.webp",
     date: "2025-12-12",
     readMinutes: 5,
     tags: ["Decks", "Outdoor Living", "Guides"],
@@ -308,7 +308,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Smart material selections, layout tweaks, and ventilation upgrades that drive resale value and daily comfort.",
     // Luxury close-up of a high-end kitchen faucet / marble counter
     coverImage:
-      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=80",
+      "/images/terre-haute-custom-kitchen-overhaul-after-1024.webp",
     date: "2025-11-08",
     readMinutes: 6,
     tags: ["Remodels", "Additions", "ROI"],

@@ -48,7 +48,7 @@ describe("ContactForm", () => {
     const parsed = JSON.parse(options.body);
     expect(parsed).toMatchObject({ name: validValues.name, email: validValues.email, phone: validValues.phone, message: validValues.message });
 
-    await screen.findByText(/Received. We will contact you shortly./i);
+    await screen.findByText(/Scope Received. We will contact you shortly./i);
   });
 
   it("shows an error message when the request fails", async () => {
@@ -61,6 +61,6 @@ describe("ContactForm", () => {
     await fillForm(user);
   await user.click(screen.getByRole("button", { name: /submit project scope/i }));
 
-    await screen.findByText(/System error. Please call the direct line./i);
+    await screen.findByText(/Transmission Error. Please call the direct line./i);
   });
 });

@@ -1,150 +1,93 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
-import { BUSINESS, PROCESS_STEPS } from "@/lib/constants";
-import { Button } from "@/components/ui/button";
-import { TrustSection } from "@/components/TrustSection";
-
-export const metadata: Metadata = {
-  title: `About | ${BUSINESS.name}`,
-  description:
-    "Lucas Construction is Terre Haute's trusted roofing, remodel, and exterior contractor. Learn how we protect homes, communicate clearly, and deliver premium craftsmanship.",
-};
-
-const VALUES = [
-  {
-    title: "Trusted by the Valley",
-    detail: "Locally led crews, Indiana permits, and a clean work site are standard; homeowners recommend us for professionalism and photos-in-every-update.",
-  },
-  {
-    title: "Transparent pricing",
-    detail: "Every contract lists materials, labor, and timeline so you know what to expect—no surprises, no hidden allowances.",
-  },
-  {
-    title: "Built for weather",
-    detail: "Impact-rated shingles, stainless fasteners, and moisture-managed assemblies keep roofs, siding, and decks standing up to hail and humidity.",
-  },
-];
+import Image from "next/image";
 
 export default function AboutPage() {
   return (
-    <div className="space-y-16 pb-16 pt-8">
-      <section className="section">
-        <div className="container grid gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
-          <div className="space-y-4">
-            <p className="text-sm uppercase tracking-[0.25em] text-secondary">About</p>
-            <h1 className="text-4xl font-semibold text-primary sm:text-5xl">
-              We build roofs, remodels, and outdoor living that Terre Haute trusts.
+    <main className="min-h-screen bg-background pb-40 relative">
+      
+      {/* 1. HERO SECTION (pt-40 clears the fixed Navbar) */}
+  <section className="pt-32 sm:pt-40 pb-24 px-6 relative z-10">
+        <div className="container max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          {/* Left Column: Text Content */}
+          <div className="space-y-8">
+            <p className="text-electric font-bold tracking-[0.3em] uppercase text-xs flex items-center gap-2">
+              <span className="w-6 h-[1px] bg-electric"></span> About
+            </p>
+            
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground tracking-tight leading-tight">
+              We build roofs, remodels, and outdoor living that <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Terre Haute</span> trusts.
             </h1>
-            <p className="mt-3 text-lg text-accent">
-              {BUSINESS.name} started as a small crew doing residential roofing and now covers full remodels, new
-              construction, and outdoor living additions while keeping the same values: clean sites, clear timelines,
-              and crews that treat your home like their own.
+            
+            <p className="text-muted text-lg leading-relaxed font-light max-w-lg">
+              Lucas Construction started as a small crew doing residential roofing and now covers full remodels, new construction, and outdoor living additions while keeping the same values: clean sites, clear timelines, and crews that treat your home like their own.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link href="/contact">Request a free estimate</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/projects">See our work</Link>
-              </Button>
+
+            <div className="flex flex-wrap gap-4 pt-4">
+              {/* Added bold, dark primary button for contrast */}
+              <Link
+                href="/contact"
+                className="bg-electric text-black px-8 py-4 text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-electricHover transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+              >
+                Request a free estimate
+              </Link>
+              <Link
+                href="/projects"
+                className="px-8 py-4 rounded-sm border border-white/20 bg-surface text-white font-bold uppercase tracking-widest text-xs hover:bg-white/5 transition-colors duration-300"
+              >
+                See our work
+              </Link>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-3xl bg-primary shadow-card">
-            <div className="absolute inset-0">
+
+          {/* Right Column: The Lucas Standard Image Card */}
+          <div className="relative rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.7)] border border-white/10 group h-full min-h-[500px]">
+            
+            {/* Background Image: Using the new main hero */}
+            <div className="absolute inset-0 bg-black z-0">
               <Image
-                src="https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=2000&q=80"
-                alt="Lucas Construction crew"
+                src="/images/lucas-construction-main-hero.jpg"
+                alt="Lucas Construction Indiana"
                 fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 520px, 100vw"
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/70 to-primary/85" />
+              {/* Cinematic Shadow: Heavy gradient ensures text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
             </div>
-            <div className="relative z-10 space-y-3 p-10 text-white">
-              <p className="text-sm uppercase tracking-[0.35em] text-white/75">Lucas Construction</p>
-              <h2 className="text-3xl font-semibold">Serving Indiana since 2012</h2>
-              <p className="text-sm text-white/80">
-                Licensed, bonded, and insured crews focused on privacy fence and landscaping protection during every
-                build.
+
+            {/* Card Content */}
+            <div className="relative z-10 p-10 md:p-12 h-full flex flex-col justify-end">
+              <p className="text-white/50 font-bold tracking-[0.3em] uppercase text-[10px] mb-3">
+                Lucas Construction
               </p>
-              <div className="flex flex-wrap gap-4 text-sm">
+              <h2 className="text-3xl font-heading font-bold text-white mb-4">
+                Serving Indiana since 2012
+              </h2>
+              <p className="text-white/80 font-light leading-relaxed mb-10 text-sm max-w-sm">
+                Licensed, bonded, and insured crews focused on privacy fence and landscaping protection during every build.
+              </p>
+
+              {/* Stats Grid with electric accents */}
+              <div className="grid grid-cols-2 gap-6 border-t border-white/20 pt-8">
                 <div>
-                  <p className="text-2xl font-bold text-white">25+</p>
-                  <p className="text-white/75">Years of collective experience</p>
+                  <p className="text-4xl font-heading font-bold text-electric mb-2">25+</p>
+                  <p className="text-[10px] text-white/70 font-bold uppercase tracking-widest">Years of collective experience</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-white">350+</p>
-                  <p className="text-white/75">Projects completed in Indiana</p>
+                  <p className="text-4xl font-heading font-bold text-electric mb-2">350+</p>
+                  <p className="text-[10px] text-white/70 font-bold uppercase tracking-widest">Projects completed in Indiana</p>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Absolute Glow Accent in the background */}
+          <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-electric/10 blur-[100px] pointer-events-none rounded-full" />
         </div>
       </section>
-
-      <section className="section bg-background">
-        <div className="container space-y-8">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.3em] text-secondary">Values</p>
-            <h2 className="text-3xl font-semibold text-primary">What guides our work</h2>
-            <p className="text-lg text-accent">
-              Every estimate, inspection, and finish detail is filtered through craftsmanship, communication, and
-              accountability. We show up with photo updates, material choices, and a cleanup plan before each phase.
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {VALUES.map((value) => (
-              <div key={value.title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-card">
-                <h3 className="text-xl font-semibold text-primary">{value.title}</h3>
-                <p className="mt-3 text-sm text-accent">{value.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container space-y-8">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.3em] text-secondary">Process</p>
-            <h2 className="text-3xl font-semibold text-primary">How a typical project flows</h2>
-            <p className="text-lg text-accent">
-              We document every step with specs, travel plans, and punch list confirmation so you feel confident from
-              the first call to final walkthrough.
-            </p>
-          </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {PROCESS_STEPS.map((step) => (
-                <div key={step.title} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                  <p className="text-sm font-semibold text-secondary">{step.title}</p>
-                  <p className="mt-2 text-sm text-accent">{step.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-      <TrustSection />
-
-      <section className="section bg-gradient-to-b from-primary/10 to-transparent">
-        <div className="container flex flex-col gap-6 rounded-3xl border border-primary/20 bg-white/60 p-8 text-center">
-          <p className="text-sm uppercase tracking-[0.4em] text-secondary">Get in touch</p>
-          <h2 className="text-3xl font-semibold text-primary">Ready to plan your next remodel?</h2>
-          <p className="text-base text-accent">
-            Whether it’s a new roof, remodel, deck, or addition, we respond within 24 hours to confirm availability and
-            next steps.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg">
-              <Link href="/contact">Schedule a site visit</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>Call {BUSINESS.phone}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-    </div>
+      
+    </main>
   );
 }
