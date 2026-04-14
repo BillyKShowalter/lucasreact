@@ -1,128 +1,105 @@
-import Link from "next/link";
 import Image from "next/image";
-import { Metadata } from "next";
-import { ArrowUpRight, Clock3, Tag } from "lucide-react";
-import { getAllPosts, type BlogPost } from "@/lib/blogs";
-import { defaultMetadata } from "@/lib/seo";
-import { Button } from "@/components/ui/button";
-import { TrustSection } from "@/components/TrustSection";
+import Link from "next/link";
+import { ArrowRight, Clock } from "lucide-react";
+import { BLOG_POSTS } from "@/lib/blogs";
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: "Blog | Lucas Construction",
-  description: "Construction, roofing, remodeling, and exterior guides for Terre Haute homeowners.",
-};
-
-export default function BlogPage() {
-  let posts: BlogPost[] = [];
-
-  try {
-    const fetched = getAllPosts();
-    if (Array.isArray(fetched)) {
-      posts = fetched;
-    }
-  } catch {
-    posts = [];
-  }
-
-  const hasPosts = posts.length > 0;
-  const featuredPost = hasPosts ? posts[0] : undefined;
+export default function BlogLandingPage() {
+  const featuredPost = BLOG_POSTS[0];
+  const gridPosts = BLOG_POSTS.slice(1);
 
   return (
-    <div className="container space-y-10 pb-16">
-      <div className="rounded-3xl bg-primary text-white p-10 shadow-soft">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Blog</p>
-        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Insights for Terre Haute homeowners</h1>
-        <p className="mt-3 max-w-3xl text-lg text-white/80">
-          Practical guides on roofing, exteriors, decks, and remodels—written for Indiana weather, local codes,
-          and fast project timelines.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg" variant="dark" className="bg-secondary hover:bg-secondaryDark">
-            <Link href="/contact">Request an estimate</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/10 text-white hover:border-white/60">
-            <Link href="/services/roofing">See our services</Link>
-          </Button>
+    <main className="min-h-screen bg-background pb-40">
+      <section className="pt-40 pb-12 px-6">
+        <div className="container max-w-7xl mx-auto border-b border-white/10 pb-12">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground mb-6 tracking-tight">
+            Insights for <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Terre Haute</span> homeowners
+          </h1>
+          <p className="text-muted text-lg max-w-2xl leading-relaxed font-light">
+            Practical guides on roofing, exteriors, decks, and remodels—written specifically for Indiana weather, local codes, and fast project timelines.
+          </p>
         </div>
-      </div>
+      </section>
 
       {featuredPost && (
-        <div className="rounded-3xl border border-white/30 bg-white/10 p-8 text-white shadow-soft">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-secondary">Featured insight</p>
-          <h2 className="mt-2 text-3xl font-semibold">{featuredPost.title}</h2>
-          <p className="mt-2 text-sm text-white/80">{featuredPost.excerpt}</p>
-          <Link
-            href={`/blog/${featuredPost.slug}`}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-blue-200"
-          >
-            Read featured article
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <section className="px-6 mb-20">
+          <div className="container max-w-7xl mx-auto">
+            <Link
+              href={`/blog/${featuredPost.slug}`}
+              className="group relative flex flex-col md:flex-row bg-surface border border-white/10 rounded-2xl overflow-hidden shadow-2xl hover:border-electric/40 transition-all duration-500"
+            >
+              <div className="w-full md:w-1/2 h-72 md:h-auto relative overflow-hidden bg-black">
+                <Image
+                  src={featuredPost.coverImage}
+                  alt={featuredPost.title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:bg-gradient-to-r" />
+              </div>
+
+              <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <p className="text-electric font-bold tracking-[0.2em] uppercase text-[10px] mb-4 flex items-center gap-2">
+                  <span className="w-4 h-[1px] bg-electric" /> Featured Insight
+                </p>
+                <h2 className="text-3xl font-heading font-bold text-foreground mb-4 tracking-tight group-hover:text-electric transition-colors">
+                  {featuredPost.title}
+                </h2>
+                <p className="text-muted leading-relaxed mb-8 font-light line-clamp-3">
+                  {featuredPost.excerpt}
+                </p>
+                <div className="flex items-center text-[11px] font-bold tracking-widest uppercase text-white mt-auto">
+                  Read Article
+                  <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-2 text-electric transition-transform duration-300" />
+                </div>
+              </div>
+            </Link>
+          </div>
+        </section>
       )}
 
-      {hasPosts ? (
-        <div className="grid gap-6 md:grid-cols-2">
-          {posts.map((post) => (
-            <article key={post.slug} className="group relative overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-card">
-              <div className="relative h-56 w-full overflow-hidden">
-                <Image
-                  src={post.coverImage}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="(min-width: 768px) 520px, 100vw"
-                  priority={false}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/15 to-transparent" />
-              </div>
-              <div className="space-y-3 p-6">
-                <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.25em] text-accent">
-                  <span>{new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
-                  <span className="h-px w-6 bg-gray-200" />
-                  <span className="inline-flex items-center gap-1 text-secondary">
-                    <Clock3 className="h-4 w-4" />
-                    {post.readMinutes} min read
-                  </span>
+      <section className="px-6 relative z-10">
+        <div className="container max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {gridPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col bg-surface border border-white/5 rounded-2xl overflow-hidden hover:border-electric/30 transition-all duration-500 shadow-[0_0_50px_rgba(0,0,0,0.5)]"
+              >
+                <div className="relative h-56 overflow-hidden bg-black">
+                  <Image
+                    src={post.coverImage}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
                 </div>
-                <h2 className="text-2xl font-semibold text-primary group-hover:text-secondary">{post.title}</h2>
-                <p className="text-sm leading-relaxed text-accent">{post.excerpt}</p>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary">
-                      <Tag className="h-3 w-3 text-secondary" />
-                      {tag}
+
+                <div className="p-8 flex flex-col flex-grow">
+                  <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest text-muted font-bold mb-4">
+                    <span>{new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" /> {post.readMinutes} min
                     </span>
-                  ))}
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-3 tracking-tight group-hover:text-electric transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-muted text-sm leading-relaxed mb-8 flex-grow line-clamp-2">
+                    {post.excerpt}
+                  </p>
+                  <div className="flex items-center text-[10px] font-bold tracking-widest uppercase text-electric mt-auto">
+                    Read Article
+                    <ArrowRight className="h-3 w-3 ml-2 group-hover:translate-x-2 transition-transform duration-300" />
+                  </div>
                 </div>
-                <div className="flex items-center justify-between pt-2">
-                  <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
-                    Read article
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-3xl border border-dashed border-gray-200 bg-white p-10 text-center text-sm text-accent shadow-card">
-          <p>No blog posts are available right now. Check back soon for local construction insights.</p>
-          <p className="mt-3 text-xs text-accent">
-            Need help sooner? Request a custom guide or call us for a quick consult—our crew responds within one business day.
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="sm">
-              <Link href="/contact">Request an estimate</Link>
-            </Button>
-            <Button asChild size="sm" variant="outline">
-              <Link href={`/contact`}>Download our remodel checklist</Link>
-            </Button>
+              </Link>
+            ))}
           </div>
         </div>
-      )}
-      <TrustSection />
-    </div>
+      </section>
+    </main>
   );
 }
