@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { LeadButtons } from "@/components/LeadButtons";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { PageTransition } from "@/components/PageTransition";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
+        <SpeedInsights />
       </body>
     </html>
   );
