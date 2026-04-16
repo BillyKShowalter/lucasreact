@@ -14,7 +14,7 @@ export function CTA() {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="overflow-hidden rounded-3xl bg-primary text-white shadow-soft"
+          className="overflow-hidden rounded-3xl bg-background/95 text-white shadow-soft border border-white/10"
         >
           <div className="grid gap-6 px-8 py-10 lg:grid-cols-[1.2fr,0.8fr] lg:items-center">
             <div className="space-y-3">
@@ -29,7 +29,7 @@ export function CTA() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/10 text-white hover:border-white/60">
-                <Link href={`tel:${BUSINESS.phone.replace(/-/g, "")}`}>
+                <Link href={BUSINESS.phoneLink}>
                   <PhoneCall className="mr-2 h-5 w-5" /> Call {BUSINESS.phone}
                 </Link>
               </Button>

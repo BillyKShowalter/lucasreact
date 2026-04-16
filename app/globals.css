@@ -1,32 +1,18 @@
-@font-face {
-  font-family: "Manrope";
-  src: url("/fonts/Manrope-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Playfair Display";
-  src: url("/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #f9fafb;
-  --foreground: #0f0f0f;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --font-sans: "Manrope";
-  --font-display: "Playfair Display";
+  --background: #000000;
+  --foreground: #FAFAFA;
+  --muted: #A1A1AA;
+  --border: #27272a;
+  --electric: #F59E0B;
 }
 
 * {
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -35,65 +21,87 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.08), transparent 20%),
-    radial-gradient(circle at 80% 0%, rgba(208, 122, 42, 0.08), transparent 22%),
-    radial-gradient(circle at 50% 90%, rgba(26, 26, 26, 0.06), transparent 25%),
-    var(--background);
+  background: radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.03), transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.03), transparent 35%),
+    #000000;
   color: var(--foreground);
   min-height: 100vh;
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.8;
-}
-
-p {
-  font-size: 1.05rem;
-  font-weight: 500;
-}
-
-::selection {
-  background: #dc2626;
-  color: #ffffff;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 @layer base {
-  h1,
-  h2,
-  h3,
-  h4 {
-    letter-spacing: -0.03em;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-montserrat), sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #ffffff;
     font-weight: 600;
   }
 
-  .card {
-    @apply rounded-2xl bg-surface shadow-card transition duration-200 hover:shadow-card-hover;
-  }
-
-  .pill {
-    @apply inline-flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 text-sm font-medium;
+  p {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 400;
   }
 
   .section {
-    @apply py-14 sm:py-16 lg:py-20;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
   }
 }
 
 @layer utilities {
-  .backdrop-card {
-    backdrop-filter: blur(14px);
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  .liquid-glass {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
   }
 
-  .backdrop-dark {
+  .btn-electric-glass {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    background: rgba(15, 15, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+    transition: all 0.5s ease;
   }
 
-  .grid-pattern {
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .btn-electric-glass:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(245, 158, 11, 0.5);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
   }
+}
+
+::selection {
+  background: var(--electric);
+  color: #000000;
 }

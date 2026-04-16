@@ -5,7 +5,7 @@ Follow the concrete, repository-specific guidance below when making edits or pro
 
 ## High-level architecture
 
-- Next.js 14 App Router project (see `next.config.ts`). Top-level pages live under `app/`.
+- Next.js 16 App Router project (see `next.config.ts`). Top-level pages live under `app/`.
 - Layout & global wiring: `app/layout.tsx` includes `Navbar`, `Footer`, `LeadButtons` and injects JSON-LD from `lib/seo.ts`.
 - UI components live in `components/`. Primitive UI controls live in `components/ui/` (e.g., `button.tsx`, `input.tsx`).
 - Data/constants: `lib/constants.ts` (business info, services, projects). SEO helpers in `lib/seo.ts`.
@@ -16,7 +16,7 @@ Follow the concrete, repository-specific guidance below when making edits or pro
 - Client vs Server components: files that use browser-only hooks include `"use client"` at the top (see `components/ContactForm.tsx`). Preserve this when moving code to client.
 - Form validation: uses `react-hook-form` + `zod` (`components/ContactForm.tsx` and `app/api/contact/route.ts` share the same validation shape). Keep schema shape consistent between client and server.
 - Styling: Tailwind with design tokens in `tailwind.config.js`. Update content paths there when adding new directories.
-- Images: `next/image` is used and remote images are allowed via `next.config.ts.remotePatterns` (Unsplash is configured). If adding new remote hosts, update `next.config.ts`.
+- Images: `next/image` is used and image settings are configured in `next.config.ts`. If adding any remote hosts or adjusting image behavior, update `next.config.ts`.
 - Icons: `lucide-react` is used via `lib/constants.ts` and components.
 
 ## Developer workflows & commands
@@ -27,7 +27,8 @@ Follow the concrete, repository-specific guidance below when making edits or pro
 - Build / lint
   - npm run build
   - npm run lint (uses ESLint)
-- There are no test scripts in package.json. If you add tests, update `package.json` scripts accordingly.
+- Testing
+  - npm test (runs Vitest)
 
 ## Integration points & gotchas
 

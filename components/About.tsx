@@ -4,13 +4,12 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PROCESS_STEPS } from "@/lib/constants";
-import { TrustSection } from "@/components/TrustSection";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 
 export function About() {
   // A moody, high-end shot of craftsmanship/woodworking tools
-  const craftImage = "https://images.unsplash.com/photo-1533327325824-76bc4e62d560?q=80&w=2000&auto=format&fit=crop";
+  const craftImage = "/images/terre-haute-custom-cabinets-service-1024.png";
 
   return (
     <>
@@ -25,7 +24,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-[2rem] bg-primary text-white shadow-[0_0_40px_rgba(0,0,0,0.4)] min-h-[600px] flex flex-col justify-end"
+            className="relative overflow-hidden rounded-[2rem] bg-white/10 text-white shadow-[0_0_35px_rgba(0,0,0,0.25)] min-h-[600px] flex flex-col justify-end"
           >
             <div className="absolute inset-0 z-0">
               <Image
@@ -35,7 +34,7 @@ export function About() {
                 className="object-cover saturate-[0.7]"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/5" />
             </div>
             
             {/* The "Owner's Commitment" Card (Swap background image with Owner portrait later) */}
@@ -45,12 +44,12 @@ export function About() {
                 <p className="text-[10px] uppercase tracking-[0.3em] text-electric font-bold">Locally Rooted</p>
               </div>
               <h3 className="text-2xl sm:text-3xl font-light leading-tight tracking-tight text-white mb-4">
-                "We don't just work in the Wabash Valley. We live here. Our reputation is built on every nail we drive."
+                {`"We don't just work in the Wabash Valley. We live here. Our reputation is built on every nail we drive."`}
               </h3>
               <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-2">
                 <div>
                   <p className="text-white font-bold tracking-wide">The Lucas Standard</p>
-                  <p className="text-xs text-primaryDark font-light uppercase tracking-widest mt-1">Founding Principle</p>
+                  <p className="text-xs text-primaryLight font-light uppercase tracking-widest mt-1">Founding Principle</p>
                 </div>
                 <Button asChild variant="ghost" className="text-xs tracking-widest text-primaryLight hover:text-electric transition-colors border border-white/10 bg-white/5">
                   <Link href="/projects">View Our Work</Link>
@@ -66,12 +65,12 @@ export function About() {
             <div className="border-b border-white/10 pb-8">
               <div className="flex items-center space-x-4 mb-4">
                 <div className="h-[1px] w-8 bg-electric"></div>
-                <p className="text-xs font-bold uppercase tracking-[0.4em] text-electric">Terre Haute's Choice</p>
+                <p className="text-xs font-bold uppercase tracking-[0.4em] text-electric">Terre Haute&apos;s Choice</p>
               </div>
               <h3 className="text-4xl font-light tracking-tight text-white sm:text-5xl leading-tight">
                 The Commission <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Process</span>
               </h3>
-              <p className="mt-6 text-lg font-light text-primaryDark tracking-wide leading-relaxed">
+              <p className="mt-6 text-lg font-light text-primaryLight tracking-wide leading-relaxed">
                 Whether managing local building codes or sourcing materials for a custom kitchen, we provide total transparency from concept to completion.
               </p>
             </div>
@@ -84,7 +83,7 @@ export function About() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 * idx }}
-                  className="group relative rounded-2xl border border-white/5 bg-black/40 backdrop-blur-md p-6 transition-all duration-300 hover:border-electric/30 hover:bg-white/5 overflow-hidden"
+                  className="group relative rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-6 transition-all duration-300 hover:border-electric/30 hover:bg-white/20 overflow-hidden"
                 >
                   {/* Subtle hover glow */}
                   <div className="absolute inset-0 bg-gradient-to-r from-electric/0 via-electric/0 to-electric/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -93,7 +92,7 @@ export function About() {
                     <span className="text-xl font-bold text-electric/30 group-hover:text-electric transition-colors">0{idx + 1}</span>
                     <div>
                       <p className="text-sm font-bold tracking-widest uppercase text-white mb-2">{step.title}</p>
-                      <p className="text-sm font-light leading-relaxed text-primaryDark group-hover:text-primaryLight transition-colors">{step.text}</p>
+                      <p className="text-sm font-light leading-relaxed text-primaryLight group-hover:text-white transition-colors">{step.text}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -103,8 +102,7 @@ export function About() {
         </div>
       </section>
       
-      {/* The existing trust badges section underneath */}
-      <TrustSection />
+      {/* Trust section removed here to prevent duplication on the home page. */}
     </>
   );
 }

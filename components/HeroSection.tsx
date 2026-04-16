@@ -1,99 +1,86 @@
 "use client";
 
-import React from 'react';
-import Image from 'next/image';
-import { LeadCaptureForm } from './LeadCaptureForm';
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 
-const HeroSection: React.FC = () => {
-  // Using a high-end twilight exterior/patio shot that screams "Premium Build"
-  const heroImage = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2500&auto=format&fit=crop";
-
+export default function HeroSection() {
   return (
-    <div className="relative h-screen w-full overflow-hidden flex items-center justify-center pt-20 border-b border-white/10">
-      {/* High-Res Static Background */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative w-full h-screen overflow-hidden bg-black">
+      {/* 1. CINEMATIC BACKGROUND REVEAL */}
+      <motion.div
+        initial={{ scale: 1.1, opacity: 0 }}
+        animate={{ scale: 1, opacity: 0.8 }}
+        transition={{
+          delay: 1.8,
+          duration: 1.5,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="absolute inset-0 z-0"
+      >
         <Image
-          src={heroImage}
-          alt="Lucas Construction Premium Build in Terre Haute"
+          src="/images/lucas-construction-main-hero.jpg"
+          alt="Lucas Construction Precision Build"
           fill
           priority
-          className="object-cover saturate-[0.8]"
-          sizes="100vw"
+          quality={100}
+          className="object-cover"
         />
-        {/* Dark Overlay for Text Readability - Matching globals.css dark mode */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/40 z-10"></div>
-      </div>
+        {/* The "Dim" Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+      </motion.div>
 
-      {/* Main Content Container */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-12">
-        
-        {/* Left Side: Value Proposition */}
-        <div className="text-left lg:w-[55%]">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-[1px] w-12 bg-electric"></div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-electric">Terre Haute & Wabash Valley</p>
-          </div>
-          
-          <h1 className="text-5xl md:text-6xl font-light text-white tracking-tight mb-6 leading-[1.1]">
-            Precision exterior renovations. <br />
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
-              Built without compromise.
-            </span>
-          </h1>
-          <p className="text-lg text-primaryDark mb-8 leading-relaxed max-w-xl font-light">
-            Stop guessing on your remodel. Get exactly what you want, when you want it, from a local team with serious skin in the game. Roofing, siding, and custom additions.
-          </p>
-
-          <ul className="text-white/80 space-y-4 mb-8 hidden md:block font-light">
-            <li className="flex items-center">
-              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-electric/20 mr-3">
-                <svg className="w-3.5 h-3.5 text-electric" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path></svg>
-              </span>
-              Transparent Scopes of Work
-            </li>
-            <li className="flex items-center">
-               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-electric/20 mr-3">
-                <svg className="w-3.5 h-3.5 text-electric" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path></svg>
-              </span>
-              Zero Hidden Fees
-            </li>
-          </ul>
-        </div>
-
-        {/* Right Side: Lead Capture Form (The Squeeze) */}
-        <div className="w-full lg:w-[45%] max-w-md liquid-glass p-8 rounded-[24px] border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.3)]">
-          <h3 className="text-2xl font-light text-white mb-2">
-            Secure Your Commission
-          </h3>
-          <p className="text-sm font-light text-primaryDark mb-8">
-            Enter your details below to skip the wait line. We respond within 24 hours.
-          </p>
-
-          <LeadCaptureForm
-            includeMessageField={false}
-            defaultMessage="Hero section lead capture"
-            buttonText="GET FREE ESTIMATE"
-            formClassName="flex flex-col space-y-4"
-            fieldClassName="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-white/30 focus:border-electric/50 focus:ring-1 focus:ring-electric/50 transition-all font-light"
-            buttonClassName="w-full py-4 mt-2 font-bold tracking-widest text-[11px] text-white transition-all duration-300 rounded-lg btn-electric-glass"
+      {/* 2. TEXT & COPY REVEAL */}
+      <div className="container relative z-10 h-full flex flex-col justify-center px-6">
+        <div className="max-w-4xl">
+          {/* Subtle Line Prefix */}
+          <motion.div
+            initial={{ width: 0, opacity: 0 }}
+            animate={{ width: 40, opacity: 1 }}
+            transition={{ delay: 2.5, duration: 0.8 }}
+            className="h-[1px] bg-electric mb-6"
           />
 
-          {/* Trust Badges */}
-          <div className="mt-8 pt-6 border-t border-white/10">
-            <div className="flex flex-col items-center justify-center space-y-2">
-              <span className="text-[10px] font-bold tracking-[0.2em] text-electric uppercase">
-                Licensed • Bonded • Insured
-              </span>
-              <span className="text-xs font-light text-primaryDark flex items-center">
-                Locally Owned in Terre Haute, IN
-              </span>
-            </div>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.6, duration: 0.8, ease: "easeOut" }}
+            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[0.9]"
+          >
+            Precision exterior <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white/80">
+              renovations.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 3.0, duration: 1 }}
+            className="mt-8 max-w-xl text-lg md:text-xl text-white/70 font-light leading-relaxed"
+          >
+            Stop guessing on your remodel. Get exactly what you want, when you
+            want it, from a local team with serious skin in the game.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 3.2, duration: 0.8 }}
+            className="mt-12 flex flex-wrap gap-5"
+          >
+            <Link
+              href="/contact"
+              className="btn-electric-glass px-10 py-5 text-xs"
+            >
+              Request Consultation
+            </Link>
+          </motion.div>
         </div>
-
       </div>
-    </div>
-  );
-};
 
-export default HeroSection;
+      {/* Visual Bottom Shadow to blend into next section */}
+      <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-background to-transparent z-20" />
+    </section>
+  );
+}

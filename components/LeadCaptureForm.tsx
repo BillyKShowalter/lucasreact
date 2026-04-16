@@ -92,6 +92,7 @@ export function LeadCaptureForm({
         setStatus("error");
       }
     } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };

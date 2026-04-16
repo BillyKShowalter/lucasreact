@@ -7,7 +7,7 @@ import { BUSINESS } from "@/lib/constants";
 export function ServiceArea() {
   return (
     <section className="section">
-      <div className="container grid gap-8 rounded-3xl border border-gray-100 bg-white p-8 shadow-card lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
+  <div className="container grid gap-8 rounded-2xl border border-white/10 bg-surface/95 p-8 shadow-[0_0_50px_rgba(0,0,0,0.5)] lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Service Area</p>
           <h3 className="mt-3 text-3xl font-semibold text-primary sm:text-4xl">
@@ -34,7 +34,7 @@ export function ServiceArea() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl bg-primary text-white shadow-soft">
+            <div className="relative overflow-hidden rounded-2xl bg-background/90 border border-white/10 text-white shadow-soft">
           <div className="absolute inset-0 bg-grid-light opacity-20" />
           <div className="relative flex flex-col gap-4 p-8">
             <div className="flex items-center gap-3">

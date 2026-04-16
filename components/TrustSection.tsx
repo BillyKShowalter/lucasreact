@@ -26,15 +26,15 @@ export function TrustSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.07 * idx }}
-              className="rounded-2xl border border-gray-100 bg-white p-5 shadow-soft"
+              className="rounded-2xl border border-white/10 bg-surface/95 p-5 shadow-[0_25px_55px_rgba(0,0,0,0.18)] backdrop-blur-xl"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/5 border border-white/10 text-electric shadow-[0_0_15px_rgba(245,158,11,0.18)]">
                   <point.icon className="h-5 w-5" />
                 </span>
                 <p className="text-sm font-semibold text-primary">{point.title}</p>
               </div>
-              <p className="mt-3 text-sm text-accent">{point.description}</p>
+              <p className="mt-3 text-sm text-white/70">{point.description}</p>
             </motion.div>
           ))}
         </div>

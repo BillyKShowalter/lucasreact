@@ -9,12 +9,7 @@ const nextConfig: NextConfig = {
     'http://127.0.0.1:3000',
   ],
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
+    qualities: [100, 75],
   },
 };
 

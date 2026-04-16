@@ -1,8 +1,9 @@
 # Lucas Construction Website
 
-Production-ready marketing site for Lucas Construction (Terre Haute, IN) built with Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion, and ShadCN-inspired UI components.
+Production-ready marketing site for Lucas Construction (Terre Haute, IN) built with Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, and ShadCN-inspired UI components.
 
 ## Requirements covered
+
 - Lead-gen focused homepage with hero, trust bar, services, projects, testimonials, service area, and CTA
 - Dedicated service pages for Roofing & Exteriors, Remodels & Additions, New Construction, and Deck Building
 - Projects gallery and contact page with validated React Hook Form + Zod form posting to `/api/contact`
@@ -10,15 +11,29 @@ Production-ready marketing site for Lucas Construction (Terre Haute, IN) built w
 - Performance: `next/image` everywhere, remote patterns configured, local fonts to avoid external build fetches
 
 ## Running locally
+
 ```bash
 npm install
 npm run dev
 ```
 
+For a live watch mode with file-based restarts:
+
+```bash
+npm run dev:watch
+```
+
 ## Quality
+
 ```bash
 npm run lint
 npm run build
+```
+
+Run unit tests with:
+
+```bash
+npm test
 ```
 
 ## Regenerating logo assets

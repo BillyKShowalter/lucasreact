@@ -19,8 +19,8 @@ export function Testimonials() {
   const active = TESTIMONIALS[index];
 
   return (
-    <section className="section bg-white/70">
-      <div className="container grid gap-8 rounded-3xl border border-gray-100 bg-white p-8 shadow-card lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
+    <section className="section bg-background/5">
+      <div className="container grid gap-8 rounded-3xl border border-white/10 bg-surface/95 p-8 shadow-[0_25px_45px_rgba(0,0,0,0.18)] lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
         <div className="space-y-4">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Testimonials</p>
           <h3 className="text-3xl font-semibold text-primary sm:text-4xl">
@@ -37,8 +37,7 @@ export function Testimonials() {
             <span className="text-sm font-semibold text-primary">5-star local reputation</span>
           </div>
         </div>
-
-        <div className="relative overflow-hidden rounded-2xl bg-primary text-white p-8 shadow-soft">
+        <div className="relative overflow-hidden rounded-2xl bg-background/95 border border-white/10 text-white p-8 shadow-soft">
           <Quote className="absolute -left-4 -top-2 h-16 w-16 text-white/10" />
           <AnimatePresence mode="wait">
             <motion.div

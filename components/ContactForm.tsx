@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import React from "react";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -59,6 +59,7 @@ export function ContactForm() {
         setStatus("error");
       }
     } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };
@@ -70,66 +71,105 @@ export function ContactForm() {
     }
   }, [status]);
 
-  const inputClass = "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 focus:border-electric focus:outline-none focus:ring-1 focus:ring-electric transition-colors font-light";
+  const inputClass = "w-full rounded-sm border border-white/10 bg-surface/80 px-5 py-4 text-sm text-foreground placeholder:text-muted focus:border-electric focus:bg-black/80 focus:outline-none focus:ring-1 focus:ring-electric transition-all font-sans";
 
   return (
-    <div className="liquid-glass border border-white/10 rounded-[2rem] p-8 sm:p-10 shadow-[0_0_40px_rgba(0,0,0,0.5)] relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-electric/5 to-transparent pointer-events-none" />
+    <div className="bg-surface/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-full h-[2px] bg-gradient-to-r from-transparent via-electric to-transparent opacity-50" />
+      <div className="absolute -top-32 -right-32 w-64 h-64 bg-electric/10 blur-[100px] pointer-events-none rounded-full" />
       
-      <h3 className="text-3xl font-light text-white mb-2 relative z-10 tracking-tight">Project Intake</h3>
-      <p className="text-primaryDark text-sm font-light mb-8 relative z-10 leading-relaxed">Fill out the details below. Our team will review your scope and contact you within 24 hours.</p>
+      <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3 relative z-10 tracking-tight">Project Intake</h3>
+      <p className="text-muted text-sm md:text-base mb-10 relative z-10 leading-relaxed max-w-lg">
+        Detail your scope below. Our estimating team will review your requirements and follow up within 24 hours to schedule a site walk.
+      </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 relative z-10">
         <div>
           <input type="text" placeholder="Full Name" className={inputClass} {...register("name")} />
-          {errors.name && <p className="text-[10px] text-red-400 mt-1 uppercase tracking-wide px-2 font-bold">{errors.name.message}</p>}
+          {errors.name && (
+            <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
+              <AlertCircle className="h-3 w-3" /> {errors.name.message}
+            </p>
+          )}
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <input type="email" placeholder="Email Address" className={inputClass} {...register("email")} />
-            {errors.email && <p className="text-[10px] text-red-400 mt-1 uppercase tracking-wide px-2 font-bold">{errors.email.message}</p>}
+            {errors.email && (
+              <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
+                <AlertCircle className="h-3 w-3" /> {errors.email.message}
+              </p>
+            )}
           </div>
           <div>
             <input type="tel" placeholder="Phone Number" className={inputClass} {...register("phone")} />
-            {errors.phone && <p className="text-[10px] text-red-400 mt-1 uppercase tracking-wide px-2 font-bold">{errors.phone.message}</p>}
+            {errors.phone && (
+              <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
+                <AlertCircle className="h-3 w-3" /> {errors.phone.message}
+              </p>
+            )}
           </div>
         </div>
 
         <div>
-          <select className={cn(inputClass, "appearance-none")} {...register("service")}>
-            <option value="" disabled selected className="text-gray-500 bg-black">Select Service Type</option>
-            <option value="Roofing & Exteriors" className="bg-black text-white">Roofing & Exteriors</option>
-            <option value="Kitchen & Bath Remodel" className="bg-black text-white">Kitchen & Bath Remodel</option>
-            <option value="Custom Cabinets" className="bg-black text-white">Custom Cabinets</option>
-            <option value="Decks & Patios" className="bg-black text-white">Decks & Patios</option>
-            <option value="New Construction or Addition" className="bg-black text-white">New Construction / Addition</option>
+          <select defaultValue="" className={cn(inputClass, "appearance-none cursor-pointer")} {...register("service")}>
+            <option value="" disabled className="text-muted bg-surface">
+              Select Service Type
+            </option>
+            <option value="Roofing & Exteriors" className="bg-surface text-foreground">
+              Roofing & Exteriors
+            </option>
+            <option value="Kitchen & Bath Remodel" className="bg-surface text-foreground">
+              Kitchen & Bath Remodel
+            </option>
+            <option value="Custom Cabinets" className="bg-surface text-foreground">
+              Custom Cabinets
+            </option>
+            <option value="Decks & Patios" className="bg-surface text-foreground">
+              Decks & Patios
+            </option>
+            <option value="New Construction or Addition" className="bg-surface text-foreground">
+              New Construction / Addition
+            </option>
           </select>
         </div>
 
         <div>
-          <textarea placeholder="Describe your project layout, timeline, and goals..." className={cn(inputClass, "min-h-[140px] resize-none")} {...register("message")} />
-          {errors.message && <p className="text-[10px] text-red-400 mt-1 uppercase tracking-wide px-2 font-bold">{errors.message.message}</p>}
+          <textarea
+            placeholder="Describe your project layout, timeline, and goals..."
+            className={cn(inputClass, "min-h-[160px] resize-none")}
+            {...register("message")}
+          />
+          {errors.message && (
+            <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
+              <AlertCircle className="h-3 w-3" /> {errors.message.message}
+            </p>
+          )}
         </div>
 
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           disabled={status === "submitting"}
-          className="w-full btn-electric-glass py-4 text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed mt-4"
+          className="w-full btn-electric-glass py-5 text-xs font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-3 group disabled:opacity-50 disabled:cursor-not-allowed mt-4"
         >
           {status === "submitting" ? "Transmitting Scope..." : "Submit Project Scope"}
-          {status !== "submitting" && <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />}
+          {status !== "submitting" && (
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
+          )}
         </button>
 
         {status === "success" && (
-          <p className="text-[11px] text-electric font-bold tracking-widest uppercase border border-electric/30 bg-electric/10 p-4 rounded-xl text-center flex items-center justify-center gap-2 mt-4 shadow-[0_0_15px_rgba(0,210,255,0.2)]">
-            <Check className="h-4 w-4" /> Received. We will contact you shortly.
-          </p>
+          <div className="border border-electric/30 bg-electric/10 p-5 rounded-sm flex items-center justify-center gap-3 mt-4 animate-in fade-in duration-500">
+            <Check className="h-5 w-5 text-electric" />
+            <p className="text-xs text-electric font-bold tracking-widest uppercase">Scope Received. We will contact you shortly.</p>
+          </div>
         )}
         {status === "error" && (
-          <p className="text-[11px] text-red-400 font-bold tracking-widest uppercase border border-red-500/30 bg-red-500/10 p-4 rounded-xl text-center mt-4">
-            System error. Please call the direct line.
-          </p>
+          <div className="border border-crimson/30 bg-crimson/10 p-5 rounded-sm flex items-center justify-center gap-3 mt-4 animate-in fade-in duration-500">
+            <AlertCircle className="h-5 w-5 text-crimson" />
+            <p className="text-xs text-crimson font-bold tracking-widest uppercase">Transmission Error. Please call the direct line.</p>
+          </div>
         )}
       </form>
     </div>
