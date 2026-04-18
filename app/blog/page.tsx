@@ -35,7 +35,7 @@ export default function BlogLandingPage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:bg-gradient-to-r" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent md:bg-gradient-to-r" />
               </div>
 
               <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">

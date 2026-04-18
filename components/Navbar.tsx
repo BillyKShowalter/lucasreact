@@ -22,7 +22,7 @@ export function Navbar() {
       }`}
     >
       <div className="container max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="relative z-50 h-10 w-40 md:w-48">
+  <Link href="/" aria-label="Home" className="relative z-50 h-10 w-40 md:w-48">
           <Logo className="h-full w-full text-foreground" />
         </Link>
 
@@ -50,7 +50,7 @@ export function Navbar() {
         <button
           className="md:hidden z-50 text-foreground"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Menu"
+          aria-label="Toggle Mobile Menu"
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

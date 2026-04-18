@@ -106,7 +106,7 @@ export function Services() {
                       className="object-cover saturate-[0.85] transition duration-700 group-hover:scale-105 group-hover:saturate-100"
                       sizes="(min-width: 1024px) 320px, 100vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent pointer-events-none" />
                     
                   </div>
                   <div className="flex flex-1 flex-col p-6">

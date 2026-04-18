@@ -23,11 +23,11 @@ export default function HeroSection() {
           alt="Lucas Construction Precision Build"
           fill
           priority
-          quality={100}
+          quality={75}
           className="object-cover"
         />
         {/* The "Dim" Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent" />
       </motion.div>
 
       {/* 2. TEXT & COPY REVEAL */}
