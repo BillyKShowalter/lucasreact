@@ -6,6 +6,7 @@ import { LeadButtons } from "@/components/LeadButtons";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { defaultMetadata } from "@/lib/seo";
 import { PageTransition } from "@/components/PageTransition";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -40,6 +41,7 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessJsonLd),
           }}
         />
+        <SpeedInsights />
       </body>
     </html>
   );
