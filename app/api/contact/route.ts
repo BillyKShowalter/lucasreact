@@ -21,7 +21,7 @@ export async function POST(request: Request) {
             const resend = new Resend(resendKey);
             const fromEmail =
                 process.env.RESEND_FROM ||
-                `no-reply@${BUSINESS.siteUrl.replace(/^https?:\/\//, "")}`;
+                "estimates@hirelucasconstruction.com";
             const destinationEmail =
                 process.env.CONTACT_NOTIFICATION_EMAIL || BUSINESS.email;
 
@@ -57,6 +57,7 @@ export async function POST(request: Request) {
         formData.append("message", parsed.message);
         formData.append("subject", "New Lead - Lucas Construction");
         formData.append("from_name", "Lucas Construction Website");
+        formData.append("from_email", "estimates@hirelucasconstruction.com");
         if (parsed.email) {
             formData.append("email", parsed.email);
             formData.append("replyto", parsed.email);

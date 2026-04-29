@@ -39,7 +39,7 @@ npm test
 
 ## Vercel deployment
 
-This repository includes a `vercel.json` file for Vercel deployment.
+This repository includes a typed `vercel.ts` file for Vercel deployment.
 
 Install the Vercel CLI locally:
 
