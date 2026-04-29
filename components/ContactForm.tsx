@@ -33,23 +33,12 @@ export function ContactForm() {
   const onSubmit = async (data: ContactFormValues) => {
     setStatus("submitting");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
-        body: JSON.stringify({
-          // YOUR ACCESS KEY INJECTED HERE
-          access_key: "8ec3cbe5-03ed-43d3-93b7-f847070824de",
-          subject: "New Project Intake | Lucas Construction",
-          from_name: "Lucas Construction Website",
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          "Service Requested": data.service || "Not specified",
-          message: data.message,
-        }),
+        body: JSON.stringify(data),
       });
       const result = await response.json();
       if (result.success) {

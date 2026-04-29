@@ -26,6 +26,8 @@ export default function HeroSection() {
           quality={75}
           className="object-cover"
         />
+        {/* AUDIT FIX: Added lightening overlay using mix-blend-overlay */}
+        <div className="absolute inset-0 bg-white/10 mix-blend-overlay z-10" />
         {/* The "Dim" Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent" />
       </motion.div>
