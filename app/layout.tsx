@@ -5,8 +5,8 @@ import { Footer } from "@/components/Footer";
 import { LeadButtons } from "@/components/LeadButtons";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { defaultMetadata } from "@/lib/seo";
+import { PerformanceMetrics } from "@/components/PerformanceMetrics";
 import { PageTransition } from "@/components/PageTransition";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -31,6 +31,7 @@ export default function RootLayout({
         <main className="relative flex flex-col w-full min-h-screen">
           <PageTransition>{children}</PageTransition>
         </main>
+        <PerformanceMetrics />
         <Footer />
         <div className="relative z-[100]">
           <LeadButtons />
@@ -41,7 +42,6 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessJsonLd),
           }}
         />
-        <SpeedInsights />
       </body>
     </html>
   );
