@@ -19,11 +19,12 @@ export default function HeroSection() {
         className="absolute inset-0 z-0"
       >
         <Image
-          src="/images/lucas-construction-main-hero.jpg"
+          src="/images/lucas-construction-main-hero.webp"
           alt="Lucas Construction Precision Build"
           fill
           priority
           quality={75}
+          sizes="100vw"
           className="object-cover"
         />
         {/* AUDIT FIX: Added lightening overlay using mix-blend-overlay */}

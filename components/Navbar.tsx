@@ -18,25 +18,43 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 w-full z-[100] transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border py-4 shadow-2xl" : "bg-transparent py-6"
+        scrolled
+          ? "bg-background/80 backdrop-blur-lg border-b border-border py-4 shadow-2xl"
+          : "bg-transparent py-6"
       }`}
     >
       <div className="container max-w-7xl mx-auto px-6 flex items-center justify-between">
-  <Link href="/" aria-label="Home" className="relative z-50 h-10 w-40 md:w-48">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="relative z-50 h-12 w-44 md:w-56"
+        >
           <Logo className="h-full w-full text-foreground" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          <Link href="/services" className="text-sm font-semibold text-primaryLight/70 hover:text-foreground transition-colors tracking-wide">
+          <Link
+            href="/services"
+            className="text-sm font-semibold text-white/70 hover:text-foreground transition-colors tracking-wide"
+          >
             Services
           </Link>
-          <Link href="/projects" className="text-sm font-semibold text-primaryLight/70 hover:text-foreground transition-colors tracking-wide">
+          <Link
+            href="/projects"
+            className="text-sm font-semibold text-white/70 hover:text-foreground transition-colors tracking-wide"
+          >
             Our Work
           </Link>
-          <Link href="/blog" className="text-sm font-semibold text-primaryLight/70 hover:text-foreground transition-colors tracking-wide">
+          <Link
+            href="/blog"
+            className="text-sm font-semibold text-white/70 hover:text-foreground transition-colors tracking-wide"
+          >
             Blog
           </Link>
-          <Link href="/about" className="text-sm font-semibold text-primaryLight/70 hover:text-foreground transition-colors tracking-wide">
+          <Link
+            href="/about"
+            className="text-sm font-semibold text-white/70 hover:text-foreground transition-colors tracking-wide"
+          >
             About
           </Link>
           <Link
@@ -57,16 +75,32 @@ export function Navbar() {
 
         {isOpen && (
           <div className="absolute top-0 left-0 w-full h-screen bg-background flex flex-col items-center justify-center gap-8 z-40">
-            <Link href="/services" onClick={() => setIsOpen(false)} className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors">
+            <Link
+              href="/services"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors"
+            >
               Services
             </Link>
-            <Link href="/projects" onClick={() => setIsOpen(false)} className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors">
+            <Link
+              href="/projects"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors"
+            >
               Our Work
             </Link>
-            <Link href="/blog" onClick={() => setIsOpen(false)} className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors">
+            <Link
+              href="/blog"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors"
+            >
               Blog
             </Link>
-            <Link href="/about" onClick={() => setIsOpen(false)} className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors">
+            <Link
+              href="/about"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-heading font-bold text-foreground hover:text-electric transition-colors"
+            >
               About
             </Link>
             <Link

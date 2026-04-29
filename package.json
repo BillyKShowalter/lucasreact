@@ -8,6 +8,7 @@
     "prebuild": "node scripts/generate-photos.mjs",
     "build": "next build",
     "start": "next start",
+    "clean:assets": "node scripts/clean-assets.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "gen:webm": "ffmpeg -i public/videos/hero-loop.mp4 -c:v libvpx-vp9 -b:v 1M -crf 30 -c:a libvorbis public/videos/hero-loop.webm"
@@ -47,6 +48,7 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.27",
     "eslint": "^9",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-config-next": "16.2.3",
     "jsdom": "^22.1.0",
     "nodemon": "^3.1.14",

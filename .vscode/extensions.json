@@ -1,5 +1,9 @@
 {
     "recommendations": [
-        "saoudrizwan.claude-dev"
+        "saoudrizwan.claude-dev",
+        "deerawan.vscode-axe",
+        "wix.vscode-import-cost",
+        "microsoft.webhint",
+        "dbaeumer.vscode-eslint"
     ]
 }
