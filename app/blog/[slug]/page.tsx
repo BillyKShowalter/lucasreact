@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Tag } from "lucide-react";
 import { BLOG_POSTS, getPostBySlug } from "@/lib/blogs";
 import { BUSINESS } from "@/lib/constants";
-import { defaultMetadata } from "@/lib/seo";
+import { SITE_URL, defaultMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 
 type Params = { slug: string };
@@ -29,12 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: post.excerpt,
       images: [
         {
-          url: post.coverImage,
+          url: `${SITE_URL}${post.coverImage}`,
           width: 1600,
           height: 900,
           alt: post.title,
         },
       ],
+      url: `${SITE_URL}/blog/${resolvedParams.slug}`,
     },
   };
 }

@@ -2,6 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/blogs";
+import { defaultMetadata, SITE_URL } from "@/lib/seo";
+
+export const metadata = {
+  ...defaultMetadata,
+  title: "Blog | Lucas Construction",
+  description:
+    "Local construction insights and homeowner guides for Terre Haute roofing, remodels, decks, and exterior maintenance.",
+  openGraph: {
+    ...defaultMetadata.openGraph,
+    title: "Blog | Lucas Construction",
+    description:
+      "Local construction insights and homeowner guides for Terre Haute roofing, remodels, decks, and exterior maintenance.",
+    images: [
+      {
+        url: `${SITE_URL}${BLOG_POSTS[0]?.coverImage ?? "/images/terre-haute-roofing-siding-1024.webp"}`,
+        width: 1600,
+        height: 900,
+        alt: BLOG_POSTS[0]?.title ?? "Lucas Construction Blog",
+      },
+    ],
+  },
+};
 
 export default function BlogLandingPage() {
   const featuredPost = BLOG_POSTS[0];
@@ -32,6 +54,7 @@ export default function BlogLandingPage() {
                   src={featuredPost.coverImage}
                   alt={featuredPost.title}
                   fill
+                  priority
                   className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LeadButtons } from "@/components/LeadButtons";
 import { localBusinessJsonLd } from "@/lib/seo";
+import { defaultMetadata } from "@/lib/seo";
 import { PageTransition } from "@/components/PageTransition";
 
 const inter = Inter({
@@ -19,15 +20,7 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Lucas Construction | Terre Haute",
-  description: "Precision exterior renovations and custom remodels built to the Lucas Standard.",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-  },
-};
+export const metadata: Metadata = defaultMetadata;
 
 export const viewport = {
   width: "device-width",
