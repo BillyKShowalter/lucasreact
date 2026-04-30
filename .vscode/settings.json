@@ -1,0 +1,43 @@
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "always",
+        "source.fixAll.eslint": "always"
+    },
+    "eslint.run": "onSave",
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact"
+    ],
+    "eslint.alwaysShowStatus": true,
+    "files.exclude": {
+        "**/.next": true,
+        "**/node_modules": true
+    },
+    "editor.formatOnSave": true,
+    "files.autoSave": "onFocusChange",
+    "editor.defaultFormatter": "GitHub.copilot",
+    "editor.selectionHighlightMultiline": true,
+    "files.simpleDialog.enable": true,
+    "files.trimTrailingWhitespace": true,
+    "workbench.list.openMode": "singleClick",
+    "workbench.list.smoothScrolling": true,
+    "workbench.localHistory.enabled": true,
+    "workbench.editor.centeredLayoutFixedWidth": true,
+    "git.allowNoVerifyCommit": true,
+    "git.confirmEmptyCommits": true,
+    "git.diagnosticsCommitHook.enabled": true,
+    "git.enableCommitSigning": true,
+    "git.enableSmartCommit": true,
+    "git.postCommitCommand": "sync",
+    "git.rememberPostCommitCommand": true,
+    "git.useCommitInputAsStashMessage": true,
+    "gitlens.graph.dimMergeCommits": true,
+    "gitlens.views.commits.files.layout": "tree",
+    "gitlens.views.commits.files.icon": "status",
+    "gitlens.views.commitDetails.files.layout": "tree",
+    "gitlens.advanced.fileHistoryShowMergeCommits": true,
+    "gitlens.advanced.commitOrdering": "date",
+    "gitlens.ai.generateCommitMessage.customInstructions": "genereate commit and merge to maintain two working uptodate versions so Master aand Main production branch , a preview version branch. always merge and synce and never a have morre than 3 branches at once.very srtrict .. always doublre check your actions for before you delete a branch after merging."
+}

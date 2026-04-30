@@ -3,7 +3,8 @@ import Link from "next/link";
 // no inline style props required for this layout
 import { CheckCircle2, Hammer, Clock3 } from "lucide-react";
 import { BUSINESS, ServiceEntry } from "@/lib/constants";
-import getSrcsetsFor from '@/lib/imageSrcsets';
+import { Reveal } from "@/components/ui/Reveal";
+import getSrcsetsFor from "@/lib/imageSrcsets";
 import { TrustBar } from "@/components/TrustBar"; // Swapped to your new slim TrustBar
 
 type ServiceTemplateProps = {
@@ -14,31 +15,42 @@ type ServiceTemplateProps = {
   service?: ServiceEntry;
 };
 
-export function ServiceTemplate({ title, description, heroImage, bullets, service }: ServiceTemplateProps) {
+export function ServiceTemplate({
+  title,
+  description,
+  heroImage,
+  bullets,
+  service,
+}: ServiceTemplateProps) {
   const titleFinal = service?.title ?? title ?? "Service";
   const descriptionFinal = service?.description ?? description ?? "";
-  const heroImageFinal = service?.image ?? heroImage ?? "/images/hero-default.jpg";
+  const heroImageFinal =
+    service?.image ?? heroImage ?? "/images/lucas-construction-main-hero.webp";
   const bulletsFinal = bullets ?? service?.whatWeDo ?? [];
   const key = heroImageFinal.replace(/^\/images\//, "");
   const entry = getSrcsetsFor(key);
-  const largestFallback = entry?.fallback
-    ? entry.fallback.split(",").pop()?.trim().split(" ")[0] ?? heroImageFinal
-    : heroImageFinal;
+  const largestFallback = entry?.webp
+    ? (entry.webp.split(",").pop()?.trim().split(" ")[0] ?? heroImageFinal)
+    : entry?.fallback
+      ? (entry.fallback.split(",").pop()?.trim().split(" ")[0] ??
+        heroImageFinal)
+      : heroImageFinal;
 
   return (
     <div className="bg-background min-h-screen">
       <section className="relative w-full h-[65vh] min-h-[500px] flex items-end pb-16 pt-40 border-b border-white/10">
         <div className="absolute inset-0 z-0 bg-black overflow-hidden">
           {entry ? (
-            <picture>
-              {entry.webp && <source type="image/webp" srcSet={entry.webp} sizes="100vw" />}
-              <img
+            <div className="relative h-full w-full">
+              <Image
                 src={largestFallback}
-                srcSet={entry.fallback ?? undefined}
-                alt={titleFinal}
-                className="object-cover h-full w-full opacity-60 object-center"
+                alt={`${titleFinal} in Terre Haute`}
+                fill
+                className="object-cover opacity-60 object-center"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority={false}
               />
-            </picture>
+            </div>
           ) : (
             <Image
               src={heroImageFinal}
@@ -87,17 +99,26 @@ export function ServiceTemplate({ title, description, heroImage, bullets, servic
           <div className="space-y-16">
             {service?.fullIntro && (
               <div>
-                <h2 className="text-3xl font-heading font-bold text-foreground mb-6 tracking-tight">Overview</h2>
-                <p className="text-muted leading-relaxed text-lg">{service.fullIntro}</p>
+                <h2 className="text-3xl font-heading font-bold text-foreground mb-6 tracking-tight">
+                  Overview
+                </h2>
+                <p className="text-muted leading-relaxed text-lg">
+                  {service.fullIntro}
+                </p>
               </div>
             )}
 
             {service?.whatWeDo && (
               <div>
-                <h3 className="text-2xl font-heading font-bold text-foreground mb-6">What we do</h3>
+                <h3 className="text-2xl font-heading font-bold text-foreground mb-6">
+                  What we do
+                </h3>
                 <ul className="grid gap-4">
                   {service.whatWeDo.map((w) => (
-                    <li key={w} className="flex items-start gap-4 text-muted bg-surface/50 p-4 rounded-xl border border-white/5">
+                    <li
+                      key={w}
+                      className="flex items-start gap-4 text-muted bg-surface/50 p-4 rounded-xl border border-white/5"
+                    >
                       <CheckCircle2 className="mt-0.5 h-5 w-5 text-electric shrink-0" />
                       <span className="leading-relaxed">{w}</span>
                     </li>
@@ -108,16 +129,22 @@ export function ServiceTemplate({ title, description, heroImage, bullets, servic
 
             {service?.process && (
               <div>
-                <h3 className="text-2xl font-heading font-bold text-foreground mb-6">Project Process</h3>
+                <h3 className="text-2xl font-heading font-bold text-foreground mb-6">
+                  Project Process
+                </h3>
                 <div className="space-y-6 pl-2 border-l border-white/10">
                   {service.process.map((p, idx) => (
-                    <div key={p} className="relative pl-8">
-                      <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-electric shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
-                      <p className="text-muted leading-relaxed">
-                        <span className="text-foreground font-bold mr-2">Phase {idx + 1}:</span>
-                        {p}
-                      </p>
-                    </div>
+                    <Reveal key={p} delay={idx * 0.1} direction="left">
+                      <div className="relative pl-8">
+                        <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-electric shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
+                        <p className="text-muted leading-relaxed">
+                          <span className="text-foreground font-bold mr-2">
+                            Phase {idx + 1}:
+                          </span>
+                          {p}
+                        </p>
+                      </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -130,10 +157,15 @@ export function ServiceTemplate({ title, description, heroImage, bullets, servic
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-electric font-bold mb-6">
                 <Hammer className="h-4 w-4" /> Trusted Craft
               </div>
-              <h3 className="text-xl font-heading font-bold text-foreground mb-6">What to expect</h3>
+              <h3 className="text-xl font-heading font-bold text-foreground mb-6">
+                What to expect
+              </h3>
               <ul className="space-y-4">
                 {bulletsFinal.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-muted">
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm text-muted"
+                  >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 text-electric shrink-0" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
@@ -145,7 +177,9 @@ export function ServiceTemplate({ title, description, heroImage, bullets, servic
               <div className="rounded-2xl border border-white/5 bg-surface/50 p-8">
                 {service?.typicalTimeline && (
                   <div className="mb-6">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted mb-2 font-bold">Typical Timeline</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted mb-2 font-bold">
+                      Typical Timeline
+                    </p>
                     <div className="flex items-center gap-3 text-foreground">
                       <Clock3 className="h-5 w-5 text-electric" />
                       <p className="font-semibold">{service.typicalTimeline}</p>
@@ -154,10 +188,15 @@ export function ServiceTemplate({ title, description, heroImage, bullets, servic
                 )}
                 {service?.materials && (
                   <div className="pt-6 border-t border-white/10">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted mb-3 font-bold">Premium Materials</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted mb-3 font-bold">
+                      Premium Materials
+                    </p>
                     <div className="flex flex-wrap gap-2">
                       {service.materials.map((m) => (
-                        <span key={m} className="rounded-full border border-white/10 bg-black/50 px-3 py-1 text-xs text-muted">
+                        <span
+                          key={m}
+                          className="rounded-full border border-white/10 bg-black/50 px-3 py-1 text-xs text-muted"
+                        >
                           {m}
                         </span>
                       ))}

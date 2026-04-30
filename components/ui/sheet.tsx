@@ -35,7 +35,7 @@ const SheetContent = React.forwardRef<
       )}
       {...props}
     >
-      <SheetClose className="absolute right-4 top-4 rounded-full p-2 text-accent hover:bg-primary/5">
+      <SheetClose className="absolute right-4 top-4 rounded-full p-2 text-accent hover:bg-electric/10">
         <X className="h-5 w-5" />
         <span className="sr-only">Close</span>
       </SheetClose>

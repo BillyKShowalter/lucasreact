@@ -1,18 +1,25 @@
-import { BadgeCheck, ShieldCheck, MapPin, Award, type LucideIcon } from "lucide-react";
+import {
+  BadgeCheck,
+  ShieldCheck,
+  MapPin,
+  Award,
+  type LucideIcon,
+} from "lucide-react";
 
 export const BUSINESS = {
   name: "Lucas Construction",
+  legalName: "PL Marketing Consulting LLC",
   owner: "Patrick Lucas",
   tagline: "Terre Haute’s Exterior & Construction Experts",
   phone: "812-264-6743",
-  phoneLink: "tel:8122646743",
-  email: "PatLucas1978@gmail.com",
+  phoneLink: "tel:+18122646743",
+  email: "info@hirelucasconstruction.com",
   address: "2671 E Dallas Dr",
   city: "Terre Haute",
   state: "IN",
   zip: "47802",
   location: "Terre Haute, Indiana",
-  siteUrl: "https://lucasconstructionin.com",
+  siteUrl: "https://hirelucasconstruction.com",
   googleMaps: "https://www.google.com/maps/place/Terre+Haute,+IN",
   serviceAreas: [
     "Terre Haute",
@@ -41,10 +48,27 @@ export type TrustPoint = {
 };
 
 export const TRUST_POINTS: TrustPoint[] = [
-  { title: "5-Star Rated", icon: BadgeCheck, description: "Local reviews for craftsmanship and service." },
-  { title: "Licensed & Insured", icon: ShieldCheck, description: "Fully covered crews on every project." },
-  { title: "Locally Owned", icon: MapPin, description: "Proudly serving Wabash Valley homeowners." },
-  { title: "A+ BBB Rating", icon: Award, description: "Recognized for uncompromising integrity and absolute client commitment." },
+  {
+    title: "5-Star Rated",
+    icon: BadgeCheck,
+    description: "Local reviews for craftsmanship and service.",
+  },
+  {
+    title: "Licensed & Insured",
+    icon: ShieldCheck,
+    description: "Fully covered crews on every project.",
+  },
+  {
+    title: "Locally Owned",
+    icon: MapPin,
+    description: "Proudly serving Wabash Valley homeowners.",
+  },
+  {
+    title: "A+ BBB Rating",
+    icon: Award,
+    description:
+      "Recognized for uncompromising integrity and absolute client commitment.",
+  },
 ];
 
 export type ServiceEntry = {
@@ -69,14 +93,16 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "roofing",
     title: "Roofing & Exteriors",
-    description: "Precision roof replacements, repairs, gutters, and siding built to weather the Midwest with documented scopes and daily photo updates.",
+    description:
+      "Precision roof replacements, repairs, gutters, and siding built to weather the Midwest with documented scopes and daily photo updates.",
     cta: "Book roofing assessment",
     href: "/services/roofing",
     highlight: true,
-  image: "/images/wabash-valley-standing-seam-roof.png",
-  thumbnail: "/images/terre-haute-indiana-roofing-exteriors-service-320.png",
+    image: "/images/wabash-valley-standing-seam-roof.webp",
+    thumbnail: "/images/terre-haute-indiana-roofing-exteriors-service-320.webp",
     focalPoint: { x: 50, y: 35 },
-    fullIntro: "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
+    fullIntro:
+      "A reliable roof and properly detailed exterior are the first line of defense against storms, moisture, and long-term wear. We replace and repair roofs using impact-rated shingles, correct underlayment, step flashing, and properly sized ventilation to extend shingle life and avoid leaks. We also install and coordinate siding, trim, and gutters so the whole envelope works together.",
     whatWeDo: [
       "Full tear-off and single-layer replacements with Class 3/4 shingle options",
       "Emergency storm tarping and insurance claim documentation",
@@ -94,7 +120,8 @@ export const SERVICES: ServiceEntry[] = [
       "Synthetic underlayments & ice-and-water shield",
       "Fiber cement and PVC/fiber-cement trim",
     ],
-    typicalTimeline: "Small repairs: 1–2 days; Replacements: 1–3 days; Siding projects: 3–7+ days",
+    typicalTimeline:
+      "Small repairs: 1–2 days; Replacements: 1–3 days; Siding projects: 3–7+ days",
     maintenance: [
       "Annual inspections",
       "Gutter cleaning twice a year",
@@ -104,14 +131,16 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "additions",
     title: "Remodels & Additions",
-    description: "Kitchens, baths, expansions, and full-home updates delivered with protected landscapes and milestone-based checklists.",
+    description:
+      "Kitchens, baths, expansions, and full-home updates delivered with protected landscapes and milestone-based checklists.",
     cta: "Plan your remodel",
     href: "/services/additions",
     highlight: false,
-  image: "/images/terre-haute-indiana-home-remodelers-1024.webp",
-  thumbnail: "/images/terre-haute-indiana-home-remodelers-320.webp",
+    image: "/images/terre-haute-indiana-home-remodelers-1024.webp",
+    thumbnail: "/images/terre-haute-indiana-home-remodelers-320.webp",
     focalPoint: { x: 50, y: 40 },
-    fullIntro: "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
+    fullIntro:
+      "Whether you’re expanding a kitchen, adding a primary suite, or finishing a basement, remodeling work should improve day-to-day living without disrupting it. We coordinate mechanicals, finishes, and schedules to minimize downtime, protect the remainder of your home, and deliver predictable milestones.",
     whatWeDo: [
       "Complete kitchen and bath remodels, second-story additions, and garage-to-living conversions",
       "Permit pull, inspector coordination, and multi-trade scheduling",
@@ -128,20 +157,23 @@ export const SERVICES: ServiceEntry[] = [
       "Cabinetry: semi-custom or full custom",
       "Durable tile and hardware selections",
     ],
-    typicalTimeline: "Kitchen remodel: 4–8 weeks; Bath remodel: 2–4 weeks; Additions: multiple months",
+    typicalTimeline:
+      "Kitchen remodel: 4–8 weeks; Bath remodel: 2–4 weeks; Additions: multiple months",
     maintenance: ["Owner packet with appliance manuals and finish schedules"],
   },
   {
     slug: "new-construction",
     title: "New Construction",
-    description: "From foundation to finishes, turnkey builds with transparent milestones, staged inspections, and photo logging.",
+    description:
+      "From foundation to finishes, turnkey builds with transparent milestones, staged inspections, and photo logging.",
     cta: "Discuss your build",
     href: "/services/new-construction",
     highlight: false,
-  image: "/images/wabash-valley-new-residential-construction-1024.webp",
-  thumbnail: "/images/wabash-valley-new-residential-construction-320.webp",
+    image: "/images/wabash-valley-new-residential-construction-1024.webp",
+    thumbnail: "/images/wabash-valley-new-residential-construction-320.webp",
     focalPoint: { x: 50, y: 45 },
-    fullIntro: "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
+    fullIntro:
+      "Building new allows you to shape function, energy performance, and finish quality from the start. We manage the full build process—site prep, foundations, framing, mechanicals, and finishes—with transparent milestones and regular owner updates.",
     whatWeDo: [
       "Turnkey new homes, ADUs, and small residential builds",
       "Subcontractor management, scheduling, and inspections",
@@ -153,21 +185,27 @@ export const SERVICES: ServiceEntry[] = [
       "Build phases (foundation → framing → rough trades → finishes)",
       "Closeout with systems orientation & warranty transfer",
     ],
-    materials: ["Foundations sized to soil/frost considerations", "Energy-minded framing and insulation packages"],
-    typicalTimeline: "Small custom home: 6–9 months (subject to scope and weather)",
+    materials: [
+      "Foundations sized to soil/frost considerations",
+      "Energy-minded framing and insulation packages",
+    ],
+    typicalTimeline:
+      "Small custom home: 6–9 months (subject to scope and weather)",
     maintenance: ["Systems orientation and warranty transfer documentation"],
   },
   {
     slug: "decks",
     title: "Deck Building",
-    description: "Composite and wood decks engineered for Indiana seasons, integrated lighting, and year-round entertaining.",
+    description:
+      "Composite and wood decks engineered for Indiana seasons, integrated lighting, and year-round entertaining.",
     cta: "Design your deck",
     href: "/services/decks",
     highlight: false,
-  image: "/images/terre-haute-deck-1024.webp",
-  thumbnail: "/images/terre-haute-deck-320.webp",
+    image: "/images/terre-haute-deck-1024.webp",
+    thumbnail: "/images/terre-haute-deck-320.webp",
     focalPoint: { x: 50, y: 45 },
-    fullIntro: "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
+    fullIntro:
+      "Well-built decks increase enjoyment and property value. We design and build composite or wood decks sized and detailed for frost, drainage, and your entertaining needs. Our builds include hidden-fastener options, durable rails, and low-voltage lighting for safety and ambiance.",
     whatWeDo: [
       "Custom deck design, composite or pressure-treated wood, rail systems",
       "Lighting, railings (aluminum, cable, glass), and under-deck drainage",
@@ -179,21 +217,28 @@ export const SERVICES: ServiceEntry[] = [
       "Framing, decking, and rail installation",
       "Finish lighting, cleanup, and final inspection",
     ],
-    materials: ["Composite decking with hidden fasteners", "Stainless or coated fasteners for wood decks"],
+    materials: [
+      "Composite decking with hidden fasteners",
+      "Stainless or coated fasteners for wood decks",
+    ],
     typicalTimeline: "Small deck: 3–7 days; Larger custom decks: 1–3 weeks",
-    maintenance: ["Composite: low maintenance; wood: annual checks and staining as needed"],
+    maintenance: [
+      "Composite: low maintenance; wood: annual checks and staining as needed",
+    ],
   },
   {
     slug: "kitchen-bath-remodels",
     title: "Kitchen & Bath Remodels",
-    description: "Custom kitchens and baths with open flow, storage, and performance ventilation tuned to everyday living.",
+    description:
+      "Custom kitchens and baths with open flow, storage, and performance ventilation tuned to everyday living.",
     cta: "Book a design consult",
     href: "/services/kitchen-bath-remodels",
     highlight: false,
-  image: "/images/terre-haute-custom-cabinets-service-1024.png",
-  thumbnail: "/images/wabash-valley-cabinet-project.png",
+    image: "/images/terre-haute-custom-cabinets-service-1024.webp",
+    thumbnail: "/images/wabash-valley-cabinet-project.webp",
     focalPoint: { x: 50, y: 45 },
-    fullIntro: "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
+    fullIntro:
+      "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",
     whatWeDo: [
       "Full kitchen and bathroom remodels, cabinetry installs, plumbing and electrical upgrades",
       "Ventilation upgrades (properly sized, ducted fans), lighting design, and cabinetry hardware",
@@ -204,21 +249,28 @@ export const SERVICES: ServiceEntry[] = [
       "Cabinet & finish installations",
       "Final plumbing/electrical hook-ups and owner orientation",
     ],
-    materials: ["Quartz or natural stone counters", "Porcelain tile and solid-surface shower pans"],
+    materials: [
+      "Quartz or natural stone counters",
+      "Porcelain tile and solid-surface shower pans",
+    ],
     typicalTimeline: "Bathroom: 2–4 weeks; Kitchen: 4–8 weeks",
-    maintenance: ["Care instructions, spare finishes, and maintenance contacts"],
+    maintenance: [
+      "Care instructions, spare finishes, and maintenance contacts",
+    ],
   },
   {
     slug: "patios",
     title: "Patios & Outdoor Living",
-    description: "Patios, hardscapes, and fire features built for entertaining across every season with engineered drainage.",
+    description:
+      "Patios, hardscapes, and fire features built for entertaining across every season with engineered drainage.",
     cta: "Design your patio",
     href: "/services/patios",
     highlight: false,
-  image: "/images/wabash-valley-patio.png",
-  thumbnail: "/images/terre-haute-patio-outdoor-decks-services.png",
+    image: "/images/wabash-valley-patio.webp",
+    thumbnail: "/images/terre-haute-patio-outdoor-decks-services.webp",
     focalPoint: { x: 50, y: 45 },
-    fullIntro: "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
+    fullIntro:
+      "Whether you want a simple paver patio or a complete outdoor living area with a fire pit, cooking wall, and lighting, we design outdoor spaces that perform in Indiana weather and fit your yard. Proper drainage, grading, and durable materials keep patios level and usable year after year.",
     whatWeDo: [
       "Paver patios, concrete slabs, seat walls, fire features, and integrated lighting",
       "Drainage solutions and grading to protect foundations",
@@ -237,14 +289,16 @@ export const SERVICES: ServiceEntry[] = [
   {
     slug: "custom-cabinets",
     title: "Custom Cabinets",
-    description: "Built-in cabinetry, storage walls, and bespoke millwork with dovetail drawers, hidden hinges, and thoughtful hardware.",
+    description:
+      "Built-in cabinetry, storage walls, and bespoke millwork with dovetail drawers, hidden hinges, and thoughtful hardware.",
     cta: "Customize your cabinets",
     href: "/services/custom-cabinets",
     highlight: false,
-  image: "/images/terre-haute-custom-cabinets-service-1024.png",
-  thumbnail: "/images/wabash-valley-cabinet-project.png",
+    image: "/images/terre-haute-custom-cabinets-service-1024.webp",
+    thumbnail: "/images/wabash-valley-cabinet-project.webp",
     focalPoint: { x: 50, y: 35 },
-    fullIntro: "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
+    fullIntro:
+      "Custom cabinetry maximizes storage, tidies sightlines, and ties a remodel together. We design built-ins, pantry walls, and bathroom vanities to match your finish choices and functional needs, fabricating locally or partnering with trusted cabinetmakers to achieve precise fits.",
     whatWeDo: [
       "Full custom cabinetry, semi-custom lines, and retrofit inserts",
       "Built-in media walls, mudroom storage, and pantry systems",
@@ -256,17 +310,20 @@ export const SERVICES: ServiceEntry[] = [
       "Fabrication & on-site installation",
       "Punchlist and final adjustments",
     ],
-    materials: ["Solid-wood faces, painted MDF, melamine interiors, dovetail drawers"],
-    typicalTimeline: "Custom cabinets: 4–8 weeks; Semi-custom/retrofit: 2–4 weeks",
+    materials: [
+      "Solid-wood faces, painted MDF, melamine interiors, dovetail drawers",
+    ],
+    typicalTimeline:
+      "Custom cabinets: 4–8 weeks; Semi-custom/retrofit: 2–4 weeks",
     maintenance: ["Soft-close hardware checks and touch-up instructions"],
   },
 ];
 
 export const HERO_IMAGES = [
-  "/lucas-construction-main-hero.png",
-  "/lucas-construction-roof-exterior-hero.png",
-  "/lucas-construction-kitchen-remodel-hero.png",
-  "/lucas-construction-patio-hero.png",
+  "/images/lucas-construction-main-hero.webp",
+  "/images/lucas-construction-roof-exterior-hero.webp",
+  "/images/lucas-construction-kitchen-remodel-hero.webp",
+  "/images/lucas-construction-patio-hero.webp",
 ];
 
 export type ProjectEntry = {
@@ -285,7 +342,8 @@ export const PROJECTS: ProjectEntry[] = [
     location: "Terre Haute, IN",
     image: "/images/terre-haute-roofing-siding-1024.webp",
     category: "Roof Replacement",
-    summary: "Whole-roof tear-off, Class 4 shingles, ice/water shield, and aluminum gutters with daily magnetic sweeps so the yard stays clean.",
+    summary:
+      "Whole-roof tear-off, Class 4 shingles, ice/water shield, and aluminum gutters with daily magnetic sweeps so the yard stays clean.",
     year: "2025",
   },
   {
@@ -293,7 +351,8 @@ export const PROJECTS: ProjectEntry[] = [
     location: "Brazil, IN",
     image: "/images/wabash-valley-new-residential-construction-1024.webp",
     category: "Exteriors",
-    summary: "Board-and-batten fiber cement panels, custom trims, and painted fascia—sealed seams and vented soffits keep moisture out for decades.",
+    summary:
+      "Board-and-batten fiber cement panels, custom trims, and painted fascia—sealed seams and vented soffits keep moisture out for decades.",
     year: "2024",
   },
   {
@@ -301,7 +360,8 @@ export const PROJECTS: ProjectEntry[] = [
     location: "Clinton, IN",
     image: "/images/terre-haute-indiana-kitchen-renovation-1024.webp",
     category: "Remodel",
-    summary: "Open-concept addition with floating island, walk-in pantry, and custom cabinetry—electrical, plumbing, and trim all documented in the daily log.",
+    summary:
+      "Open-concept addition with floating island, walk-in pantry, and custom cabinetry—electrical, plumbing, and trim all documented in the daily log.",
     year: "2025",
   },
   {
@@ -310,7 +370,8 @@ export const PROJECTS: ProjectEntry[] = [
     image: "/images/terre-haute-deck-1024.webp",
     focalPoint: { x: 50, y: 45 },
     category: "Decks",
-    summary: "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
+    summary:
+      "Multi-level composite deck with hidden fasteners, integrated lighting, and custom rail details built for fall gatherings.",
     year: "2024",
   },
   {
@@ -319,7 +380,8 @@ export const PROJECTS: ProjectEntry[] = [
     image: "/images/wabash-valley-patio-1024.webp",
     focalPoint: { x: 50, y: 40 },
     category: "Patio",
-    summary: "Paver patio with fire feature, integrated lighting, and engineered drainage.",
+    summary:
+      "Paver patio with fire feature, integrated lighting, and engineered drainage.",
     year: "2023",
   },
 ];
@@ -328,30 +390,46 @@ export const TESTIMONIALS = [
   {
     name: "Sarah M.",
     role: "Roof Replacement",
-    quote: "Lucas Construction finished our roof in a day, kept the yard spotless, and the new gutters look fantastic. Clear communication from start to finish.",
+    quote:
+      "Lucas Construction finished our roof in a day, kept the yard spotless, and the new gutters look fantastic. Clear communication from start to finish.",
   },
   {
     name: "David & Erin L.",
     role: "Kitchen + Addition",
-    quote: "They hit every milestone and kept us in the loop with photos. The addition blends seamlessly with the original home.",
+    quote:
+      "They hit every milestone and kept us in the loop with photos. The addition blends seamlessly with the original home.",
   },
   {
     name: "Marcus J.",
     role: "Deck Build",
-    quote: "The crew was meticulous—hidden fasteners, perfect railing lines, and built-in lighting that makes evenings outside amazing.",
+    quote:
+      "The crew was meticulous—hidden fasteners, perfect railing lines, and built-in lighting that makes evenings outside amazing.",
   },
 ];
 
 export const PROCESS_STEPS = [
-  { title: "1. Site visit & assessment", text: "Walk-through with measurements, moisture checks, and aerial capture if needed." },
-  { title: "2. Design & proposal", text: "Options for materials, timelines, and warranty in a clean, itemized estimate." },
-  { title: "3. Build & protect", text: "Protected landscaping, tidy work zones, and proactive updates each day." },
-  { title: "4. Final walk-through", text: "Punch list completed, photos delivered, and warranty registered." },
+  {
+    title: "1. Site visit & assessment",
+    text: "Walk-through with measurements, moisture checks, and aerial capture if needed.",
+  },
+  {
+    title: "2. Design & proposal",
+    text: "Options for materials, timelines, and warranty in a clean, itemized estimate.",
+  },
+  {
+    title: "3. Build & protect",
+    text: "Protected landscaping, tidy work zones, and proactive updates each day.",
+  },
+  {
+    title: "4. Final walk-through",
+    text: "Punch list completed, photos delivered, and warranty registered.",
+  },
 ];
 
 export const CTA_PRIMARY = {
   title: "Ready for a fast, professional estimate?",
-  description: "Tell us about your project and we’ll schedule a site visit within 24 hours.",
+  description:
+    "Tell us about your project and we’ll schedule a site visit within 24 hours.",
   primary: "Get Free Estimate",
   secondary: `Call ${BUSINESS.phone}`,
 };
