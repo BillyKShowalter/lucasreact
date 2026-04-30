@@ -15,18 +15,13 @@ module.exports = {
     },
     extend: {
       colors: {
-        primary: "#F3F4F6",
-        primaryLight: "#F5F5F5",
-        primaryDark: "#111111",
         foreground: "#F3F4F6",
         muted: "#9CA3AF",
-        secondary: "#F59E0B",
-        secondaryDark: "#D97706",
+        electric: "#F59E0B",
+        electricDark: "#D97706",
+        electricHover: "#FBBF24",
         crimson: "#DC2626",
         crimsonDark: "#B21E1E",
-    electric: "#F59E0B",
-    electricDark: "#D97706",
-  electricHover: "#FBBF24",
         accent: "#3F3F46",
         background: "#000000",
         surface: "#111111",
@@ -50,7 +45,7 @@ module.exports = {
           "0%": { opacity: 0, transform: "translateY(12px)" },
           "100%": { opacity: 1, transform: "translateY(0)" },
         },
-        "float": {
+        float: {
           "0%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-6px)" },
           "100%": { transform: "translateY(0)" },

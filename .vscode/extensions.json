@@ -1,6 +1,10 @@
 {
     "recommendations": [
         "saoudrizwan.claude-dev",
-        "bradlc.vscode-tailwindcss"
+        "bradlc.vscode-tailwindcss",
+        "deerawan.vscode-axe",
+        "wix.vscode-import-cost",
+        "microsoft.webhint",
+        "dbaeumer.vscode-eslint"
     ]
 }

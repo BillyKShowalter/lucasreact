@@ -6,7 +6,9 @@ import { Check, ArrowRight } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { cn } from "@/lib/utils";
+
+const cn = (...classes: Array<string | boolean | null | undefined>) =>
+  classes.filter(Boolean).join(" ");
 
 const leadSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -65,17 +67,13 @@ export function LeadCaptureForm({
     setStatus("submitting");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          // YOUR ACCESS KEY INJECTED HERE
-          access_key: "8ec3cbe5-03ed-43d3-93b7-f847070824de", 
-          subject: "New Lead from Lucas Construction Website",
-          from_name: "Lucas Construction Web Form",
           name: data.name,
           email: data.email,
           phone: data.phone,

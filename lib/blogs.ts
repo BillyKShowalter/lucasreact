@@ -95,7 +95,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "A calm, five-step process to secure your roof, prevent interior leaks, and work with insurers without losing time or coverage.",
     // Dramatic, moody rain texture to evoke urgency without looking cheap
     coverImage:
-      "/images/terre-haute-weather-watertight-after-1024.png",
+      "/images/terre-haute-weather-watertight-after-1024.webp",
     date: "2026-02-27",
     readMinutes: 6,
     tags: ["Roofing", "Storm Damage", "Insurance"],

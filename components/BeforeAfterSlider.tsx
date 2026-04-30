@@ -10,9 +10,13 @@ interface BeforeAfterSliderProps {
   label?: string;
 }
 
-export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({
+  before,
+  after,
+  label,
+}: BeforeAfterSliderProps) {
   const [position, setPosition] = useState(50);
-  
+
   // Refs for direct DOM manipulation (bypasses inline-style linting)
   const containerRef = useRef<HTMLDivElement | null>(null);
   const beforeImageRef = useRef<HTMLDivElement | null>(null);
@@ -58,22 +62,22 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
 
   const onKeyDownHandle = (e: React.KeyboardEvent) => {
     const step = e.shiftKey ? 10 : 2;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
       e.preventDefault();
       setPosition((p) => Math.max(0, p - step));
-    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+    } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
       e.preventDefault();
       setPosition((p) => Math.min(100, p + step));
-    } else if (e.key === 'Home') {
+    } else if (e.key === "Home") {
       e.preventDefault();
       setPosition(0);
-    } else if (e.key === 'End') {
+    } else if (e.key === "End") {
       e.preventDefault();
       setPosition(100);
-    } else if (e.key === 'PageUp') {
+    } else if (e.key === "PageUp") {
       e.preventDefault();
       setPosition((p) => Math.min(100, p + 20));
-    } else if (e.key === 'PageDown') {
+    } else if (e.key === "PageDown") {
       e.preventDefault();
       setPosition((p) => Math.max(0, p - 20));
     }
@@ -86,7 +90,7 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
           {label}
         </h4>
       )}
-      
+
       <div
         ref={containerRef}
         className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/10] max-h-[520px] overflow-hidden rounded-2xl cursor-ew-resize border border-white/10 shadow-2xl"
@@ -101,16 +105,21 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
           fill
           className="object-cover pointer-events-none select-none"
           sizes="(min-width: 1024px) 50vw, 100vw"
+          style={{ objectPosition: "50% 50%" }}
         />
 
         {/* BEFORE IMAGE (Foreground, clipped via ref) */}
-        <div ref={beforeImageRef} className="absolute inset-0 z-[5] pointer-events-none select-none">
+        <div
+          ref={beforeImageRef}
+          className="absolute inset-0 z-[5] pointer-events-none select-none"
+        >
           <Image
             src={before}
             alt="Before Construction"
             fill
-            className="object-cover"
+            className="object-cover pointer-events-none"
             sizes="(min-width: 1024px) 50vw, 100vw"
+            style={{ objectPosition: "50% 50%" }}
           />
         </div>
 
@@ -119,19 +128,14 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
           ref={sliderLineRef}
           className="absolute top-0 bottom-0 w-[2px] bg-electric shadow-[0_0_15px_rgba(245,158,11,0.8)] z-10"
         >
-          {/* THE GLASS HANDLE (ARIA fixed to strict numbers) */}
-          <div
-            role="slider"
-            tabIndex={0}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(position)}
+          <button
+            type="button"
             aria-label={label ?? "Before / After slider"}
             onKeyDown={onKeyDownHandle}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-electric text-black backdrop-blur-md border border-electric/40 rounded-sm flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.4)] hover:scale-110 transition-all"
           >
             <MoveHorizontal className="w-5 h-5" />
-          </div>
+          </button>
         </div>
 
         {/* LUXURY LABELS */}

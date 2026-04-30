@@ -7,7 +7,7 @@ export default function ProjectsPage() {
       <InnerPageHero
         title="Our Work."
         description="Explore our recent projects across the Wabash Valley. From custom kitchen remodels to complete exterior renovations, see the Lucas standard in action."
-        image="/images/wabash-valley-new-residential-construction.png"
+        image="/images/wabash-valley-new-residential-construction.webp"
       />
       <ProjectsShowcase />
     </main>

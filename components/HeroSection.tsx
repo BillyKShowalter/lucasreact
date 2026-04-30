@@ -19,15 +19,18 @@ export default function HeroSection() {
         className="absolute inset-0 z-0"
       >
         <Image
-          src="/images/lucas-construction-main-hero.jpg"
+          src="/images/lucas-construction-main-hero.webp"
           alt="Lucas Construction Precision Build"
           fill
           priority
-          quality={100}
+          quality={75}
+          sizes="100vw"
           className="object-cover"
         />
+        {/* AUDIT FIX: Added lightening overlay using mix-blend-overlay */}
+        <div className="absolute inset-0 bg-white/10 mix-blend-overlay z-10" />
         {/* The "Dim" Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent" />
       </motion.div>
 
       {/* 2. TEXT & COPY REVEAL */}

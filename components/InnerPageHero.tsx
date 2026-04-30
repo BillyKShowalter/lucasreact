@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -9,14 +9,19 @@ type InnerPageHeroProps = {
   image: string;
 };
 
-export function InnerPageHero({ title, description, image }: InnerPageHeroProps) {
+export function InnerPageHero({
+  title,
+  description,
+  image,
+}: InnerPageHeroProps) {
   return (
-  <section className="relative min-h-[50vh] flex items-center pt-32 sm:pt-40 pb-12 overflow-hidden border-b border-white/10">
+    <section className="relative min-h-[50vh] flex items-center pt-32 sm:pt-40 pb-12 overflow-hidden border-b border-white/10">
       <div className="absolute inset-0 z-0">
         <Image
           src={image}
           alt={title}
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
         />
@@ -34,7 +39,7 @@ export function InnerPageHero({ title, description, image }: InnerPageHeroProps)
           >
             {title}
           </motion.h1>
-          
+
           {/* Animated Description (Delayed slightly so it follows the title) */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
