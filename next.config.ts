@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    reactStrictMode: true,
     // Allowed preview hosts for the Next dev server (useful for device/network previews).
     // Keep any existing hosts and add common local variants so localhost previews work.
     allowedDevOrigins: [
@@ -13,6 +14,7 @@ const nextConfig: NextConfig = {
         qualities: [100, 75],
         minimumCacheTTL: 60,
     },
+    compress: true,
     async headers() {
         return [
             {
