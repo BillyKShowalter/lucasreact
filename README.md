@@ -39,39 +39,50 @@ npm test
 
 ## Vercel deployment
 
-This repository includes a typed `vercel.ts` file for Vercel deployment.
-
-Install the Vercel CLI locally:
-
-```bash
-npm install --save-dev @vercel/cli
-```
-
-Deploy to Vercel with:
-
-```bash
-npx vercel --prod
-```
+Deployments are **fully automated via GitHub Actions**. Every push to the `main` branch triggers a production deployment to Vercel. No other branches are deployed — preview deployments are disabled in `vercel.json`.
 
 Use `npx vercel dev` for a local Vercel-compatible development environment.
 
+### How it works
+
+- `vercel.json` sets `git.deploymentEnabled: false`, which disables all automatic Git-triggered deployments from the Vercel side.
+- `.github/workflows/deploy.yml` runs on every push to `main` and calls `vercel --prod` to deploy the production build.
+- No other branches trigger any Vercel deployment.
+
+### One-time setup (Vercel project)
+
+Before the GitHub Actions workflow can deploy, add the following secrets to the repository's GitHub Actions secrets (`Settings → Secrets and variables → Actions`):
+
+| Secret | How to obtain |
+|--------|---------------|
+| `VERCEL_TOKEN` | Vercel dashboard → Account Settings → Tokens → Create token |
+| `VERCEL_ORG_ID` | Run `npx vercel link` locally; stored in `.vercel/project.json` as `"orgId"` |
+| `VERCEL_PROJECT_ID` | Same `.vercel/project.json` file as `"projectId"` |
+
 ### Deployment checklist
 
-- [ ] Confirm `npm run build` succeeds locally before deploying.
-- [ ] Add the project to Vercel and connect the GitHub repository.
+- [ ] Confirm `npm run build` succeeds locally before merging to `main`.
+- [ ] Add the project to Vercel and connect the GitHub repository (for domain/env management).
+- [ ] Add the three GitHub Actions secrets listed above.
 - [ ] Add required environment variables in the Vercel dashboard:
   - `RESEND_API_KEY` if using Resend for contact notifications
   - `RESEND_FROM` verified sender address if using Resend
   - `CONTACT_NOTIFICATION_EMAIL` if you want to override the default business email
   - `WEB3FORMS_KEY` if using Web3Forms to send lead data as a fallback
-
 - [ ] Add `www.hirelucasconstruction.com` as a custom domain in Vercel.
 - [ ] Use Cloudflare DNS to create a `CNAME` record for `www` pointing to the Vercel alias provided by Vercel.
 - [ ] Set Cloudflare proxy mode to `DNS only` while verifying the domain and issuing SSL.
 - [ ] Once the Vercel domain is verified and SSL is active, optionally re-enable Cloudflare proxying.
-- [ ] Deploy to production using `npx vercel --prod`.
+- [ ] Merge changes to `main` — GitHub Actions deploys automatically.
 - [ ] Test the live site on `https://www.hirelucasconstruction.com` and verify the contact form works.
 - [ ] Monitor Vercel deployment logs for any build/runtime issues.
+
+### Removing old Vercel deployments
+
+Old preview deployments created before this change can be removed from the Vercel dashboard:
+1. Open the Vercel project → **Deployments** tab.
+2. Select each preview/staging deployment and choose **Delete deployment**.
+3. Only the production deployment pinned to `main` should remain.
 
 ### Cloudflare DNS and domain setup
 
