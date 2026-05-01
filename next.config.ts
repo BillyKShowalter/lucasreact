@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    turbopack: {
+        root: __dirname,
+    },
     // Allowed preview hosts for the Next dev server (useful for device/network previews).
     // Keep any existing hosts and add common local variants so localhost previews work.
     allowedDevOrigins: [
