@@ -39,5 +39,8 @@
     "gitlens.views.commitDetails.files.layout": "tree",
     "gitlens.advanced.fileHistoryShowMergeCommits": true,
     "gitlens.advanced.commitOrdering": "date",
-    "gitlens.ai.generateCommitMessage.customInstructions": "genereate commit and merge to maintain two working uptodate versions so Master aand Main production branch , a preview version branch. always merge and synce and never a have morre than 3 branches at once.very srtrict .. always doublre check your actions for before you delete a branch after merging."
+    "gitlens.ai.generateCommitMessage.customInstructions": "genereate commit and merge to maintain two working uptodate versions so Master aand Main production branch , a preview version branch. always merge and synce and never a have morre than 3 branches at once.very srtrict .. always doublre check your actions for before you delete a branch after merging.",
+    "[markdown]": {
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+    }
 }

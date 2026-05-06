@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "github": {
+    "silent": false,
+    "deploymentPreviews": true
+  },
+  "ignoreBuildCommand": "git diff --quiet HEAD^ HEAD ./app ./components ./lib ./public ./package.json ./next.config.ts ./tailwind.config.js ./scripts"
+}
