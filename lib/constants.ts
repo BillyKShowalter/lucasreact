@@ -13,7 +13,7 @@ export const BUSINESS = {
   tagline: "Terre Haute’s Exterior & Construction Experts",
   phone: "812-264-6743",
   phoneLink: "tel:+18122646743",
-  email: "info@hirelucasconstruction.com",
+  email: "pat@hirelucasconstruction.com",
   address: "2671 E Dallas Dr",
   city: "Terre Haute",
   state: "IN",
