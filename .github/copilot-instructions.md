@@ -81,7 +81,7 @@ All business details (name, phone, address, service areas, etc.) live in `lib/co
 
 ### Styling
 - Tailwind CSS v3. Custom design tokens (colors, fonts, shadows) are in `tailwind.config.js`.
-- Color palette: `background: #000`, `surface: #111`, `electric: #F59E0B`, `foreground: #F3F4F6`.
+- Color palette: background: `#000`, surface: `#111`, electric: `#F59E0B`, foreground: `#F3F4F6`.
 - Font families: `font-sans` (Inter), `font-heading` / `font-display` (Montserrat) — system-stack fallbacks prevent remote font fetches at build time.
 - Use `cn()` from `lib/utils.ts` for conditional class merging (clsx + tailwind-merge).
 

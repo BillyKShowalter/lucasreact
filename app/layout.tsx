@@ -7,6 +7,7 @@ import { localBusinessJsonLd } from "@/lib/seo";
 import { defaultMetadata } from "@/lib/seo";
 import { PerformanceMetrics } from "@/components/PerformanceMetrics";
 import { PageTransition } from "@/components/PageTransition";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -32,6 +33,7 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
         </main>
         <PerformanceMetrics />
+        <Analytics />
         <Footer />
         <div className="relative z-[100]">
           <LeadButtons />
