@@ -11,6 +11,7 @@
     "clean:assets": "node scripts/clean-assets.mjs",
     "lint": "eslint",
     "test": "vitest run",
+    "test:ui": "vitest --ui",
     "speed-insights": "npx @vercel/speed-insights https://www.hirelucasconstruction.com",
     "vercel": "vercel",
     "gen:webm": "ffmpeg -i public/videos/hero-loop.mp4 -c:v libvpx-vp9 -b:v 1M -crf 30 -c:a libvorbis public/videos/hero-loop.webm"
@@ -52,6 +53,7 @@
     "@types/react-dom": "^19",
     "@vercel/config": "^0.2.1",
     "@vercel/speed-insights": "^2.0.0",
+    "@vitest/ui": "^1.6.1",
     "autoprefixer": "^10.4.27",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",

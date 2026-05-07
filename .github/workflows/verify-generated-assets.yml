@@ -1,0 +1,39 @@
+name: Verify Generated Assets
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-assets:
+    name: Check srcsets.json and Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20" # Next.js 16 requires Node 20.9+
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Generate responsive photos and srcsets.json
+        run: node scripts/generate-photos.mjs
+
+      - name: Generate logo fallbacks
+        run: node scripts/generate-logos.js
+
+      - name: Check for uncommitted asset changes
+        run: |
+          if [[ -n "$(git status --porcelain public/images/)" ]]; then
+            echo "::error::Generated assets in public/images/ are out of sync! Please run the generation scripts locally and commit the resulting files."
+            git status --porcelain public/images/
+            exit 1
+          fi
