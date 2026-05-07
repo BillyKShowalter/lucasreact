@@ -50,9 +50,9 @@ export default function HeroSection() {
             transition={{ delay: 2.6, duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[0.9]"
           >
-            Precision exterior <br />
+            Honest work. <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-electric to-white/80">
-              renovations.
+              Serious results.
             </span>
           </motion.h1>
 
@@ -62,8 +62,7 @@ export default function HeroSection() {
             transition={{ delay: 3.0, duration: 1 }}
             className="mt-8 max-w-xl text-lg md:text-xl text-white/70 font-light leading-relaxed"
           >
-            Stop guessing on your remodel. Get exactly what you want, when you
-            want it, from a local team with serious skin in the game.
+            No shortcuts, no hidden costs. We provide Terre Haute with transparent exterior renovations and custom construction built to last.
           </motion.p>
 
           <motion.div
