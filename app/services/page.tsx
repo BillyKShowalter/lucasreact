@@ -44,15 +44,13 @@ export default function ServicesPage() {
         <div className="container max-w-7xl mx-auto">
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.35em] text-electric font-semibold">
-              Our Services
+              Wabash Valley Capabilities
             </p>
             <h2 className="mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
-              Premium service pages for every remodeling and exterior project.
+              Transparent pricing, honest craftsmanship.
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Choose a service to see the full scope, process, and materials for
-              roofing, additions, decks, patios, kitchens, custom cabinetry, and
-              new builds.
+              Choose a service to see our full process—from first walk to final cleanup. No hidden cost additions, just reliable results for Terre Haute homeowners.
             </p>
           </div>
 
