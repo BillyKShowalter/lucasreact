@@ -151,9 +151,9 @@ export function LeadCaptureForm({
         <input type="hidden" {...register("message")} value={defaultMessage} />
       )}
 
-      <button 
-        type="submit" 
-        className={cn(baseButtonClasses, buttonClassName)} 
+      <button
+        type="submit"
+        className={cn(baseButtonClasses, buttonClassName)}
         disabled={status === "submitting"}
       >
         {status === "submitting" ? "TRANSMITTING..." : buttonText}
@@ -165,7 +165,7 @@ export function LeadCaptureForm({
           <Check className="h-4 w-4" /> {successMessage}
         </p>
       )}
-      
+
       {status === "error" && (
         <p className="text-[11px] text-red-400 font-bold tracking-widest uppercase border border-red-500/30 bg-red-500/10 p-4 rounded-xl text-center">
           {errorMessage}

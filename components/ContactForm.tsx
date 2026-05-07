@@ -66,7 +66,7 @@ export function ContactForm() {
     <div className="bg-surface/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-full h-[2px] bg-gradient-to-r from-transparent via-electric to-transparent opacity-50" />
       <div className="absolute -top-32 -right-32 w-64 h-64 bg-electric/10 blur-[100px] pointer-events-none rounded-full" />
-      
+
       <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3 relative z-10 tracking-tight">Request an Estimate</h3>
       <p className="text-muted text-sm md:text-base mb-10 relative z-10 leading-relaxed max-w-lg">
         Tell us about your project. We provide straight answers, clear pricing, and respect for your time. Expect a response within 24 hours.
