@@ -107,7 +107,7 @@ export function LeadCaptureForm({
       <div>
         <input
           type="text"
-          placeholder="Full Name"
+          placeholder="Name"
           autoComplete="name"
           className={cn(baseFieldClasses, fieldClassName)}
           {...register("name")}
@@ -119,7 +119,7 @@ export function LeadCaptureForm({
         <div>
           <input
             type="email"
-            placeholder="Email Address"
+            placeholder="Email"
             autoComplete="email"
             className={cn(baseFieldClasses, fieldClassName)}
             {...register("email")}
@@ -129,7 +129,7 @@ export function LeadCaptureForm({
         <div>
           <input
             type="tel"
-            placeholder="Phone Number"
+            placeholder="Phone"
             autoComplete="tel"
             className={cn(baseFieldClasses, fieldClassName)}
             {...register("phone")}
@@ -141,7 +141,7 @@ export function LeadCaptureForm({
       {includeMessageField ? (
         <div>
           <textarea
-            placeholder="Tell us about your project (Roofing, Deck, Kitchen, etc.)"
+            placeholder="Briefly tell us what you need built..."
             className={cn(baseTextareaClasses, textareaClassName)}
             {...register("message")}
           />

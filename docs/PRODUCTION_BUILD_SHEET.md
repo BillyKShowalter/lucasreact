@@ -1,9 +1,9 @@
 # LucasReact Final Production Build Sheet
 
-**Project:** Lucas Construction brand platform  
-**Market:** Terre Haute, Indiana and the Wabash Valley  
-**Primary domain:** `https://hirelucasconstruction.com`  
-**Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, local WebP media, Vercel  
+**Project:** Lucas Construction brand platform
+**Market:** Terre Haute, Indiana and the Wabash Valley
+**Primary domain:** `https://hirelucasconstruction.com`
+**Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, local WebP media, Vercel
 **Purpose:** Production deployment, agency handoff, AI contributor alignment, SEO roadmap, and future scaling reference
 
 > This document is the source of truth for the LucasReact production build. Treat it as an enterprise deployment manual, contractor marketing system specification, and AI development guide.

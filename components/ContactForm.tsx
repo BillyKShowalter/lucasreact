@@ -67,14 +67,14 @@ export function ContactForm() {
       <div className="absolute top-0 right-0 w-full h-[2px] bg-gradient-to-r from-transparent via-electric to-transparent opacity-50" />
       <div className="absolute -top-32 -right-32 w-64 h-64 bg-electric/10 blur-[100px] pointer-events-none rounded-full" />
       
-      <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3 relative z-10 tracking-tight">Project Intake</h3>
+      <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3 relative z-10 tracking-tight">Request an Estimate</h3>
       <p className="text-muted text-sm md:text-base mb-10 relative z-10 leading-relaxed max-w-lg">
-        Detail your scope below. Our estimating team will review your requirements and follow up within 24 hours to schedule a site walk.
+        Tell us about your project. We provide straight answers, clear pricing, and respect for your time. Expect a response within 24 hours.
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 relative z-10">
         <div>
-          <input type="text" placeholder="Full Name" className={inputClass} {...register("name")} />
+          <input type="text" placeholder="Name" className={inputClass} {...register("name")} />
           {errors.name && (
             <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
               <AlertCircle className="h-3 w-3" /> {errors.name.message}
@@ -84,7 +84,7 @@ export function ContactForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <input type="email" placeholder="Email Address" className={inputClass} {...register("email")} />
+            <input type="email" placeholder="Email" className={inputClass} {...register("email")} />
             {errors.email && (
               <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
                 <AlertCircle className="h-3 w-3" /> {errors.email.message}
@@ -92,7 +92,7 @@ export function ContactForm() {
             )}
           </div>
           <div>
-            <input type="tel" placeholder="Phone Number" className={inputClass} {...register("phone")} />
+            <input type="tel" placeholder="Phone" className={inputClass} {...register("phone")} />
             {errors.phone && (
               <p className="text-[10px] text-crimson mt-2 uppercase tracking-widest font-bold flex items-center gap-1">
                 <AlertCircle className="h-3 w-3" /> {errors.phone.message}
@@ -104,7 +104,7 @@ export function ContactForm() {
         <div>
           <select defaultValue="" className={cn(inputClass, "appearance-none cursor-pointer")} {...register("service")}>
             <option value="" disabled className="text-muted bg-surface">
-              Select Service Type
+              Select Service
             </option>
             <option value="Roofing & Exteriors" className="bg-surface text-foreground">
               Roofing & Exteriors
@@ -126,7 +126,7 @@ export function ContactForm() {
 
         <div>
           <textarea
-            placeholder="Describe your project layout, timeline, and goals..."
+            placeholder="Tell us about the project. What's your goal?"
             className={cn(inputClass, "min-h-[160px] resize-none")}
             {...register("message")}
           />
@@ -142,7 +142,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
           className="w-full btn-electric-glass py-5 text-xs font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-3 group disabled:opacity-50 disabled:cursor-not-allowed mt-4"
         >
-          {status === "submitting" ? "Transmitting Scope..." : "Submit Project Scope"}
+          {status === "submitting" ? "Sending..." : "Submit Request"}
           {status !== "submitting" && (
             <ArrowRight className="h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
           )}
