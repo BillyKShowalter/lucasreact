@@ -11,21 +11,21 @@ const validValues = {
 };
 
 const fillForm = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.type(screen.getByPlaceholderText("Full Name"), validValues.name);
-  await user.type(screen.getByPlaceholderText("Email Address"), validValues.email);
-  await user.type(screen.getByPlaceholderText("Phone Number"), validValues.phone);
-  await user.type(screen.getByPlaceholderText("Describe your project layout, timeline, and goals..."), validValues.message);
+  await user.type(screen.getByPlaceholderText("Name"), validValues.name);
+  await user.type(screen.getByPlaceholderText("Email"), validValues.email);
+  await user.type(screen.getByPlaceholderText("Phone"), validValues.phone);
+  await user.type(screen.getByPlaceholderText("Tell us about the project. What's your goal?"), validValues.message);
 };
 
 describe("ContactForm", () => {
   it("renders the heading, phone number, and all form fields", () => {
     render(<ContactForm />);
-    expect(screen.getByText(/Project Intake/i)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Full Name")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Email Address")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Phone Number")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Describe your project layout, timeline, and goals...")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /submit project scope/i })).toBeInTheDocument();
+    expect(screen.getByText(/Request an Estimate/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Name")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Email")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Phone")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Tell us about the project. What's your goal?")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /submit request/i })).toBeInTheDocument();
   });
 
   it("submits valid data and shows a success message", async () => {
@@ -36,7 +36,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
 
     await fillForm(user);
-  await user.click(screen.getByRole("button", { name: /submit project scope/i }));
+  await user.click(screen.getByRole("button", { name: /submit request/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
 
@@ -58,7 +58,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
 
     await fillForm(user);
-  await user.click(screen.getByRole("button", { name: /submit project scope/i }));
+  await user.click(screen.getByRole("button", { name: /submit request/i }));
 
     await screen.findByText(/Transmission Error. Please call the direct line./i);
   });
