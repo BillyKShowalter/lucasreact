@@ -409,20 +409,20 @@ export const TESTIMONIALS = [
 
 export const PROCESS_STEPS = [
   {
-    title: "1. Site visit & assessment",
-    text: "Walk-through with measurements, moisture checks, and aerial capture if needed.",
+    title: "1. Honest Assessment",
+    text: "We walk the site, take precision measurements, and give you a straight answer on what's needed—no fluff, no sales pressure.",
   },
   {
-    title: "2. Design & proposal",
-    text: "Options for materials, timelines, and warranty in a clean, itemized estimate.",
+    title: "2. Transparent Proposal",
+    text: "You receive a clear, itemized scope with fixed pricing for materials and labor. You'll know exactly where every dollar goes.",
   },
   {
-    title: "3. Build & protect",
-    text: "Protected landscaping, tidy work zones, and proactive updates each day.",
+    title: "3. Clean Construction",
+    text: "Our crews treat your home like their own—protecting landscaping, maintaining a tidy job site, and providing daily photo updates.",
   },
   {
-    title: "4. Final walk-through",
-    text: "Punch list completed, photos delivered, and warranty registered.",
+    title: "4. The Handover",
+    text: "Final walk-through to ensure every nail is perfect, followed by a full site cleanup and your registered warranty papers.",
   },
 ];
 
