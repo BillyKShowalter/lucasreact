@@ -2,6 +2,12 @@
 
 Production-ready marketing site for Lucas Construction (Terre Haute, IN) built with Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, and ShadCN-inspired UI components.
 
+## Production documentation
+
+The complete production handoff package is maintained in [docs/PRODUCTION_BUILD_SHEET.md](/Users/showb/Documents/GitHub/lucasreact/docs/PRODUCTION_BUILD_SHEET.md). It covers the build sheet, architecture, deployment, SEO, media standards, content workflow, Copilot instructions, AI workflow recommendations, and future scaling roadmap.
+
+Use that document as the source of truth before changing page architecture, service content, SEO metadata, media handling, deployment settings, or reusable UI patterns.
+
 ## Key details
 
 - Local-first image strategy: all production images are stored in `public/images`, and `next.config.ts` does not include external `remotePatterns`.
@@ -134,3 +140,14 @@ The script derives a clean `public/images/logo-white.svg` from `public/images/lo
 It also copies the largest generated raster to `public/images/logo.png` and `public/images/logo.webp` for backward compatibility. We commit these generated files to the repo so deployments don't require native build tooling, but you can regenerate them locally when updating the SVGs.
 
 Recommendation: keep the generated rasters committed (faster deployments). Re-generate and commit when the vector sources change.
+
+## Copilot / AI contributor instructions
+
+- Preserve the Lucas Construction brand system: charcoal/slate surfaces, white typography, amber/orange conversion accents, authentic project media, and mobile-first layouts.
+- Prefer server components by default. Use client components only for forms, browser APIs, Framer Motion, modals/sheets, sliders, or other interactive UI.
+- Keep business information, services, service areas, and trust data centralized in `lib/constants.ts`.
+- Keep SEO behavior aligned with `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, and the production build sheet.
+- Use Tailwind theme tokens before adding arbitrary colors or one-off styles.
+- Preserve semantic HTML, accessible forms, visible focus states, descriptive alt text, and one `h1` per public page.
+- Optimize images through the existing local WebP/srcset workflow and commit generated assets.
+- Verify code changes with `npm run lint`, `npm test`, and `npm run build` before handoff.

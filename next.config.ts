@@ -54,10 +54,10 @@ const nextConfig: NextConfig = {
                         key: "Content-Security-Policy",
                         value:
                             "default-src 'self'; " +
-                            "script-src 'self'; " +
+                            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com; " +
                             "style-src 'self' 'unsafe-inline'; " +
                             "img-src 'self' data: https:; " +
-                            "connect-src 'self' https://api.web3forms.com https://api.resend.com; " +
+                            "connect-src 'self' https://api.web3forms.com https://api.resend.com https://vitals.vercel-insights.com; " +
                             "font-src 'self' data:; " +
                             "frame-ancestors 'none'; " +
                             "base-uri 'self'; " +

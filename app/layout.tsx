@@ -14,6 +14,8 @@ export const metadata: Metadata = defaultMetadata;
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -27,6 +29,10 @@ export default function RootLayout({
       className="antialiased scroll-smooth"
       data-scroll-behavior="smooth"
     >
+      <head>
+        <link rel="preconnect" href="https://va.vercel-scripts.com" />
+        <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
+      </head>
       <body className="relative min-h-screen bg-background font-sans text-foreground selection:bg-electric selection:text-white overflow-x-hidden">
         <Navbar />
         <main className="relative flex flex-col w-full min-h-screen">

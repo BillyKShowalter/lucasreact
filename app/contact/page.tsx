@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <div className="pb-40">
         <InnerPageHero
           title="Let's build something."
@@ -26,6 +26,6 @@ export default function ContactPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
