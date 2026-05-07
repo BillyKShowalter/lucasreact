@@ -30,7 +30,7 @@ export default function HeroSection() {
         {/* AUDIT FIX: Added lightening overlay using mix-blend-overlay */}
         <div className="absolute inset-0 bg-white/10 mix-blend-overlay z-10" />
         {/* The "Dim" Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/70 to-transparent" />
       </motion.div>
 
       {/* 2. TEXT & COPY REVEAL */}
@@ -41,7 +41,7 @@ export default function HeroSection() {
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 40, opacity: 1 }}
             transition={{ delay: 2.5, duration: 0.8 }}
-            className="h-[1px] bg-electric mb-6"
+            className="h-px bg-electric mb-6"
           />
 
           <motion.h1
@@ -51,7 +51,7 @@ export default function HeroSection() {
             className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[0.9]"
           >
             Precision exterior <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white/80">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-electric to-white/80">
               renovations.
             </span>
           </motion.h1>
@@ -83,7 +83,7 @@ export default function HeroSection() {
       </div>
 
       {/* Visual Bottom Shadow to blend into next section */}
-      <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-background to-transparent z-20" />
+      <div className="absolute bottom-0 w-full h-32 bg-linear-to-t from-background to-transparent z-20" />
     </section>
   );
 }

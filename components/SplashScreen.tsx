@@ -30,7 +30,7 @@ export function SplashScreen() {
       {isVisible && (
         <motion.div
           id="splash-screen"
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black text-white"
+          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-black text-white"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{
@@ -41,7 +41,7 @@ export function SplashScreen() {
           <div className="relative flex w-full max-w-[1600px] flex-col items-center gap-6 px-6">
             <Logo className="w-full max-w-[1200px] text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]" />
 
-            <div className="h-[1px] w-full max-w-xl bg-gradient-to-r from-transparent via-electric to-transparent" />
+            <div className="h-px w-full max-w-xl bg-linear-to-r from-transparent via-electric to-transparent" />
           </div>
         </motion.div>
       )}

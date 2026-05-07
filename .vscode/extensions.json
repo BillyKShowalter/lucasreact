@@ -1,5 +1,12 @@
 {
     "recommendations": [
+        "esbenp.prettier-vscode",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "google.geminicodeassist",
+        "bradlc.vscode-tailwindcss",
+        "dbaeumer.vscode-eslint",
+        "ms-playwright.playwright",
         "saoudrizwan.claude-dev"
     ]
 }

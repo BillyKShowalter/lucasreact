@@ -35,7 +35,7 @@ export default function RootLayout({
         <PerformanceMetrics />
         <Analytics />
         <Footer />
-        <div className="relative z-[100]">
+        <div className="relative z-100">
           <LeadButtons />
         </div>
         <script
