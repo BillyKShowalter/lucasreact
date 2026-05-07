@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LeadButtons } from "@/components/LeadButtons";
+import { SplashScreen } from "@/components/SplashScreen";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { defaultMetadata } from "@/lib/seo";
 import { PerformanceMetrics } from "@/components/PerformanceMetrics";
@@ -33,6 +34,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
       </head>
       <body className="relative min-h-screen bg-background font-sans text-foreground selection:bg-electric selection:text-white overflow-x-hidden">
+        <SplashScreen />
         <Navbar />
         <main className="relative flex flex-col w-full min-h-screen">
           {children}

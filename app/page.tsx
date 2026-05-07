@@ -1,6 +1,5 @@
 import { BUSINESS } from "@/lib/constants";
 import HeroSection from "@/components/HeroSection";
-import { SplashScreen } from "@/components/SplashScreen";
 import { TrustBar } from "@/components/TrustBar";
 import { Services } from "@/components/Services";
 import Showcase from "@/components/Showcase";
@@ -13,7 +12,6 @@ import Link from "next/link";
 export default function Home() {
   return (
     <>
-      <SplashScreen />
       <HeroSection />
 
   <div className="space-y-32 pb-40">
