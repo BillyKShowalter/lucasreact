@@ -25,7 +25,8 @@ export function InnerPageHero({
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
+        {/* Overlay: subtle darkening for text legibility WITHOUT blur to keep image sharp */}
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       <div className="container relative z-10 px-6 mt-12">
