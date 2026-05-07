@@ -12,8 +12,8 @@ export default function HeroSection() {
         initial={{ scale: 1.1, opacity: 0 }}
         animate={{ scale: 1, opacity: 0.8 }}
         transition={{
-          delay: 1.8,
-          duration: 1.5,
+          delay: 0.2,
+          duration: 1.2,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="absolute inset-0 z-0"
@@ -40,14 +40,14 @@ export default function HeroSection() {
           <motion.div
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 40, opacity: 1 }}
-            transition={{ delay: 2.5, duration: 0.8 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
             className="h-[1px] bg-electric mb-6"
           />
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.6, duration: 0.8, ease: "easeOut" }}
+            transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[0.9]"
           >
             Precision exterior <br />
@@ -59,7 +59,7 @@ export default function HeroSection() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 3.0, duration: 1 }}
+            transition={{ delay: 0.8, duration: 1 }}
             className="mt-8 max-w-xl text-lg md:text-xl text-white/70 font-light leading-relaxed"
           >
             Stop guessing on your remodel. Get exactly what you want, when you

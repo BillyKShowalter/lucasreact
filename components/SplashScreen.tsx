@@ -12,11 +12,11 @@ export function SplashScreen() {
 
     const hideTimer = window.setTimeout(() => {
       setIsVisible(false);
-    }, 2200);
+    }, 1200);
 
     const restoreTimer = window.setTimeout(() => {
       document.body.style.overflow = "auto";
-    }, 3000);
+    }, 1800);
 
     return () => {
       clearTimeout(hideTimer);
