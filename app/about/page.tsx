@@ -18,15 +18,14 @@ export default function AboutPage() {
 
             <Reveal>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground tracking-tight leading-tight">
-                We build roofs, remodels, and outdoor living that{" "}
+                About{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">
-                  Terre Haute
-                </span>{" "}
-                trusts.
+                  Lucas Construction
+                </span>
               </h1>
             </Reveal>
 
-            <p className="text-white/70 text-lg leading-relaxed font-light max-w-lg">
+            <p className="text-white/75 text-xl leading-relaxed font-light max-w-xl">
               Lucas Construction started as a small crew doing residential
               roofing and now covers full remodels, new construction, and
               outdoor living additions while keeping the same values: clean
@@ -77,9 +76,19 @@ export default function AboutPage() {
               <h2 className="text-3xl font-heading font-bold text-white mb-4">
                 Serving Indiana since 2012
               </h2>
-              <p className="text-white/80 font-light leading-relaxed mb-10 text-sm max-w-sm">
-                Licensed, bonded, and insured crews focused on privacy fence and
-                landscaping protection during every build.
+              <p className="text-white/85 font-light leading-relaxed mb-5 text-base max-w-md">
+                Proudly serving Indiana since 2012, Lucas Construction has built
+                a reputation for dependable service, quality workmanship, and
+                honest communication. We believe every project deserves careful
+                planning, skilled execution, and a finished result that exceeds
+                expectations.
+              </p>
+              <p className="text-white/80 font-light leading-relaxed mb-10 text-base max-w-md">
+                Our team combines experience, creativity, and precision to
+                deliver remodeling and construction solutions tailored to each
+                client&apos;s needs. Whether it&apos;s a residential renovation,
+                commercial improvement, or custom addition, we approach every
+                project with professionalism and pride.
               </p>
 
               {/* Stats Grid with electric accents */}
@@ -88,7 +97,7 @@ export default function AboutPage() {
                   <p className="text-4xl font-heading font-bold text-electric mb-2">
                     25+
                   </p>
-                  <p className="text-[10px] text-white/70 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-white/70 font-bold uppercase tracking-widest leading-relaxed">
                     Years of collective experience
                   </p>
                 </div>
@@ -96,7 +105,7 @@ export default function AboutPage() {
                   <p className="text-4xl font-heading font-bold text-electric mb-2">
                     350+
                   </p>
-                  <p className="text-[10px] text-white/70 font-bold uppercase tracking-widest">
+                  <p className="text-xs text-white/70 font-bold uppercase tracking-widest leading-relaxed">
                     Projects completed in Indiana
                   </p>
                 </div>

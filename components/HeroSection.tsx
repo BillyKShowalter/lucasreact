@@ -50,9 +50,9 @@ export default function HeroSection() {
             transition={{ delay: 2.6, duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[0.9]"
           >
-            Honest work. <br />
+            Built With Craftsmanship. <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-electric to-white/80">
-              Serious results.
+              Designed For Life.
             </span>
           </motion.h1>
 
@@ -60,9 +60,13 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 3.0, duration: 1 }}
-            className="mt-8 max-w-xl text-lg md:text-xl text-white/70 font-light leading-relaxed"
+            className="mt-8 max-w-2xl text-xl md:text-2xl text-white/75 font-light leading-relaxed"
           >
-            No shortcuts, no hidden costs. We provide Terre Haute with transparent exterior renovations and custom construction built to last.
+            At Lucas Construction, we transform homes and commercial spaces
+            with expert craftsmanship, thoughtful design, and attention to
+            detail. From kitchens and bathrooms to full renovations and
+            additions, we create spaces built to last and designed around your
+            vision.
           </motion.p>
 
           <motion.div

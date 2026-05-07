@@ -62,14 +62,6 @@ export function Projects() {
       <div className="container max-w-7xl mx-auto px-6">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-20">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <span className="h-[1px] w-8 bg-electric" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-electric">
-                Project Case Studies
-              </p>
-              <span className="h-[1px] w-8 bg-electric" />
-            </div>
-
             <h2 className="text-4xl sm:text-5xl font-light tracking-tight text-white mb-6">
               Proof of{" "}
               <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">
@@ -101,7 +93,7 @@ export function Projects() {
                   <h3 className="text-3xl font-light text-white mb-4 leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-white/80 font-light leading-relaxed mb-8">
+                  <p className="text-lg text-white/80 font-light leading-relaxed mb-8">
                     {item.description}
                   </p>
 

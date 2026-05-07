@@ -35,8 +35,8 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-background pb-40">
       <InnerPageHero
-        title="Capabilities & Expertise"
-        description="From weather-tight exterior envelopes to high-end interior remodels across the Wabash Valley, we build to a higher standard. Explore our core services below."
+        title="Our Services"
+        description="Every project starts with a vision, and we’re here to bring it to life. Lucas Construction specializes in remodeling, renovations, additions, kitchens, bathrooms, decks, and new construction projects designed to improve both functionality and style."
         image="/images/lucas-construction-main-hero.webp"
       />
 
@@ -47,10 +47,12 @@ export default function ServicesPage() {
               Wabash Valley Capabilities
             </p>
             <h2 className="mt-4 text-4xl font-semibold text-foreground sm:text-5xl">
-              Transparent pricing, honest craftsmanship.
+              Bespoke solutions for every project.
             </h2>
-            <p className="mt-4 text-lg text-muted">
-              Choose a service to see our full process—from first walk to final cleanup. No hidden cost additions, just reliable results for Terre Haute homeowners.
+            <p className="mt-4 text-xl leading-relaxed text-muted">
+              We work closely with our clients from planning to completion,
+              ensuring every detail reflects their goals, budget, and lifestyle
+              while maintaining the highest standards of craftsmanship.
             </p>
           </div>
 
@@ -80,7 +82,7 @@ export default function ServicesPage() {
                     <h3 className="mt-3 text-2xl font-semibold text-foreground">
                       {service.title}
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-muted">
+                    <p className="mt-4 text-base leading-relaxed text-muted">
                       {service.description}
                     </p>
                   </div>
@@ -92,6 +94,26 @@ export default function ServicesPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 pb-24 relative z-10">
+        <div className="container max-w-7xl mx-auto">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface p-8 md:p-12 shadow-[0_0_50px_rgba(0,0,0,0.45)]">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/70 to-transparent" />
+            <p className="text-sm uppercase tracking-[0.35em] text-electric font-semibold">
+              Our Approach
+            </p>
+            <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              Clear communication. Quality workmanship.
+            </h2>
+            <p className="mt-6 max-w-4xl text-xl leading-relaxed text-muted">
+              We believe great construction starts with clear communication and
+              quality workmanship. From the first consultation to the final
+              walkthrough, our focus is delivering a smooth experience, reliable
+              timelines, and results our clients can be proud of.
+            </p>
           </div>
         </div>
       </section>

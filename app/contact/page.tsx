@@ -18,7 +18,8 @@ export default function ContactPage() {
                 Request a Site Visit
               </h2>
               <p className="text-white/80 mb-8">
-                No sales pitches. Just an honest look at your project and a transparent bid you can rely on.
+                No sales pitches. Just an honest look at your project and a
+                transparent bid you can rely on.
               </p>
               <ContactForm />
             </div>

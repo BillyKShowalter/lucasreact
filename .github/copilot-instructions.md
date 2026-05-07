@@ -167,3 +167,87 @@ Available service slugs: `roofing`, `additions`, `decks`, `kitchen-bath-remodels
 - Keep generated image assets (`public/images/srcsets.json`, raster logo files) committed.
 - Follow the existing Tailwind design tokens — do not introduce new arbitrary color values.
 - Prefer `export const metadata: Metadata = ...` for page-level SEO metadata.
+
+---
+
+## LucasReact Production AI Instructions
+
+Treat this repository as a premium contractor lead-generation platform, not a generic React website. The work should preserve a polished construction-company brand: dark charcoal/slate surfaces, white typography, amber/orange conversion accents, authentic project photography, precise spacing, accessible controls, and fast mobile performance.
+
+### Architecture Rules
+
+| Area | Required Pattern |
+|---|---|
+| Pages | Keep `app/**/page.tsx` files thin; compose reusable sections and typed content |
+| Server components | Default choice for static pages, service content, blog pages, metadata, and schema |
+| Client components | Use only for forms, browser APIs, Framer Motion, sheets/dialogs, sliders, or interactive galleries |
+| Business data | Import from `lib/constants.ts`; never duplicate phone, email, address, services, or service areas |
+| SEO | Use `lib/seo.ts`, App Router metadata, `app/sitemap.ts`, `app/robots.ts`, and JSON-LD consistently |
+| Images | Keep media in `public/images`; generate responsive WebP variants; commit generated files |
+| UI primitives | Reuse `components/ui` and existing section components before adding new patterns |
+
+### Design System Rules
+
+- Use Tailwind theme tokens first: `bg-background`, `bg-surface`, `text-foreground`, `text-muted`, `text-electric`, `border-border`.
+- Use amber/orange for primary actions, section accents, active states, and trust highlights. Do not let the whole UI become amber.
+- Keep cards simple and professional. Avoid nested cards and decorative clutter.
+- Use strong hierarchy for heroes, but compact typography inside forms, nav, cards, and dashboards.
+- Use authentic project media for visual proof. Do not replace construction proof with generic stock-like decoration.
+- Keep mobile spacing practical: CTA and phone paths must be reachable without excessive scrolling.
+
+### Component Rules
+
+- Reuse `HeroSection`, `InnerPageHero`, `ServiceTemplate`, `CTA`, `LeadButtons`, `TrustBar`, `Testimonials`, `Projects`, and `ContactForm` where possible.
+- Keep `components/ui` generic. Do not add business copy or service-specific styling to primitives.
+- Keep marketing sections in `components/` with clear PascalCase names.
+- Use `lucide-react` icons when iconography is needed.
+- Keep props typed and avoid broad `any`.
+- Prefer named exports for reusable code unless an existing file pattern uses default exports.
+
+### SEO Rules
+
+- Every public page should have one `h1`, unique metadata, semantic heading order, and internal links.
+- Service pages should target a clear service plus local market intent, such as "roofing in Terre Haute".
+- Alt text should describe the work, location, and visible proof without keyword stuffing.
+- Preserve `LocalBusiness` JSON-LD in `app/layout.tsx`; extend schema deliberately for services, FAQs, and blog posts.
+- Keep Google Business Profile consistency in mind: NAP details must match `lib/constants.ts`.
+
+### Performance Rules
+
+- Keep public pages static-first where possible.
+- Avoid new client-side libraries unless they replace meaningful complexity.
+- Animate only opacity and transform for routine UI motion.
+- Lazy-load below-fold images and gallery media.
+- Use stable dimensions or aspect ratios for image/card grids to prevent layout shift.
+- Run `npm run lint`, `npm test`, and `npm run build` before handoff when code changes.
+
+### Accessibility Rules
+
+- Use real links for navigation and real buttons for actions.
+- Preserve keyboard navigation, visible focus states, accessible labels, and form validation messages.
+- Do not hide critical information behind hover-only interactions.
+- Ensure amber/orange text or controls maintain contrast on dark backgrounds.
+- Respect reduced-motion preferences when adding animation.
+
+### Content Editing Rules
+
+- Update services in both `lib/constants.ts` and the matching `content/services/*.md` file when the change affects structured data and long-form copy.
+- Use specific, trust-building testimonial language: service performed, location, communication, cleanliness, craftsmanship, and outcome.
+- Blog posts should answer real homeowner questions and link naturally to relevant service pages.
+- Do not create thin location pages without unique local proof, photos, and copy.
+
+### Media Rules
+
+- Use descriptive filenames such as `terre-haute-roof-replacement-after-1024.webp`.
+- Do not commit raw camera filenames like `IMG_4021.JPG`.
+- Keep source originals in external storage and commit only production-ready web assets.
+- Run the image generation workflow after adding or replacing project photos.
+- Review mobile crops for hero and service images before marking visual work complete.
+
+### Deployment Rules
+
+- Production target is Vercel.
+- Configure secrets in Vercel, never in committed files.
+- Confirm contact form delivery in production after deployment.
+- Keep DNS/SSL changes separate from application rollbacks.
+- Use Vercel deployment history for rollback instead of destructive git operations.

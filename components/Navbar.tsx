@@ -27,7 +27,7 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="Home"
-          className="relative z-50 h-12 w-44 md:w-56"
+          className="relative z-50 h-14 w-52 sm:h-16 sm:w-60 lg:h-20 lg:w-80"
         >
           <Logo className="h-full w-full text-foreground" />
         </Link>

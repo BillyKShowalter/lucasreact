@@ -1,4 +1,12 @@
-# LucasReact Production Build Sheet
+# LucasReact Final Production Build Sheet
+
+**Project:** Lucas Construction brand platform  
+**Market:** Terre Haute, Indiana and the Wabash Valley  
+**Primary domain:** `https://hirelucasconstruction.com`  
+**Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, local WebP media, Vercel  
+**Purpose:** Production deployment, agency handoff, AI contributor alignment, SEO roadmap, and future scaling reference
+
+> This document is the source of truth for the LucasReact production build. Treat it as an enterprise deployment manual, contractor marketing system specification, and AI development guide.
 
 ## Executive Overview
 
@@ -652,3 +660,745 @@ and verify with lint, tests, and build.
 - Project images are authentic, optimized, and named correctly.
 - Lighthouse mobile score is reviewed after every major media/design update.
 - README and this build sheet are updated when architecture changes.
+
+---
+
+## Final Build Sheet Expansion
+
+This expansion converts the production notes above into a complete operating manual for the Lucas Construction website. Use it when onboarding a developer, agency, content editor, SEO specialist, or AI coding agent.
+
+### Product Positioning
+
+LucasReact is not just a brochure site. It is a local-market conversion system designed to turn search intent, referral traffic, and project-photo credibility into scheduled conversations.
+
+| Product Attribute | Definition |
+| --- | --- |
+| Brand category | Premium residential contractor platform |
+| Conversion model | Phone-first, form-supported, service-specific lead capture |
+| Geographic strategy | Terre Haute anchor with Wabash Valley service-area expansion |
+| Content strategy | Service pages, proof galleries, project photos, homeowner education |
+| Technical posture | Static-first Next.js with targeted API routes and client-side interactivity only where needed |
+| Growth path | CRM, scheduling, quote automation, review automation, customer portal |
+
+### Business Goals
+
+| Goal | Implementation Standard |
+| --- | --- |
+| Build trust within 5 seconds | Strong hero, local positioning, credible service claims, authentic media |
+| Increase qualified leads | Clear service CTAs, sticky phone/contact actions, low-friction forms |
+| Improve local SEO | Service pages, city relevance, schema, optimized images, Google Business Profile consistency |
+| Reduce staff friction | Centralized content constants, reusable page templates, documented media SOP |
+| Prepare for scale | Clean component boundaries, typed content, deployment automation, integration-ready API route |
+
+### Target Audience
+
+The primary user is a homeowner in Terre Haute or the surrounding Wabash Valley who needs roofing, exterior work, remodeling, additions, decks, patios, new construction, or custom cabinetry. They likely care about trust, cleanliness, schedule reliability, local reputation, insurance, proof of past work, and ease of contact.
+
+Secondary users include referral partners, insurance-adjacent contacts, lenders, real estate professionals, local business reviewers, and future staff who need to understand the company quickly.
+
+### Lead Generation Strategy
+
+Every public page should answer three questions quickly:
+
+1. Does Lucas Construction do the work I need?
+2. Can I trust them in my local area?
+3. What is the easiest next step?
+
+Implementation standards:
+
+- Keep phone and contact actions visible in global navigation and mobile lead UI.
+- Use service-specific CTAs rather than generic "Learn More" copy.
+- Place CTA blocks after proof sections, process sections, and service explanations.
+- Keep forms short: name, phone, email optional when appropriate, service, message.
+- Use project photos and before/after proof before asking for a high-commitment action.
+
+---
+
+## Production Architecture Documentation
+
+### Routing Model
+
+| Route Area | Purpose | Notes |
+| --- | --- | --- |
+| `app/page.tsx` | Homepage | Brand overview, service discovery, proof, lead capture |
+| `app/services/page.tsx` | Services index | Service catalog and internal SEO hub |
+| `app/services/*/page.tsx` | Service landing pages | Local keyword pages with conversion CTAs |
+| `app/projects/page.tsx` | Gallery/proof | Visual trust and before/after proof |
+| `app/blog/page.tsx` | Content hub | Homeowner education and long-tail SEO |
+| `app/blog/[slug]/page.tsx` | Article route | Blog detail pages |
+| `app/contact/page.tsx` | Conversion route | Primary form and contact details |
+| `app/api/contact/route.ts` | Lead endpoint | Validates and sends form submissions |
+| `app/api/web-vitals/route.ts` | Performance endpoint | Runtime web vitals collection |
+| `app/sitemap.ts` | Sitemap | Search discovery |
+| `app/robots.ts` | Robots | Crawl directives |
+
+### Server And Client Component Policy
+
+| Use Server Components For | Use Client Components For |
+| --- | --- |
+| Page shells and route content | Forms with live state |
+| Metadata-driven pages | Framer Motion animations |
+| Static service copy | Navigation sheets/dialogs |
+| Blog rendering | Before/after sliders |
+| Structured data | Browser-only analytics hooks |
+| SEO and sitemap logic | Interactive galleries/lightboxes |
+
+Rule: add `"use client"` only at the smallest component boundary that needs it. A page should not become a client component just because one child section animates.
+
+### State Management
+
+The current application does not require global client state. Use local React state for UI toggles, form state through `react-hook-form`, and server-side constants/content for business data. Do not introduce Redux, Zustand, or a similar global store unless the product adds authenticated dashboards, customer portals, scheduling workflows, or multi-step quote automation.
+
+### Data And Content Sources
+
+| Source | Data Type | Owner |
+| --- | --- | --- |
+| `lib/constants.ts` | Business data, service metadata, navigation, trust points | Developer or technical content editor |
+| `content/services/*.md` | Long-form service content | Content editor with developer review |
+| `lib/blogs.ts` | Blog helper logic | Developer |
+| `public/images` | Production media | Developer or trained staff |
+| `public/images/srcsets.json` | Generated responsive image manifest | Build script, do not edit manually |
+| `lib/seo.ts` | Metadata defaults and LocalBusiness schema | Developer/SEO owner |
+
+### TypeScript Standards
+
+- Prefer explicit exported types for shared data models.
+- Keep component props typed with `type` or `interface`.
+- Avoid `any`; use discriminated unions or narrow object types when needed.
+- Keep route handlers validated with Zod or another structured validation layer.
+- Treat `lib/constants.ts` changes as high-impact because they affect UI, schema, and SEO.
+
+---
+
+## Complete Folder Structure Reference
+
+```text
+lucasreact/
+  app/
+    api/
+      contact/route.ts        Lead intake endpoint
+      web-vitals/route.ts     Performance reporting endpoint
+    blog/
+      page.tsx                Blog index
+      [slug]/page.tsx         Blog detail route
+    contact/page.tsx          Primary lead page
+    projects/page.tsx         Proof and gallery page
+    services/
+      page.tsx                Services index
+      additions/page.tsx
+      custom-cabinets/page.tsx
+      decks/page.tsx
+      kitchen-bath-remodels/page.tsx
+      new-construction/page.tsx
+      patios/page.tsx
+      roofing/page.tsx
+    layout.tsx                Root shell, metadata, analytics, schema
+    page.tsx                  Homepage
+    sitemap.ts                Sitemap generation
+    robots.ts                 Robots policy
+    globals.css               Tailwind layers and global CSS
+  components/
+    ui/                       Button/input/sheet/reveal primitives
+    HeroSection.tsx           Homepage hero
+    InnerPageHero.tsx         Interior hero system
+    ServiceTemplate.tsx       Service page template
+    Services.tsx              Service grid/section
+    ContactForm.tsx           Main contact form
+    LeadCaptureForm.tsx       Lead capture variant
+    LeadButtons.tsx           Persistent conversion actions
+    Projects.tsx              Project gallery/proof
+    BeforeAfterSlider.tsx     Interactive proof component
+    Testimonials.tsx          Social proof
+    TrustBar.tsx              Trust indicators
+    CTA.tsx                   Reusable conversion block
+    Navbar.tsx                Sticky navigation
+    Footer.tsx                Footer, NAP, legal links
+  content/
+    services/*.md             Service content files
+  lib/
+    constants.ts              Business and service source of truth
+    seo.ts                    Metadata and JSON-LD helpers
+    imageSrcsets.ts           Responsive media manifest helper
+    contentServices.ts        Service content loader
+    blogs.ts                  Blog helpers
+    utils.ts                  Shared utilities
+  public/
+    images/                   Local production images and generated variants
+  scripts/
+    generate-photos.mjs       Responsive WebP generation
+    generate-logos.js         Logo raster fallback generation
+    clean-assets.mjs          Asset cleanup
+    link-audit.js             Link validation
+  tests/
+    *.test.tsx                Vitest component/unit tests
+    *.spec.ts                 Playwright browser smoke tests
+  .github/
+    copilot-instructions.md   AI contributor rules
+    workflows/*.yml           Deployment/agent workflows
+```
+
+### Naming Conventions
+
+| Asset | Convention | Example |
+| --- | --- | --- |
+| Routes | lowercase kebab-case | `kitchen-bath-remodels` |
+| Components | PascalCase | `ServiceTemplate.tsx` |
+| Utilities | camelCase exports | `getSrcsetsFor` |
+| Images | lowercase service/location/context | `terre-haute-roof-replacement-after.webp` |
+| Tests | component or feature name | `ContactForm.test.tsx` |
+| Markdown content | slug-matched kebab-case | `custom-cabinets.md` |
+
+---
+
+## Component Structure Overview
+
+### Reusable Section Strategy
+
+The site should be assembled from large, purposeful marketing sections rather than page-specific copy/paste blocks. When a new page needs a hero, CTA, testimonial strip, service grid, or project proof area, reuse the closest existing section before introducing a new pattern.
+
+| Pattern | Preferred Components | Notes |
+| --- | --- | --- |
+| Hero | `HeroSection`, `InnerPageHero` | Real image, one clear `h1`, one primary CTA |
+| Services | `Services`, `ServiceTemplate` | Pull from structured service data |
+| CTAs | `CTA`, `LeadButtons` | Amber primary action, secondary neutral option |
+| Forms | `ContactForm`, `LeadCaptureForm` | Zod validation, accessible labels |
+| Trust | `TrustBar`, `Testimonials`, `PerformanceMetrics` | Specific credibility, no vague claims |
+| Media | `Projects`, `Showcase`, `BeforeAfterSlider` | Optimized photos and descriptive alt text |
+| Navigation | `Navbar`, `Footer`, `components/ui/sheet` | Sticky, mobile-first, keyboard accessible |
+
+### Accessibility Requirements By Component
+
+| Component Area | Requirement |
+| --- | --- |
+| Navigation | Keyboard reachable, clear focus states, real links |
+| Mobile menu | Dialog/sheet semantics, focus management |
+| Forms | Label every input, explain errors, support keyboard submission |
+| CTAs | Use links for navigation and buttons for actions |
+| Image sliders | Provide keyboard support or accessible fallback content |
+| Icons | Decorative icons use hidden labels; meaningful icons need accessible text |
+| Motion | Avoid motion-only meaning and respect reduced-motion preferences |
+
+### Maintainability Rules
+
+- A component should have one obvious job.
+- Do not fork components only to change copy or spacing.
+- Keep service-specific content in data/content files, not hardcoded section duplicates.
+- Keep shared styling in Tailwind classes and theme tokens.
+- Do not create UI primitives that duplicate existing `components/ui` behavior.
+
+---
+
+## Premium Design System Specification
+
+### Visual Direction
+
+Lucas Construction should feel:
+
+- substantial without being heavy
+- premium without being decorative
+- local without being small
+- bold without sacrificing readability
+- technical enough to build trust, but human enough to convert homeowners
+
+### Color System
+
+| Role | Token | Hex | Usage |
+| --- | --- | --- | --- |
+| Foundation | `background` | `#000000` | Main page base and high-depth sections |
+| Elevated surface | `surface` | `#111111` | Cards, panels, nav, footer |
+| Border | `border` | `#27272A` | Dividers, cards, form controls |
+| Primary text | `foreground` | `#F3F4F6` | Body and headings on dark backgrounds |
+| Secondary text | `muted` | `#9CA3AF` | Captions, metadata, helper text |
+| Conversion amber | `electric` | `#F59E0B` | Primary CTA, badges, key dividers |
+| Amber depth | `electricDark` | `#D97706` | Gradients, hover/pressed depth |
+| Amber highlight | `electricHover` | `#FBBF24` | Hover highlight and focus warmth |
+| Alert | `crimson` | `#DC2626` | Rare validation/destructive emphasis |
+
+### CTA Rules
+
+| CTA Type | Visual Treatment | Use |
+| --- | --- | --- |
+| Primary | Amber/orange filled button | Contact, call, schedule, quote |
+| Secondary | Transparent or slate outline | View projects, explore services |
+| Tertiary | Text link with amber underline/accent | Inline content links |
+| Phone action | High-contrast, direct, mobile-friendly | Mobile sticky and nav |
+
+Do not overuse amber. It should signal action, progress, or important proof rather than becoming a page-wide decoration.
+
+### Spacing System
+
+| Context | Standard |
+| --- | --- |
+| Mobile section padding | Tight but readable; avoid tall empty intro sections |
+| Desktop section padding | More generous vertical spacing with constrained content width |
+| Cards | Consistent internal padding, no nested cards |
+| Forms | Clear field spacing and readable labels |
+| Image grids | Stable aspect ratios to prevent layout shift |
+| Footer | Dense, useful, and scannable |
+
+### Animation Philosophy
+
+Animations should make the website feel polished, not busy.
+
+| Motion Type | Use | Performance Note |
+| --- | --- | --- |
+| Fade-up reveal | Section entrance | Animate opacity/transform |
+| Page transition | Route polish | Keep short and non-blocking |
+| Hover lift | Cards/buttons | Use transform, not layout changes |
+| Slider interaction | Before/after proof | Keep pointer handling smooth |
+| Mobile sheet | Navigation | Use accessible dialog primitives |
+
+Avoid scroll hijacking, parallax that affects readability, and animation that delays lead actions.
+
+---
+
+## SEO And Local Search Strategy Deep Dive
+
+### How Contractor Websites Rank
+
+Contractor SEO is driven by relevance, proximity, authority, proof, and conversion quality. Google needs to understand what services Lucas Construction performs, where the company works, whether the business is legitimate, and whether users engage with the result.
+
+| Ranking Signal | Site Implementation |
+| --- | --- |
+| Service relevance | Dedicated service pages with clear headings and copy |
+| Local relevance | Terre Haute and Wabash Valley language, NAP consistency, service-area mentions |
+| Trust | Reviews, project proof, licensing/insurance claims, Google Business Profile consistency |
+| Content depth | Blog posts answering homeowner questions |
+| Technical quality | Fast Core Web Vitals, crawlable metadata, schema, sitemap |
+| Image relevance | Descriptive filenames, alt text, authentic local project media |
+
+### Service Page Template Standard
+
+Every service page should include:
+
+- one keyword-aligned `h1`
+- short lead paragraph that names the service and local market
+- primary CTA above the fold
+- service scope section
+- process section
+- materials or quality standards section
+- project proof or gallery
+- FAQs where appropriate
+- local internal links
+- final CTA
+- unique metadata and Open Graph image
+
+### Metadata Formula
+
+| Field | Formula |
+| --- | --- |
+| Title | `[Service] in Terre Haute, IN` |
+| Description | `Benefit + service + location + trust proof + call/contact prompt` |
+| OG image | Local project image matching service intent |
+| Canonical | `BUSINESS.siteUrl` + route path |
+
+Example:
+
+```ts
+export const metadata: Metadata = {
+  title: "Roofing & Exteriors in Terre Haute, IN | Lucas Construction",
+  description:
+    "Roof replacement, repairs, gutters, and exterior work for Terre Haute homeowners. Request a local Lucas Construction roofing assessment.",
+};
+```
+
+### Location Page Roadmap
+
+Only create location pages when each page has unique local proof, copy, and imagery. Thin city pages can hurt trust and search quality.
+
+Priority city/service combinations:
+
+| Priority | Page Idea | Required Proof |
+| --- | --- | --- |
+| 1 | Terre Haute roofing | Roofing photos, reviews, local copy |
+| 1 | Terre Haute remodeling | Remodel/addition photos |
+| 2 | West Terre Haute contractor | Local project or testimonial |
+| 2 | Brazil IN roofing/remodeling | City-specific proof |
+| 3 | Wabash Valley deck builder | Outdoor living gallery |
+| 3 | Paris IL contractor | Cross-state service clarity |
+
+### Blog Strategy
+
+Blog content should support service pages and answer real homeowner objections.
+
+| Topic Cluster | Example Posts | Internal Link Target |
+| --- | --- | --- |
+| Roofing | Storm damage checklist, roof replacement signs, gutter issues | `/services/roofing` |
+| Remodeling | Kitchen remodel timeline, bathroom ventilation, remodel budgeting | `/services/kitchen-bath-remodels` |
+| Additions | Addition planning, permits, cost drivers | `/services/additions` |
+| Decks/patios | Composite vs wood, patio drainage, outdoor lighting | `/services/decks`, `/services/patios` |
+| Cabinets | Custom vs semi-custom cabinets, storage planning | `/services/custom-cabinets` |
+
+### Google Business Profile Optimization
+
+Monthly tasks:
+
+- Upload 5-10 recent project photos.
+- Add service-specific captions.
+- Publish one project update or homeowner tip.
+- Request reviews from completed clients.
+- Reply to every review with service and location context where natural.
+- Verify NAP consistency against `lib/constants.ts`.
+
+Review request prompt:
+
+```text
+Thanks for trusting Lucas Construction with your project. A short Google review mentioning the work we completed and your experience with communication, cleanliness, or craftsmanship helps other Terre Haute homeowners choose confidently.
+```
+
+---
+
+## Image And Media Operating Manual
+
+### Photo Capture Standards
+
+| Requirement | Standard |
+| --- | --- |
+| Resolution | Use highest standard phone camera resolution; avoid screenshots and social downloads |
+| Format | Capture original JPG/HEIC, export production WebP |
+| Orientation | Landscape for website heroes and galleries; portrait for social clips |
+| Lens | Use 1x where possible; avoid wide-angle distortion for interiors |
+| Stability | Hold level, clean lens, use grid lines |
+| Lighting | Bright overcast or golden hour for exteriors; balanced interior light |
+| Framing | Show context plus craftsmanship detail |
+| Safety | Never stage unsafe ladder, roof, or equipment shots |
+
+### Before/After Technique
+
+Before/after photos should be useful, not just dramatic.
+
+1. Stand in the same location for both shots.
+2. Use the same orientation and zoom level.
+3. Keep horizon and vertical lines straight.
+4. Include fixed reference points like windows, door frames, roof lines, trees, or counters.
+5. Take wide context plus detail photos.
+6. Label files by phase immediately after upload.
+
+### Project Photo Shot List
+
+| Phase | Required Photos |
+| --- | --- |
+| Before | Street/exterior context, problem area, close-up damage, homeowner concern |
+| Prep | Protection, materials, staging, equipment, dust control |
+| Progress | Demo, framing, waterproofing, rough-ins, installation details |
+| Final | Wide reveal, details, cleaned surfaces, exterior from multiple angles |
+| Team | Branded shirts, clean work posture, non-disruptive homeowner-safe context |
+| Social | Vertical walkthrough, before-to-after pan, detail reveal, material explanation |
+
+### Web Upload Standards
+
+| Use Case | Source Minimum | Production Variants |
+| --- | --- | --- |
+| Hero | 1600x900 or larger | full, 1024, 640, 320 WebP |
+| Gallery | 1200-1600px wide | full, 1024, 640, 320 WebP |
+| Thumbnail | 800x600 preferred | 640, 320 WebP |
+| Open Graph | 1200x630 | one branded crop |
+| Logo | SVG source | PNG/WebP 320, 640, 1024 |
+
+### File Naming SOP
+
+Use this pattern:
+
+```text
+[city-or-area]-[service]-[project-context]-[phase]-[size].webp
+```
+
+Examples:
+
+```text
+terre-haute-roof-replacement-after-1024.webp
+wabash-valley-custom-deck-progress-640.webp
+terre-haute-kitchen-remodel-final.webp
+```
+
+Do not use:
+
+```text
+IMG_3849.JPG
+newphoto.webp
+roof-best-cheap-contractor.webp
+final final 2.webp
+```
+
+### Contractor Staff Media Workflow
+
+1. Capture originals on phone or camera.
+2. Upload same day to the cloud project folder.
+3. Rename by service, location, and phase.
+4. Select the best 10-20 images per project.
+5. Lightly correct exposure, crop, and vertical lines.
+6. Export WebP web-ready versions.
+7. Run `npm run build` or `node scripts/generate-photos.mjs` to refresh variants.
+8. Review mobile hero crops before publishing.
+9. Archive originals separately from web-ready files.
+
+### Cloud Storage Structure
+
+```text
+Lucas Construction Media/
+  2026/
+    terre-haute-roofing/
+      client-or-street-name/
+        01-before/
+        02-prep/
+        03-progress/
+        04-final/
+        05-social-video/
+        originals/
+        web-ready/
+```
+
+### Editing Rules
+
+- Correct exposure and white balance.
+- Straighten verticals.
+- Crop out distractions.
+- Do not over-saturate materials.
+- Do not use AI to fabricate work that was not performed.
+- AI upscaling is acceptable only for real project images that need technical rescue.
+
+---
+
+## Performance Optimization Guide
+
+### Performance Budget
+
+| Metric | Target |
+| --- | --- |
+| Lighthouse Performance | 90+ mobile and desktop |
+| LCP | Under 2.5 seconds |
+| CLS | Under 0.1 |
+| INP | Under 200ms |
+| Hero image transfer | As small as practical without visible quality loss |
+| JS growth | Reviewed before adding new client libraries |
+
+### Optimization Checklist
+
+- Use one primary above-the-fold image.
+- Add correct `sizes` values for responsive images.
+- Lazy-load below-fold galleries.
+- Keep service pages mostly server-rendered.
+- Avoid loading lightbox code unless a gallery needs it.
+- Use transform/opacity animation only.
+- Keep static asset cache headers long-lived.
+- Keep API routes uncached where lead data is involved.
+- Review generated `srcsets.json` after media changes.
+
+### Lighthouse Review SOP
+
+1. Build locally with `npm run build`.
+2. Deploy preview to Vercel.
+3. Test homepage, services index, one service page, projects, contact.
+4. Run mobile Lighthouse or Vercel Speed Insights.
+5. Fix LCP image sizing and CLS before cosmetic refinements.
+6. Record any major performance issue in the handoff notes.
+
+---
+
+## Deployment Guide
+
+### Local Production Validation
+
+Run:
+
+```bash
+npm install
+npm run lint
+npm test
+npm run build
+```
+
+Build behavior:
+
+- `prebuild` runs `scripts/generate-photos.mjs`.
+- responsive image variants are refreshed.
+- Next.js compiles App Router routes.
+- API route types and metadata are validated by the build.
+
+### Vercel Setup
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js |
+| Build command | `npm run build` |
+| Install command | `npm install` |
+| Output directory | Vercel auto-detect |
+| Production branch | `main` |
+| Node version | Use Vercel default compatible with Next 16 or pin in project settings if needed |
+
+### Environment Variables
+
+| Variable | Environment | Notes |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Preview/Production | Recommended primary email delivery |
+| `RESEND_FROM` | Preview/Production | Must be verified in Resend |
+| `CONTACT_NOTIFICATION_EMAIL` | Production | Defaults to `BUSINESS.email` if omitted |
+| `WEB3FORMS_KEY` | Preview/Production | Fallback form delivery |
+
+### DNS And Domain
+
+1. Add `hirelucasconstruction.com` and/or `www.hirelucasconstruction.com` to Vercel.
+2. Configure Cloudflare DNS using Vercel’s exact required records.
+3. Use DNS-only mode during initial verification if SSL issuance stalls.
+4. Confirm canonical domain behavior.
+5. Confirm sitemap resolves at `/sitemap.xml`.
+6. Submit sitemap in Google Search Console.
+
+### Production Smoke Test
+
+| Test | Expected Result |
+| --- | --- |
+| Homepage loads | Hero media, nav, CTAs render correctly |
+| Mobile nav opens | Sheet opens, links work, focus is usable |
+| Services pages load | Metadata, images, content, CTAs render |
+| Contact form submits | Lead reaches configured destination |
+| Sitemap resolves | XML includes public routes |
+| Robots resolves | Search engines can crawl public pages |
+| Static images cache | Asset headers show long-lived caching |
+| 404 route | Branded not-found page displays |
+
+### Rollback Plan
+
+- Use Vercel deployment history to promote the last known-good deployment.
+- Do not change DNS during application rollbacks.
+- If lead delivery fails after rollback, verify provider keys and sender domain.
+- Keep a short incident note with deploy URL, failure time, and resolution.
+
+---
+
+## Content Management Instructions
+
+### Non-Technical Update Map
+
+| Content Need | Where It Lives | Who Should Edit |
+| --- | --- | --- |
+| Phone/email/address | `lib/constants.ts` | Developer or supervised editor |
+| Services list | `lib/constants.ts` | Developer |
+| Service long copy | `content/services/*.md` | Content editor with review |
+| Project images | `public/images` plus generated variants | Developer/media owner |
+| Testimonials | Component/data source currently in code | Developer/content owner |
+| Blog posts | Blog content/helper structure | Content editor/developer |
+| Legal pages | `app/privacy`, `app/terms` | Developer/legal reviewer |
+
+### Service Update SOP
+
+1. Confirm service name, slug, CTA, and target keyword.
+2. Update `SERVICES` in `lib/constants.ts`.
+3. Update or create matching Markdown in `content/services`.
+4. Confirm route exists under `app/services`.
+5. Add relevant images in `public/images`.
+6. Add internal links from services index, homepage, and related pages.
+7. Run lint, tests, and build.
+8. Review mobile layout and metadata.
+
+### Testimonial Writing Standard
+
+Strong testimonial:
+
+```text
+Lucas Construction replaced our roof after storm damage in Terre Haute. The crew kept the property clean, explained the scope clearly, and finished exactly when they said they would.
+```
+
+Weak testimonial:
+
+```text
+Great company. Highly recommend.
+```
+
+### FAQ Standards
+
+FAQs should answer buying objections:
+
+- How long does the project take?
+- Do you handle permits?
+- Are you licensed and insured?
+- What materials do you recommend?
+- How do you protect the home during work?
+- What areas do you serve?
+
+Avoid filler questions that exist only for keywords.
+
+---
+
+## README / Copilot Instruction Package
+
+The README should remain concise and point to this file as the source of truth. The detailed AI contributor instructions belong in `.github/copilot-instructions.md` and in the Copilot section above.
+
+### Copilot Must Preserve
+
+| Area | Rule |
+| --- | --- |
+| Brand | Charcoal/slate foundation, white text, amber/orange conversion accents |
+| Architecture | App Router, server components by default, thin pages |
+| Content | Business data centralized in `lib/constants.ts` |
+| SEO | Unique metadata, semantic headings, LocalBusiness JSON-LD |
+| Images | Local WebP/srcset workflow, no external image domains |
+| Accessibility | Labels, focus states, semantic HTML, keyboard support |
+| Performance | Minimal client JS, optimized media, no unnecessary libraries |
+| Testing | Run lint, unit tests, and build before handoff |
+
+### AI Workflow Recommendations
+
+When assigning AI work, include:
+
+- target route/component
+- desired outcome
+- whether this is design, SEO, performance, deployment, or content work
+- constraints to preserve
+- required verification commands
+
+Recommended prompt:
+
+```text
+Update the custom cabinets service page for stronger Terre Haute local SEO and conversion.
+Use existing service page patterns, preserve Tailwind brand tokens, keep images local,
+add internal links where natural, and verify with npm run lint, npm test, and npm run build.
+```
+
+---
+
+## Future Scaling Roadmap Detail
+
+### Phase 1: Launch Hardening
+
+| Initiative | Description | Success Metric |
+| --- | --- | --- |
+| Production analytics | Vercel Analytics and Search Console | Traffic and conversion visibility |
+| Form monitoring | Verify lead delivery and failures | No lost leads |
+| Review workflow | Staff script for requesting reviews | More service-specific Google reviews |
+| Project gallery expansion | Add real before/after projects | Higher trust and engagement |
+
+### Phase 2: Lead Operations
+
+| Initiative | Description | Success Metric |
+| --- | --- | --- |
+| CRM integration | Send leads to HubSpot, Jobber, ServiceTitan, or Airtable | Faster follow-up |
+| Quote prequalification | Service, budget, timeline, location fields | Better lead quality |
+| Online scheduling | Consultation booking | Reduced phone tag |
+| Financing links | Payment/financing partner CTAs | Higher large-project close rate |
+
+### Phase 3: Customer Experience
+
+| Initiative | Description | Success Metric |
+| --- | --- | --- |
+| Customer portal | Project photos, milestones, documents | Better communication |
+| Project dashboards | Internal job status tracking | Less admin overhead |
+| Automated updates | Email/SMS milestone notifications | Fewer manual check-ins |
+| Review automation | Post-project review request flow | More reviews |
+
+### Phase 4: Market Expansion
+
+| Initiative | Description | Success Metric |
+| --- | --- | --- |
+| Multi-location SEO | Expand city/service pages responsibly | More local rankings |
+| AI blog pipeline | Draft posts from real project notes | Consistent content cadence |
+| Service-area proof libraries | Photos/reviews tagged by city and service | Stronger local relevance |
+| Sales dashboard | Attribution, close rate, service demand | Better marketing investment |
+
+### Scaling Guardrails
+
+- Do not create location pages without unique proof.
+- Do not automate blog publishing without human review.
+- Do not add integrations without logging and failure alerts.
+- Do not let new UI patterns drift from the existing design system.
+- Do not make staff edit code without documented steps and review.
