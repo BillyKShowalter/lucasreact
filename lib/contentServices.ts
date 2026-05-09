@@ -12,6 +12,13 @@ export type ServiceFrontmatter = Partial<ServiceEntry> & {
   materials?: string[];
   typicalTimeline?: string;
   maintenance?: string[];
+  localConsiderations?: string[];
+  pricingNotes?: string[];
+  relatedServices?: string[];
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
 };
 
 export function getServiceFrontmatter(slug: string): ServiceFrontmatter | null {

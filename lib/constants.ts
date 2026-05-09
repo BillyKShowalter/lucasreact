@@ -87,6 +87,13 @@ export type ServiceEntry = {
   materials?: string[];
   typicalTimeline?: string;
   maintenance?: string[];
+  localConsiderations?: string[];
+  pricingNotes?: string[];
+  relatedServices?: string[];
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
 };
 
 export const SERVICES: ServiceEntry[] = [
@@ -234,8 +241,8 @@ export const SERVICES: ServiceEntry[] = [
     cta: "Book a design consult",
     href: "/services/kitchen-bath-remodels",
     highlight: false,
-    image: "/images/terre-haute-custom-cabinets-service-1024.webp",
-    thumbnail: "/images/wabash-valley-cabinet-project.webp",
+    image: "/images/kitchen-remodel-terre-haute-1024.webp",
+    thumbnail: "/images/kitchen-remodel-terre-haute-320.webp",
     focalPoint: { x: 50, y: 45 },
     fullIntro:
       "Kitchens and bathrooms return strong value when you choose timeless materials, efficient layouts, and proper ventilation. We balance aesthetics and durability—quartz counters, full-height tile backsplashes, quiet ducted fans, and accessible storage—so the space works for everyday life and future buyers.",

@@ -41,3 +41,22 @@ yarn-error.log*
 next-env.d.ts
 .vscode/chrome/
 .env*.local
+
+# Large media files in root (keep in public/images only)
+*.jpeg
+*.jpg
+*.png
+*.webp
+*.mp4
+*.webm
+*.mov
+*.avi
+
+# JDK files for CI
+.github/workflows/*.jdk/
+
+# Vite cache
+.vite/
+
+# Test coverage
+coverage/

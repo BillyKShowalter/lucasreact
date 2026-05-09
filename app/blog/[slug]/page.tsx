@@ -7,6 +7,7 @@ import { BLOG_POSTS, getPostBySlug } from "@/lib/blogs";
 import { BUSINESS } from "@/lib/constants";
 import { SITE_URL, defaultMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
+import { BlogCTA } from "@/components/BlogCTA";
 
 type Params = { slug: string };
 
@@ -53,8 +54,39 @@ export default async function BlogPostPage({
   const post = getPostBySlug(resolvedParams.slug);
   if (!post) return notFound();
 
+  // LocalBusiness schema for structured data
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: {
+      "@type": "Organization",
+      name: BUSINESS.name,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: BUSINESS.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
+    image: `${SITE_URL}${post.coverImage}`,
+  };
+
   return (
-    <article className="container px-6 max-w-7xl mx-auto space-y-8 pb-40 pt-32 sm:pt-40">
+    <article className="container mx-auto max-w-7xl space-y-8 px-6 pb-40 pt-32 sm:pt-40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="flex flex-col gap-4">
         <Link
           href="/blog"
@@ -98,7 +130,7 @@ export default async function BlogPostPage({
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl bg-background/95 border border-white/10 shadow-soft">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-background/95 shadow-soft">
         <div className="relative h-[360px] w-full">
           <Image
             src={post.coverImage}
@@ -124,18 +156,34 @@ export default async function BlogPostPage({
 
       <div className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr]">
         <div className="space-y-8 rounded-3xl border border-white/10 bg-surface/95 p-8 shadow-[0_25px_45px_rgba(0,0,0,0.18)]">
-          {post.sections.map((section) => (
+          {post.sections.map((section, sectionIdx) => (
             <div key={section.heading} className="space-y-3">
               <h2 className="text-2xl font-semibold text-foreground">
                 {section.heading}
               </h2>
               {section.body.map((paragraph, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-muted">
-                  {paragraph}
-                </p>
+                <p
+                  key={idx}
+                  className="text-base leading-relaxed text-muted"
+                  dangerouslySetInnerHTML={{
+                    __html: paragraph.replace(
+                      /\[(.*?)\]\((.*?)\)/g,
+                      '<a href="$2" class="text-electric hover:underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-electric/50 rounded-sm">$1</a>'
+                    ),
+                  }}
+                />
               ))}
+              {/* Insert CTA after the 3rd section if it exists, or at the very end */}
+              {sectionIdx === 2 && (
+                <BlogCTA
+                  title={`Need help with ${post.tags[0].toLowerCase()}?`}
+                  description="We solve local construction challenges with documented scopes and daily updates."
+                />
+              )}
             </div>
           ))}
+          {/* Fallback CTA if sections are fewer than 3 */}
+          {post.sections.length < 3 && <BlogCTA />}
         </div>
 
         <div className="space-y-4 rounded-3xl border border-white/10 bg-background/95 p-6 shadow-[0_25px_45px_rgba(0,0,0,0.18)]">

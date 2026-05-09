@@ -7,12 +7,16 @@ import { MoveHorizontal } from "lucide-react";
 interface BeforeAfterSliderProps {
   before: string;
   after: string;
+  beforeAlt?: string;
+  afterAlt?: string;
   label?: string;
 }
 
 export function BeforeAfterSlider({
   before,
   after,
+  beforeAlt = "Before construction",
+  afterAlt = "After construction",
   label,
 }: BeforeAfterSliderProps) {
   const [position, setPosition] = useState(50);
@@ -84,16 +88,16 @@ export function BeforeAfterSlider({
   };
 
   return (
-    <div className="flex flex-col gap-4 group">
+    <div className="group flex flex-col gap-4">
       {label && (
-        <h4 className="text-lg font-light text-white tracking-wide group-hover:text-electric transition-colors">
+        <h4 className="text-lg font-light tracking-wide text-white transition-colors group-hover:text-electric">
           {label}
         </h4>
       )}
 
       <div
         ref={containerRef}
-        className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/10] max-h-[520px] overflow-hidden rounded-2xl cursor-ew-resize border border-white/10 shadow-2xl"
+        className="relative aspect-[4/3] max-h-[520px] w-full cursor-ew-resize overflow-hidden rounded-2xl border border-white/10 shadow-2xl sm:aspect-[16/9] lg:aspect-[21/10]"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -101,24 +105,24 @@ export function BeforeAfterSlider({
         {/* AFTER IMAGE (Background) */}
         <Image
           src={after}
-          alt="After Construction"
+          alt={afterAlt}
           fill
-          className="object-cover pointer-events-none select-none"
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="pointer-events-none select-none object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 50vw"
           style={{ objectPosition: "50% 50%" }}
         />
 
         {/* BEFORE IMAGE (Foreground, clipped via ref) */}
         <div
           ref={beforeImageRef}
-          className="absolute inset-0 z-[5] pointer-events-none select-none"
+          className="pointer-events-none absolute inset-0 z-[5] select-none"
         >
           <Image
             src={before}
-            alt="Before Construction"
+            alt={beforeAlt}
             fill
-            className="object-cover pointer-events-none"
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="pointer-events-none object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 50vw"
             style={{ objectPosition: "50% 50%" }}
           />
         </div>
@@ -126,28 +130,30 @@ export function BeforeAfterSlider({
         {/* GLOWING SLIDER LINE (Positioned via ref) */}
         <div
           ref={sliderLineRef}
-          className="absolute top-0 bottom-0 w-[2px] bg-electric shadow-[0_0_15px_rgba(245,158,11,0.8)] z-10"
+          className="absolute bottom-0 top-0 z-10 w-[3px] bg-electric shadow-[0_0_20px_rgba(245,158,11,0.9)]"
         >
           <button
             type="button"
             aria-label={label ?? "Before / After slider"}
             onKeyDown={onKeyDownHandle}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-electric text-black backdrop-blur-md border border-electric/40 rounded-sm flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.4)] hover:scale-110 transition-all"
+            className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-electric/40 bg-electric text-black shadow-[0_0_30px_rgba(245,158,11,0.5)] backdrop-blur-md transition-all hover:scale-110 active:scale-95"
           >
-            <MoveHorizontal className="w-5 h-5" />
+            <MoveHorizontal className="h-6 w-6" />
           </button>
         </div>
 
-        {/* LUXURY LABELS */}
-        <div className="absolute top-6 left-6 z-10 pointer-events-none">
-          <span className="bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-sm shadow-lg">
+        {/* LUXURY INDICATORS - Clean geometric dots instead of text watermarks */}
+        <div className="pointer-events-none absolute bottom-6 left-6 z-10 flex items-center gap-2">
+          <div className="h-1.5 w-1.5 rounded-full bg-white/40" />
+          <span className="mb-[1px] text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">
             Before
           </span>
         </div>
-        <div className="absolute top-6 right-6 z-10 pointer-events-none">
-          <span className="bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-sm shadow-lg">
+        <div className="pointer-events-none absolute bottom-6 right-6 z-10 flex items-center gap-2">
+          <span className="mb-[1px] text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">
             After
           </span>
+          <div className="h-1.5 w-1.5 rounded-full bg-electric/60" />
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <div className="space-y-32 pb-40">
+      <div className="pb-32">
         <TrustBar />
 
         <Services />
@@ -28,27 +28,29 @@ export default function Home() {
         <ServiceArea />
 
         {/* Final Bottom CTA Section */}
-        <section className="container relative z-10 px-6">
-          <div className="relative overflow-hidden rounded-[32px] bg-surface p-12 text-center shadow-2xl border border-border">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-electric/5 blur-[120px] pointer-events-none" />
+        <section className="container relative z-10 px-6 py-20 sm:py-24 lg:py-28">
+          <div className="relative overflow-hidden rounded-lg border border-white/10 bg-surface p-8 text-center shadow-[0_28px_80px_rgba(0,0,0,0.42)] sm:p-12">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 bg-electric/5 blur-[120px]" />
 
             <div className="relative z-10">
               <p className="text-xs font-bold uppercase tracking-[0.4em] text-electric">
                 Commission a Project
               </p>
-              <h2 className="mt-6 text-3xl font-heading font-bold text-foreground sm:text-5xl tracking-tight">
-                Reserve a strategy session
+              <h2 className="mt-6 font-heading text-3xl font-bold normal-case tracking-normal text-foreground sm:text-5xl">
+                Ready to Transform Your Home?
               </h2>
-              <p className="mt-6 max-w-2xl mx-auto text-lg text-muted font-light leading-relaxed">
-                We respond within 24 hours, walk the site, and deliver a
-                transparent scope so you’re never left wondering what comes
-                next.
+              <p className="mx-auto mt-6 max-w-2xl text-lg font-light leading-relaxed text-muted">
+                From roofing and exteriors to custom remodels and new
+                construction, Lucas Construction delivers precision
+                craftsmanship for Terre Haute homeowners. We respond within 24
+                hours, walk the site, and deliver a transparent scope so you&apos;re
+                never left wondering what comes next.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="px-8 py-4 bg-electric text-black text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-electricDark transition-all shadow-lg"
+                  className="rounded-md bg-electric px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-black shadow-lg transition-all hover:-translate-y-0.5 hover:bg-electricHover"
                 >
                   REQUEST CONSULTATION
                 </Link>
@@ -56,15 +58,49 @@ export default function Home() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-border bg-transparent text-foreground hover:bg-white/5 px-8 py-4 h-auto"
+                  className="h-auto border-border bg-transparent px-8 py-4 text-foreground hover:bg-white/5"
                 >
                   <Link
                     href={BUSINESS.phoneLink}
-                    className="tracking-widest text-xs font-bold uppercase"
+                    className="text-xs font-bold uppercase tracking-widest"
                   >
                     Call {BUSINESS.phone}
                   </Link>
                 </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SEO Content Section - Local Authority Building */}
+        <section className="container relative z-10 px-6 py-16">
+          <div className="mx-auto max-w-4xl">
+            <div className="border-t border-white/10 pt-12">
+              <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">
+                Terre Haute&apos;s Trusted Construction Partner
+              </h2>
+              <div className="space-y-4 font-light leading-relaxed text-muted">
+                <p>
+                  Lucas Construction has been serving the Wabash Valley since
+                  2012, building a reputation for quality craftsmanship,
+                  transparent communication, and reliable project completion. As
+                  a locally owned and operated business, we understand the
+                  unique challenges of Indiana construction—from frost-depth
+                  footings to storm-resistant roofing.
+                </p>
+                <p>
+                  Our team specializes in roofing, exteriors, kitchen and bath
+                  remodels, home additions, deck building, patios, custom
+                  cabinets, and new construction. Whether you&apos;re a homeowner in
+                  Terre Haute, Brazil, Clinton, or throughout Vigo County, we
+                  bring the same level of precision and care to every project.
+                </p>
+                <p>
+                  We&apos;re licensed, insured, and committed to maintaining the
+                  highest standards of construction excellence. Our A+ BBB
+                  rating and 5-star reviews reflect our dedication to customer
+                  satisfaction and quality workmanship.
+                </p>
               </div>
             </div>
           </div>

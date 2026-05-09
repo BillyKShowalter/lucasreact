@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import React from "react";
-import { Check, ArrowRight, AlertCircle } from "lucide-react";
+import { Check, ArrowRight, AlertCircle, ShieldCheck } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -147,6 +147,11 @@ export function ContactForm() {
             <ArrowRight className="h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
           )}
         </button>
+
+        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
+          <ShieldCheck className="h-4 w-4 text-electric" />
+          <span>Your information is secure. No spam, just a straightforward quote.</span>
+        </div>
 
         {status === "success" && (
           <div className="border border-electric/30 bg-electric/10 p-5 rounded-sm flex items-center justify-center gap-3 mt-4 animate-in fade-in duration-500">
