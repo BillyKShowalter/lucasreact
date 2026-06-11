@@ -1,20 +1,4 @@
 {
-  "contractor-roof-checklist.webp": {
-    "webp": "/images/contractor-roof-checklist-320.webp 320w, /images/contractor-roof-checklist-640.webp 640w, /images/contractor-roof-checklist-1024.webp 1024w",
-    "fallback": "/images/contractor-roof-checklist-320.webp 320w, /images/contractor-roof-checklist-640.webp 640w, /images/contractor-roof-checklist-1024.webp 1024w"
-  },
-  "hero-bg.webp": {
-    "webp": "/images/hero-bg-320.webp 320w, /images/hero-bg-640.webp 640w, /images/hero-bg-1024.webp 1024w",
-    "fallback": "/images/hero-bg-320.webp 320w, /images/hero-bg-640.webp 640w, /images/hero-bg-1024.webp 1024w"
-  },
-  "kitchen-remodel-terre-haute.webp": {
-    "webp": "/images/kitchen-remodel-terre-haute-320.webp 320w, /images/kitchen-remodel-terre-haute-640.webp 640w, /images/kitchen-remodel-terre-haute-1024.webp 1024w",
-    "fallback": "/images/kitchen-remodel-terre-haute-320.webp 320w, /images/kitchen-remodel-terre-haute-640.webp 640w, /images/kitchen-remodel-terre-haute-1024.webp 1024w"
-  },
-  "kitchen.jpeg": {
-    "webp": "/images/kitchen-320.webp 320w, /images/kitchen-640.webp 640w, /images/kitchen-1024.webp 1024w",
-    "fallback": "/images/kitchen-320.jpeg 320w, /images/kitchen-640.jpeg 640w, /images/kitchen-1024.jpeg 1024w"
-  },
   "lucas-construction-kitchen-remodel-hero.webp": {
     "webp": "/images/lucas-construction-kitchen-remodel-hero-320.webp 320w, /images/lucas-construction-kitchen-remodel-hero-640.webp 640w, /images/lucas-construction-kitchen-remodel-hero-1024.webp 1024w",
     "fallback": "/images/lucas-construction-kitchen-remodel-hero-320.webp 320w, /images/lucas-construction-kitchen-remodel-hero-640.webp 640w, /images/lucas-construction-kitchen-remodel-hero-1024.webp 1024w"
@@ -35,17 +19,9 @@
     "webp": "/images/remodel-mid-terre-haute-320.webp 320w, /images/remodel-mid-terre-haute-640.webp 640w, /images/remodel-mid-terre-haute-1024.webp 1024w",
     "fallback": "/images/remodel-mid-terre-haute-320.webp 320w, /images/remodel-mid-terre-haute-640.webp 640w, /images/remodel-mid-terre-haute-1024.webp 1024w"
   },
-  "residential-new-construction-contractor.jpg": {
-    "webp": "/images/residential-new-construction-contractor-320.webp 320w, /images/residential-new-construction-contractor-640.webp 640w, /images/residential-new-construction-contractor-1024.webp 1024w",
-    "fallback": "/images/residential-new-construction-contractor-320.jpg 320w, /images/residential-new-construction-contractor-640.jpg 640w, /images/residential-new-construction-contractor-1024.jpg 1024w"
-  },
   "roofing.webp": {
     "webp": "/images/roofing-320.webp 320w, /images/roofing-640.webp 640w, /images/roofing-1024.webp 1024w",
     "fallback": "/images/roofing-320.webp 320w, /images/roofing-640.webp 640w, /images/roofing-1024.webp 1024w"
-  },
-  "storm-damage-call-lucas-construction.jpg": {
-    "webp": "/images/storm-damage-call-lucas-construction-320.webp 320w, /images/storm-damage-call-lucas-construction-640.webp 640w, /images/storm-damage-call-lucas-construction-1024.webp 1024w",
-    "fallback": "/images/storm-damage-call-lucas-construction-320.jpg 320w, /images/storm-damage-call-lucas-construction-640.jpg 640w, /images/storm-damage-call-lucas-construction-1024.jpg 1024w"
   },
   "terre-haute-bathroom-remodel-service.webp": {
     "webp": "/images/terre-haute-bathroom-remodel-service-320.webp 320w, /images/terre-haute-bathroom-remodel-service-640.webp 640w, /images/terre-haute-bathroom-remodel-service-1024.webp 1024w",
@@ -63,10 +39,6 @@
     "webp": "/images/terre-haute-custom-cabinets-service-320.webp 320w, /images/terre-haute-custom-cabinets-service-640.webp 640w, /images/terre-haute-custom-cabinets-service-1024.webp 1024w",
     "fallback": "/images/terre-haute-custom-cabinets-service-320.webp 320w, /images/terre-haute-custom-cabinets-service-640.webp 640w, /images/terre-haute-custom-cabinets-service-1024.webp 1024w"
   },
-  "terre-haute-custom-cabinets.jpg": {
-    "webp": "/images/terre-haute-custom-cabinets-320.webp 320w, /images/terre-haute-custom-cabinets-640.webp 640w, /images/terre-haute-custom-cabinets-1024.webp 1024w",
-    "fallback": "/images/terre-haute-custom-cabinets-320.jpg 320w, /images/terre-haute-custom-cabinets-640.jpg 640w, /images/terre-haute-custom-cabinets-1024.jpg 1024w"
-  },
   "terre-haute-custom-cabinets.webp": {
     "webp": "/images/terre-haute-custom-cabinets-320.webp 320w, /images/terre-haute-custom-cabinets-640.webp 640w, /images/terre-haute-custom-cabinets-1024.webp 1024w",
     "fallback": "/images/terre-haute-custom-cabinets-320.webp 320w, /images/terre-haute-custom-cabinets-640.webp 640w, /images/terre-haute-custom-cabinets-1024.webp 1024w"
@@ -79,10 +51,6 @@
     "webp": "/images/terre-haute-custom-kitchen-overhaul-before-320.webp 320w, /images/terre-haute-custom-kitchen-overhaul-before-640.webp 640w, /images/terre-haute-custom-kitchen-overhaul-before-1024.webp 1024w",
     "fallback": "/images/terre-haute-custom-kitchen-overhaul-before-320.webp 320w, /images/terre-haute-custom-kitchen-overhaul-before-640.webp 640w, /images/terre-haute-custom-kitchen-overhaul-before-1024.webp 1024w"
   },
-  "terre-haute-deck-builders.jpg": {
-    "webp": "/images/terre-haute-deck-builders-320.webp 320w, /images/terre-haute-deck-builders-640.webp 640w, /images/terre-haute-deck-builders-1024.webp 1024w",
-    "fallback": "/images/terre-haute-deck-builders-320.jpg 320w, /images/terre-haute-deck-builders-640.jpg 640w, /images/terre-haute-deck-builders-1024.jpg 1024w"
-  },
   "terre-haute-deck-patio.webp": {
     "webp": "/images/terre-haute-deck-patio-320.webp 320w, /images/terre-haute-deck-patio-640.webp 640w, /images/terre-haute-deck-patio-1024.webp 1024w",
     "fallback": "/images/terre-haute-deck-patio-320.webp 320w, /images/terre-haute-deck-patio-640.webp 640w, /images/terre-haute-deck-patio-1024.webp 1024w"
@@ -91,29 +59,13 @@
     "webp": "/images/terre-haute-deck-320.webp 320w, /images/terre-haute-deck-640.webp 640w, /images/terre-haute-deck-1024.webp 1024w",
     "fallback": "/images/terre-haute-deck-320.webp 320w, /images/terre-haute-deck-640.webp 640w, /images/terre-haute-deck-1024.webp 1024w"
   },
-  "terre-haute-garage-builder.jpg": {
-    "webp": "/images/terre-haute-garage-builder-320.webp 320w, /images/terre-haute-garage-builder-640.webp 640w, /images/terre-haute-garage-builder-1024.webp 1024w",
-    "fallback": "/images/terre-haute-garage-builder-320.jpg 320w, /images/terre-haute-garage-builder-640.jpg 640w, /images/terre-haute-garage-builder-1024.jpg 1024w"
-  },
   "terre-haute-indiana-custom-cabinets.webp": {
     "webp": "/images/terre-haute-indiana-custom-cabinets-320.webp 320w, /images/terre-haute-indiana-custom-cabinets-640.webp 640w, /images/terre-haute-indiana-custom-cabinets-1024.webp 1024w",
     "fallback": "/images/terre-haute-indiana-custom-cabinets-320.webp 320w, /images/terre-haute-indiana-custom-cabinets-640.webp 640w, /images/terre-haute-indiana-custom-cabinets-1024.webp 1024w"
   },
-  "terre-haute-indiana-home-remodelers.jpg": {
-    "webp": "/images/terre-haute-indiana-home-remodelers-320.webp 320w, /images/terre-haute-indiana-home-remodelers-640.webp 640w, /images/terre-haute-indiana-home-remodelers-1024.webp 1024w",
-    "fallback": "/images/terre-haute-indiana-home-remodelers-320.jpg 320w, /images/terre-haute-indiana-home-remodelers-640.jpg 640w, /images/terre-haute-indiana-home-remodelers-1024.jpg 1024w"
-  },
   "terre-haute-indiana-home-remodelers.webp": {
     "webp": "/images/terre-haute-indiana-home-remodelers-320.webp 320w, /images/terre-haute-indiana-home-remodelers-640.webp 640w, /images/terre-haute-indiana-home-remodelers-1024.webp 1024w",
     "fallback": "/images/terre-haute-indiana-home-remodelers-320.webp 320w, /images/terre-haute-indiana-home-remodelers-640.webp 640w, /images/terre-haute-indiana-home-remodelers-1024.webp 1024w"
-  },
-  "terre-haute-indiana-kitchen-reno.jpg": {
-    "webp": "/images/terre-haute-indiana-kitchen-reno-320.webp 320w, /images/terre-haute-indiana-kitchen-reno-640.webp 640w, /images/terre-haute-indiana-kitchen-reno-1024.webp 1024w",
-    "fallback": "/images/terre-haute-indiana-kitchen-reno-320.jpg 320w, /images/terre-haute-indiana-kitchen-reno-640.jpg 640w, /images/terre-haute-indiana-kitchen-reno-1024.jpg 1024w"
-  },
-  "terre-haute-indiana-kitchen-renovation.jpg": {
-    "webp": "/images/terre-haute-indiana-kitchen-renovation-320.webp 320w, /images/terre-haute-indiana-kitchen-renovation-640.webp 640w, /images/terre-haute-indiana-kitchen-renovation-1024.webp 1024w",
-    "fallback": "/images/terre-haute-indiana-kitchen-renovation-320.jpg 320w, /images/terre-haute-indiana-kitchen-renovation-640.jpg 640w, /images/terre-haute-indiana-kitchen-renovation-1024.jpg 1024w"
   },
   "terre-haute-indiana-kitchen-renovation.webp": {
     "webp": "/images/terre-haute-indiana-kitchen-renovation-320.webp 320w, /images/terre-haute-indiana-kitchen-renovation-640.webp 640w, /images/terre-haute-indiana-kitchen-renovation-1024.webp 1024w",
@@ -122,14 +74,6 @@
   "terre-haute-indiana-roofing-exteriors-service.webp": {
     "webp": "/images/terre-haute-indiana-roofing-exteriors-service-320.webp 320w, /images/terre-haute-indiana-roofing-exteriors-service-640.webp 640w, /images/terre-haute-indiana-roofing-exteriors-service-1024.webp 1024w",
     "fallback": "/images/terre-haute-indiana-roofing-exteriors-service-320.webp 320w, /images/terre-haute-indiana-roofing-exteriors-service-640.webp 640w, /images/terre-haute-indiana-roofing-exteriors-service-1024.webp 1024w"
-  },
-  "terre-haute-kitchen-remodel.webp": {
-    "webp": "/images/terre-haute-kitchen-remodel-320.webp 320w, /images/terre-haute-kitchen-remodel-640.webp 640w, /images/terre-haute-kitchen-remodel-1024.webp 1024w",
-    "fallback": "/images/terre-haute-kitchen-remodel-320.webp 320w, /images/terre-haute-kitchen-remodel-640.webp 640w, /images/terre-haute-kitchen-remodel-1024.webp 1024w"
-  },
-  "terre-haute-new-construction-framing.jpg": {
-    "webp": "/images/terre-haute-new-construction-framing-320.webp 320w, /images/terre-haute-new-construction-framing-640.webp 640w, /images/terre-haute-new-construction-framing-1024.webp 1024w",
-    "fallback": "/images/terre-haute-new-construction-framing-320.jpg 320w, /images/terre-haute-new-construction-framing-640.jpg 640w, /images/terre-haute-new-construction-framing-1024.jpg 1024w"
   },
   "terre-haute-new-construction-services.webp": {
     "webp": "/images/terre-haute-new-construction-services-320.webp 320w, /images/terre-haute-new-construction-services-640.webp 640w, /images/terre-haute-new-construction-services-1024.webp 1024w",
@@ -147,17 +91,9 @@
     "webp": "/images/terre-haute-premium-patio-before-320.webp 320w, /images/terre-haute-premium-patio-before-640.webp 640w, /images/terre-haute-premium-patio-before-1024.webp 1024w",
     "fallback": "/images/terre-haute-premium-patio-before-320.webp 320w, /images/terre-haute-premium-patio-before-640.webp 640w, /images/terre-haute-premium-patio-before-1024.webp 1024w"
   },
-  "terre-haute-roof-replacement.png": {
-    "webp": "/images/terre-haute-roof-replacement-320.webp 320w, /images/terre-haute-roof-replacement-640.webp 640w, /images/terre-haute-roof-replacement-1024.webp 1024w",
-    "fallback": "/images/terre-haute-roof-replacement-320.png 320w, /images/terre-haute-roof-replacement-640.png 640w, /images/terre-haute-roof-replacement-1024.png 1024w"
-  },
   "terre-haute-roof-service.webp": {
     "webp": "/images/terre-haute-roof-service-320.webp 320w, /images/terre-haute-roof-service-640.webp 640w, /images/terre-haute-roof-service-1024.webp 1024w",
     "fallback": "/images/terre-haute-roof-service-320.webp 320w, /images/terre-haute-roof-service-640.webp 640w, /images/terre-haute-roof-service-1024.webp 1024w"
-  },
-  "terre-haute-roofing-siding-construction.jpg": {
-    "webp": "/images/terre-haute-roofing-siding-construction-320.webp 320w, /images/terre-haute-roofing-siding-construction-640.webp 640w, /images/terre-haute-roofing-siding-construction-1024.webp 1024w",
-    "fallback": "/images/terre-haute-roofing-siding-construction-320.jpg 320w, /images/terre-haute-roofing-siding-construction-640.jpg 640w, /images/terre-haute-roofing-siding-construction-1024.jpg 1024w"
   },
   "terre-haute-roofing-siding.webp": {
     "webp": "/images/terre-haute-roofing-siding-320.webp 320w, /images/terre-haute-roofing-siding-640.webp 640w, /images/terre-haute-roofing-siding-1024.webp 1024w",
@@ -171,21 +107,9 @@
     "webp": "/images/terre-haute-weather-watertight-before-320.webp 320w, /images/terre-haute-weather-watertight-before-640.webp 640w, /images/terre-haute-weather-watertight-before-1024.webp 1024w",
     "fallback": "/images/terre-haute-weather-watertight-before-320.webp 320w, /images/terre-haute-weather-watertight-before-640.webp 640w, /images/terre-haute-weather-watertight-before-1024.webp 1024w"
   },
-  "vigo-county-deck-builders.jpg": {
-    "webp": "/images/vigo-county-deck-builders-320.webp 320w, /images/vigo-county-deck-builders-640.webp 640w, /images/vigo-county-deck-builders-1024.webp 1024w",
-    "fallback": "/images/vigo-county-deck-builders-320.jpg 320w, /images/vigo-county-deck-builders-640.jpg 640w, /images/vigo-county-deck-builders-1024.jpg 1024w"
-  },
-  "vigo-county-kitchen-builder.jpg": {
-    "webp": "/images/vigo-county-kitchen-builder-320.webp 320w, /images/vigo-county-kitchen-builder-640.webp 640w, /images/vigo-county-kitchen-builder-1024.webp 1024w",
-    "fallback": "/images/vigo-county-kitchen-builder-320.jpg 320w, /images/vigo-county-kitchen-builder-640.jpg 640w, /images/vigo-county-kitchen-builder-1024.jpg 1024w"
-  },
   "wabash-valley-cabinet-project.webp": {
     "webp": "/images/wabash-valley-cabinet-project-320.webp 320w, /images/wabash-valley-cabinet-project-640.webp 640w, /images/wabash-valley-cabinet-project-1024.webp 1024w",
     "fallback": "/images/wabash-valley-cabinet-project-320.webp 320w, /images/wabash-valley-cabinet-project-640.webp 640w, /images/wabash-valley-cabinet-project-1024.webp 1024w"
-  },
-  "wabash-valley-new-residential-construction.jpg": {
-    "webp": "/images/wabash-valley-new-residential-construction-320.webp 320w, /images/wabash-valley-new-residential-construction-640.webp 640w, /images/wabash-valley-new-residential-construction-1024.webp 1024w",
-    "fallback": "/images/wabash-valley-new-residential-construction-320.jpg 320w, /images/wabash-valley-new-residential-construction-640.jpg 640w, /images/wabash-valley-new-residential-construction-1024.jpg 1024w"
   },
   "wabash-valley-new-residential-construction.webp": {
     "webp": "/images/wabash-valley-new-residential-construction-320.webp 320w, /images/wabash-valley-new-residential-construction-640.webp 640w, /images/wabash-valley-new-residential-construction-1024.webp 1024w",
